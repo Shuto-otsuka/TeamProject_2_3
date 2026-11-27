@@ -139,6 +139,9 @@
     <Filter Include="Math\Geometry">
       <UniqueIdentifier>{7463d493-3371-4580-b7de-51cc7f60e857}</UniqueIdentifier>
     </Filter>
+    <Filter Include="String">
+      <UniqueIdentifier>{c9648059-4517-45b5-9e5b-6d4c71a2488b}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="JobSystem\FlowBuilder.cpp">
@@ -501,6 +504,9 @@
     </ClCompile>
     <ClCompile Include="Utility\Widgets.cpp">
       <Filter>Utility</Filter>
+    </ClCompile>
+    <ClCompile Include="String\StringKernel.cpp">
+      <Filter>String</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -1120,6 +1126,9 @@
     </ClInclude>
     <ClInclude Include="Utility\Widgets.h">
       <Filter>Utility</Filter>
+    </ClInclude>
+    <ClInclude Include="String\StringKernel.h">
+      <Filter>String</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
