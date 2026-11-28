@@ -800,7 +800,7 @@ namespace SeedCore
 	{
 		static const std::set<std::string> excludeDirectories =
 		{
-			"AIEngine", "AudioEngine", "CompiledShaderObject", "Editor",
+			"AIEngine", "AudioEngine", "Claude", "CompiledShaderObject", "Editor",
 			"External", "FoundationEngine", "GraphicsEngine", "Launcher", "Logs",
 			"Package", "PhysicsEngine", "Platform", "Runtime", "SeedCore", "Tools",
 			".vs", "x64", ".git", ".asset",

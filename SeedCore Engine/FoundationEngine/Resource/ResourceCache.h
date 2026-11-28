@@ -127,6 +127,7 @@ namespace SeedCore
 		{
 			"AIEngine",
 			"AudioEngine",
+			"Claude",
 			"CompiledShaderObject",
 			"Editor",
 			"External",
