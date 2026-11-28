@@ -8,13 +8,19 @@ namespace SeedCore
 		total_ += static_cast<Double>(delta);
 	}
 
-	Float WorldTimer::DeltaTime()const
+	FrameTimer WorldTimer::Frame()const
 	{
-		return delta_;
+		FrameTimer timer;
+		timer.scaled_ = delta_;
+		timer.unscaled_ = delta_;
+		return timer;
 	}
 
-	Float WorldTimer::TotalTime()const
+	TotalTimer WorldTimer::Total()const
 	{
-		return static_cast<Float>(total_);
+		TotalTimer timer;
+		timer.scaled_ = static_cast<Float>(total_);
+		timer.unscaled_ = static_cast<Float>(total_);
+		return timer;
 	}
 }

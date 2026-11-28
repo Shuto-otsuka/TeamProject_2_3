@@ -93,7 +93,7 @@ void GoalSystem::OnTick(float elapsedTime)
 		// リザルト時はゲームは止まってほしいのでタイムスケール0
 		// これより先はタイムスケールに関係ないタイマーを使う
 		world.GetService<GameTimer>()->TimeScale(0.0f);
-		resultTimer_ += world.GetService<GameTimer>()->UnscaledDeltaTime();
+		resultTimer_ += world.GetService<GameTimer>()->Frame().unscaled_;
 
 		// 上がってちょっと超えて下がる感じの動き
 		float scale = Easing::OutBack(0.05f, 1.0f, resultTimer_ / directionTime_, 2.68f);
@@ -124,7 +124,7 @@ void GoalSystem::OnTick(float elapsedTime)
 			}
 		}
 
-		float deltaTime = world.GetService<GameTimer>()->UnscaledDeltaTime();
+		float deltaTime = world.GetService<GameTimer>()->Frame().unscaled_;
 		// それぞれで倍率を常に掛けるためにループを回す
 		for (Actor actor : {toNextSceneActor_, toTitleSceneActor_, toRetrySceneActor_})
 		{

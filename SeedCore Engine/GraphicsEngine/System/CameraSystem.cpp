@@ -11,7 +11,7 @@
 
 namespace SeedCore
 {
-	void CameraSystem::Update(World& world, GameTimer& timer, Float renderWidth, Float renderHeight)
+	void CameraSystem::Execute(World& world, GameTimer& timer, Float renderWidth, Float renderHeight)
 	{
 		SyncCameraBrains(world, renderWidth / renderHeight);
 
@@ -149,7 +149,7 @@ namespace SeedCore
 		}
 
 		freeCamera_.Resize(renderWidth, renderHeight);
-		freeCamera_.Tick(timer.ScaledDeltaTime());
+		freeCamera_.Tick(timer.Frame().scaled_);
 
 		sceneConstantBuffer_.view_ = freeCamera_.View();
 		sceneConstantBuffer_.inverseView_ = freeCamera_.InverseView();
@@ -166,8 +166,8 @@ namespace SeedCore
 		sceneConstantBuffer_.fieldOfView_ = freeCamera_.Fov();
 		sceneConstantBuffer_.nearPlane_ = freeCamera_.Near();
 		sceneConstantBuffer_.farPlane_ = freeCamera_.Far();
-		sceneConstantBuffer_.totalTime_ = timer.ScaledTotalTime();
-		sceneConstantBuffer_.deltaTime_ = timer.ScaledDeltaTime();
+		sceneConstantBuffer_.totalTime_ = timer.Total().scaled_;
+		sceneConstantBuffer_.deltaTime_ = timer.Frame().scaled_;
 		sceneConstantBuffer_.screenSize_ = Vector2(renderWidth, renderHeight);
 		sceneConstantBuffer_.inverseScreenSize_ = Vector2(1.0f / renderWidth, 1.0f / renderHeight);
 		sceneConstantBuffer_.displaySize_ = sceneConstantBuffer_.screenSize_;
@@ -259,7 +259,7 @@ namespace SeedCore
 
 		if (blendElapsed_ < blendDuration_)
 		{
-			blendElapsed_ += timer.ScaledDeltaTime();
+			blendElapsed_ += timer.Frame().scaled_;
 			Float blendRatio = Clamp(blendElapsed_ / blendDuration_, 0.0f, 1.0f);
 			blendRatio = blendRatio * blendRatio * (3.0f - 2.0f * blendRatio);
 			eye = Vector3::Lerp(blendFromEye_, eye, blendRatio);
@@ -311,8 +311,8 @@ namespace SeedCore
 		sceneConstantBuffer_.fieldOfView_ = activeCamera->fieldOfView_;
 		sceneConstantBuffer_.nearPlane_ = activeCamera->nearPlane_;
 		sceneConstantBuffer_.farPlane_ = activeCamera->farPlane_;
-		sceneConstantBuffer_.totalTime_ = timer.ScaledTotalTime();
-		sceneConstantBuffer_.deltaTime_ = timer.ScaledDeltaTime();
+		sceneConstantBuffer_.totalTime_ = timer.Total().scaled_;
+		sceneConstantBuffer_.deltaTime_ = timer.Frame().scaled_;
 		sceneConstantBuffer_.screenSize_ = Vector2(renderWidth, renderHeight);
 		sceneConstantBuffer_.inverseScreenSize_ = Vector2(1.0f / renderWidth, 1.0f / renderHeight);
 		sceneConstantBuffer_.displaySize_ = sceneConstantBuffer_.screenSize_;

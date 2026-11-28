@@ -502,6 +502,9 @@
     <ClCompile Include="Utility\Widgets.cpp">
       <Filter>Utility</Filter>
     </ClCompile>
+    <ClCompile Include="Time\TimerView.cpp">
+      <Filter>Time</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Log\DxFail.h">
@@ -1120,6 +1123,15 @@
     </ClInclude>
     <ClInclude Include="Utility\Widgets.h">
       <Filter>Utility</Filter>
+    </ClInclude>
+    <ClInclude Include="Time\FrameTimer.h">
+      <Filter>Time</Filter>
+    </ClInclude>
+    <ClInclude Include="Time\TotalTimer.h">
+      <Filter>Time</Filter>
+    </ClInclude>
+    <ClInclude Include="Time\TimerView.h">
+      <Filter>Time</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

@@ -32,11 +32,21 @@ namespace SeedCore
 		friend class ParticleFeature;
 
 	public:
+		enum class TimeFlag
+		{
+			Scaled,
+			Unscaled,
+		};
+
+	public:
 		SC_PAYLOAD_FIELD_EX("エフェクト", Effect)
 		Uint32 effectID_ = 0;
 
 		SC_REFLECTION_FIELD_EX("自動再生")
 		Bool autoPlay_ = true;
+
+		SC_REFLECTION_FIELD_EX("タイマーフラグ")
+		TimeFlag time_ = TimeFlag::Scaled;
 
 	public:
 		SEEDCORE_API void OnAwake();

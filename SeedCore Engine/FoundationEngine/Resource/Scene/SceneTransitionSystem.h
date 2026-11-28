@@ -8,6 +8,7 @@ namespace SeedCore
 	class ResourceCache;
 	class JobExecutor;
 	class Actor;
+	class TimerView;
 
 	class SceneTransitionSystem
 	{
@@ -28,7 +29,7 @@ namespace SeedCore
 
 		void LoadScene(World& world, ResourceCache& cache, JobExecutor& executor, Uint32 targetScene, Uint32 loadingScene, Float coverDuration, Float revealDuration);
 
-		void Update(World& world, ResourceCache& cache, Float deltaTime);
+		void Update(World& world, TimerView timer, ResourceCache& cache);
 
 		Bool Transitioning()const;
 

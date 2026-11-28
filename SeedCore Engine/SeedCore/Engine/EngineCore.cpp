@@ -6,6 +6,7 @@
 #include <FoundationEngine/Coroutine/CoroutineSystem.h>
 #include <FoundationEngine/Application/Application.h>
 #include <FoundationEngine/Time/GameTimer.h>
+#include <FoundationEngine/Time/TimerView.h>
 #include <FoundationEngine/Interop/QueryInstance.h>
 #include <FoundationEngine/Interop/RenderInstance.h>
 #include <FoundationEngine/World/Layer/LayerRegistry.h>
@@ -302,7 +303,7 @@ namespace SeedCore
 
 	Bool EngineCore::Splash()
 	{
-		splashSystem_.Update(resource_);
+		splashSystem_.Execute(resource_);
 		if (splashSystem_.Complete())
 		{
 			return false;
@@ -400,7 +401,7 @@ namespace SeedCore
 			if (!timer.Paused())
 			{
 				Benchmark::Begin("Coroutine");
-				CoroutineSystem::Update(timer.ScaledDeltaTime());
+				CoroutineSystem::Update(timer);
 				Benchmark::End("Coroutine");
 			}
 
@@ -425,30 +426,30 @@ namespace SeedCore
 			while (timer.Step())
 			{
 				Benchmark::Begin("ApplyRigidbody");
-				PhysicsSystem::ApplyRigidbody(*world_, timer.FixedDeltaTime());
+				PhysicsSystem::ApplyRigidbody(*world_, timer.Fixed());
 				Benchmark::End("ApplyRigidbody");
 
 				Benchmark::Begin("Jolt");
-				joltManager_->Execute(timer.FixedDeltaTime(), *world_);
+				joltManager_->Execute(timer.Fixed(), *world_);
 				Benchmark::End("Jolt");
 
-				system_.Step(*world_, timer.FixedDeltaTime());
+				system_.Step(*world_, timer.Fixed());
 			}
 			Benchmark::End("Physics");
 		}
 
 		Benchmark::Begin("Systems");
-		system_.Run(*world_, resource_, executor_, deltaTime, timer.ScaledDeltaTime(), timer.Playing());
+		system_.Run(*world_, timer, deltaTime, resource_, executor_);
 		Benchmark::End("Systems");
 
 		if (timer.Playing())
 		{
 			Benchmark::Begin("Scene");
-			sceneSystem_.Update(timer.ScaledDeltaTime());
+			sceneSystem_.Update(timer);
 			Benchmark::End("Scene");
 
 			Benchmark::Begin("Audio");
-			AudioSystem::Update(*world_, timer.ScaledDeltaTime());
+			AudioSystem::Update(*world_, timer);
 			Benchmark::End("Audio");
 		}
 
@@ -457,7 +458,7 @@ namespace SeedCore
 		Benchmark::End("CriAtom");
 
 		Benchmark::Begin("Effekseer");
-		effekseerManager_->Execute(timer.ScaledDeltaTime());
+		effekseerManager_->Execute(timer);
 		Benchmark::End("Effekseer");
 
 		Benchmark::End("Simulate");
@@ -476,7 +477,7 @@ namespace SeedCore
 		settings.frameGeneration_ = gameConfig.useFrameGeneration_;
 		graphics_.Configure(settings);
 		GameTimer& timer = *world_->GetService<GameTimer>();
-		graphics_.Update(timer.ScaledDeltaTime(), *world_);
+		graphics_.Update(*world_, timer);
 		graphics_.GameRender(timer, cameraSystem_, *world_, RenderViewOutput::Screen, outputRect_);
 		Benchmark::End("Render");
 	}

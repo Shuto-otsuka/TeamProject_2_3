@@ -8,7 +8,7 @@ namespace SeedCore
 	class ColliderSystem
 	{
 	public:
-		void Update(World& world);
+		void Execute(World& world);
 
 	public:
 		NODISCARD std::span<const ShapeDesc> Colliders()const;

@@ -7,6 +7,7 @@
 #include <FoundationEngine/World/WorldAccessor.h>
 #include <FoundationEngine/World/Actor/ActorAccessor.h>
 #include <FoundationEngine/World/ECS/Query/Query.h>
+#include <FoundationEngine/Time/TimerView.h>
 
 namespace SeedCore
 {
@@ -78,18 +79,22 @@ namespace SeedCore
 	* 聞く側と鳴らす側の部品を、毎フレーム更新する。
 	*
 	* @brief 部品を更新する
-	* @param world     部品を探す世界
-	* @param deltaTime 前のフレームからの時間
+	* @param world 部品を探す世界
+	* @param timer 前のフレームからの時間を持つタイマー
 	*
 	* [EN]
 	* Updates the listener and source parts every frame.
 	*
 	* @brief Updates the parts
-	* @param world     The world to look for parts in
-	* @param deltaTime Time since the last frame
+	* @param world The world to look for parts in
+	* @param timer Timer that holds the time since the last frame
 	*/
-	void AudioSystem::Update(World& world, Float deltaTime)
+	void AudioSystem::Update(World& world, TimerView timer)
 	{
+		/// [JP] 前のフレームからの時間を取り出す
+		/// [EN] Take out the time since the last frame
+		Float deltaTime = timer.Frame().scaled_;
+
 		/// [JP] まず音を聞く側を更新する
 		/// [EN] First update the listeners
 		DynamicArray<EntityID> audioListenerEntities;

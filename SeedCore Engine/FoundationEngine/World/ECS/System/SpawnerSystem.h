@@ -6,11 +6,12 @@ namespace SeedCore
 {
 	class World;
 	class CommandBuffer;
+	class TimerView;
 
 	class SpawnerSystem
 	{
 	public:
-		void Execute(CommandBuffer& cmd, World& world, Float deltaTime);
+		void Execute(World& world, TimerView timer, CommandBuffer& cmd);
 
 		void Reset();
 
