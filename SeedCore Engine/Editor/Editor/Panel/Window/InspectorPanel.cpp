@@ -239,7 +239,7 @@ namespace SeedCore
 
 		if (hasRemoveTag)
 		{
-			context_.scene_.history_.Push(MakePtr<ActorTagCommand>(*context_.world_.world_, WorldAccessor::Actors(*context_.world_.world_).Record(ActorAccessor::GetEntity(actor).GetID())->persistentID_, removeTag, false));
+			context_.scene_.history_.Push(MakePtr<ActorTagCommand>(*context_.world_.world_, actor, removeTag, false));
 			actor.RemoveTag(removeTag);
 		}
 		if (hasDeleteTag)
@@ -261,7 +261,7 @@ namespace SeedCore
 			if (!text.empty())
 			{
 				String newTag = String(std::string_view(text));
-				context_.scene_.history_.Push(MakePtr<ActorTagCommand>(*context_.world_.world_, WorldAccessor::Actors(*context_.world_.world_).Record(ActorAccessor::GetEntity(actor).GetID())->persistentID_, newTag, true));
+				context_.scene_.history_.Push(MakePtr<ActorTagCommand>(*context_.world_.world_, actor, newTag, true));
 				actor.AddTag(newTag);
 			}
 			std::ranges::fill(newTagBuffer_, '\0');
@@ -292,7 +292,7 @@ namespace SeedCore
 				Bool hasTag = actor.HasTag(tag);
 				if (ImGui::Checkbox(tag.c_str(), &hasTag))
 				{
-					context_.scene_.history_.Push(MakePtr<ActorTagCommand>(*context_.world_.world_, WorldAccessor::Actors(*context_.world_.world_).Record(ActorAccessor::GetEntity(actor).GetID())->persistentID_, tag, hasTag));
+					context_.scene_.history_.Push(MakePtr<ActorTagCommand>(*context_.world_.world_, actor, tag, hasTag));
 					if (hasTag)
 					{
 						actor.AddTag(tag);
@@ -356,9 +356,7 @@ namespace SeedCore
 				Bool isSelected = (index == currentLayer);
 				if (ImGui::Checkbox("##Select", &isSelected) && isSelected)
 				{
-					String oldLayerName = actor.LayerName();
-					String newLayerName = layerNames[index];
-					context_.scene_.history_.Push(MakePtr<ActorLayerCommand>(*context_.world_.world_, WorldAccessor::Actors(*context_.world_.world_).Record(ActorAccessor::GetEntity(actor).GetID())->persistentID_, oldLayerName, newLayerName));
+					context_.scene_.history_.Push(MakePtr<ActorLayerCommand>(*context_.world_.world_, actor, layerNames[index]));
 					actor.Layer(index);
 				}
 
@@ -444,7 +442,7 @@ namespace SeedCore
 		{
 			if (ImGui::MenuItem("コンポーネントを削除"))
 			{
-				context_.scene_.history_.Push(MakePtr<ComponentRemoveCommand>(*context_.world_.world_, WorldAccessor::Actors(*context_.world_.world_).Record(ActorAccessor::GetEntity(actor).GetID())->persistentID_, componentID, componentName, componentData));
+				context_.scene_.history_.Push(MakePtr<ComponentRemoveCommand>(*context_.world_.world_, actor, componentID));
 				actor.RemoveComponent(componentID);
 				removed = true;
 			}
@@ -687,7 +685,7 @@ namespace SeedCore
 			{
 				if (ImGui::MenuItem("コンポーネントを削除"))
 				{
-					context_.scene_.history_.Push(MakePtr<ComponentRemoveCommand>(*context_.world_.world_, WorldAccessor::Actors(*context_.world_.world_).Record(ActorAccessor::GetEntity(actor).GetID())->persistentID_, componentBaseID, componentName, componentData));
+					context_.scene_.history_.Push(MakePtr<ComponentRemoveCommand>(*context_.world_.world_, actor, componentBaseID));
 					actor.RemoveComponent(componentBaseID);
 					removed = true;
 				}

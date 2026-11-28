@@ -813,6 +813,14 @@ namespace SeedCore
 				ReflectionRegistry::Register(String("Effect"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					Effect& obj = *static_cast<Effect*>(ptr);
 					outInfo.push_back({ String("自動再生"), offsetof(Effect, autoPlay_), AttributeType::Bool });
+					{
+						FieldInfo fi;
+						fi.name_ = String("タイマーフラグ");
+						fi.offset_ = offsetof(Effect, time_);
+						fi.type_ = AttributeType::Enum;
+						fi.enum_.typeName_ = String("Effect::TimeFlag");
+						outInfo.push_back(std::move(fi));
+					}
 				});
 			}
 		};
@@ -6054,6 +6062,18 @@ namespace SeedCore
 			}
 		};
 		static RegisterEnum_CausticsTechnique global_CausticsTechnique_enum_register;
+
+		struct RegisterEnum_Effect_TimeFlag
+		{
+			RegisterEnum_Effect_TimeFlag()
+			{
+				EnumRegistry::Register(String("Effect::TimeFlag"), {
+					{ static_cast<Int>(Effect::TimeFlag::Scaled), String("Scaled") },
+					{ static_cast<Int>(Effect::TimeFlag::Unscaled), String("Unscaled") },
+				});
+			}
+		};
+		static RegisterEnum_Effect_TimeFlag global_Effect_TimeFlag_enum_register;
 
 		struct RegisterEnum_GlobalIlluminationTechnique
 		{

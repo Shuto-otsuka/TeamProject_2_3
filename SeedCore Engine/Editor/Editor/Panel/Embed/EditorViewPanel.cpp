@@ -99,7 +99,7 @@ namespace SeedCore
 			}
 			if (ImGui::IsKeyPressed(ImGuiKey_Delete, false))
 			{
-				ActorEditing::DeleteSelection(context_);
+				ActorEditing::DeleteSelection(context_, World::DestroyFlag::Companion);
 			}
 		}
 	}

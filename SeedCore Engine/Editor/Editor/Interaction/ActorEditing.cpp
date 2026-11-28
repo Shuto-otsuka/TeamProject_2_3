@@ -1,22 +1,20 @@
 #include <Editor/Editor/Interaction/ActorEditing.h>
 #include <Editor/Editor/Context/EditorContext.h>
-#include <FoundationEngine/World/World.h>
-#include <FoundationEngine/World/WorldAccessor.h>
-#include <FoundationEngine/World/Actor/ActorAccessor.h>
+#include <FoundationEngine/Resource/Prefab/PrefabBlueprint.h>
 #include <FoundationEngine/Resource/Prefab/PrefabRegistry.h>
+#include <FoundationEngine/Resource/ResourceCache.h>
+#include <FoundationEngine/World/Actor/ActorAccessor.h>
 #include <FoundationEngine/World/Command/ActorCommand.h>
 #include <FoundationEngine/World/Command/CompoundCommand.h>
-#include <FoundationEngine/Resource/Blueprint/BlueprintNode.h>
-#include <FoundationEngine/Resource/Prefab/PrefabBlueprint.h>
-#include <FoundationEngine/Resource/ResourceCache.h>
+#include <FoundationEngine/World/World.h>
 
 namespace SeedCore
 {
-	void ActorEditing::DeleteActor(EditorContext& context, Actor actor, CompoundCommand* group)
+	void ActorEditing::DeleteActor(EditorContext& context, Actor actor, World::DestroyFlag flag, CompoundCommand* group)
 	{
 		SeedCore::erase_if(context.selection_.actors_, [actor](Actor selected) { return selected == actor; });
 
-		ResourcePtr<Command> command = MakePtr<ActorDeleteCommand>(*context.world_.world_, *context.world_.resource_, actor);
+		ResourcePtr<Command> command = MakePtr<ActorDeleteCommand>(*context.world_.world_, *context.world_.resource_, actor, flag);
 		if (group)
 		{
 			group->Add(std::move(command));
@@ -26,17 +24,35 @@ namespace SeedCore
 			context.scene_.history_.Push(std::move(command));
 		}
 
-		context.world_.world_->DestroyActor(actor);
+		context.world_.world_->DestroyActor(actor, flag);
 	}
 
-	void ActorEditing::DeleteSelection(EditorContext& context)
+	void ActorEditing::DeleteSelection(EditorContext& context, World::DestroyFlag flag)
 	{
-		DynamicArray<Actor> toDelete = context.selection_.actors_;
+		DynamicArray<Actor> targets;
+		for (Actor actor : context.selection_.actors_)
+		{
+			Bool ancestorSelected = flag != World::DestroyFlag::Loneliness && std::ranges::any_of(context.selection_.actors_, [&](Actor other)
+				{
+					for (Actor ancestor = actor.Parent();ancestor;ancestor = ancestor.Parent())
+					{
+						if (ancestor == other)
+						{
+							return true;
+						}
+					}
+					return false;
+				});
+			if (!ancestorSelected)
+			{
+				targets.push_back(actor);
+			}
+		}
 
 		ResourcePtr<CompoundCommand> group = MakePtr<CompoundCommand>();
-		for (Actor actor : toDelete)
+		for (Actor actor : targets)
 		{
-			DeleteActor(context, actor, group.get());
+			DeleteActor(context, actor, flag, group.get());
 		}
 
 		if (!group->Empty())
@@ -61,7 +77,7 @@ namespace SeedCore
 		{
 			Bool ancestorSelected = std::ranges::any_of(toDuplicate, [&](Actor other)
 				{
-					for (Actor ancestor = actor.Parent(); ancestor; ancestor = ancestor.Parent())
+					for (Actor ancestor = actor.Parent();ancestor;ancestor = ancestor.Parent())
 					{
 						if (ancestor == other)
 						{
@@ -86,15 +102,8 @@ namespace SeedCore
 				continue;
 			}
 
-			DynamicArray<BlueprintNode> nodes;
-			BlueprintNode::Capture(duplicate, nodes);
-			Actor duplicateParent = duplicate.Parent();
-			ActorRegistry& actors = WorldAccessor::Actors(*context.world_.world_);
-			Uint32 duplicateParentPersistentID = duplicateParent ? actors.Record(ActorAccessor::GetEntity(duplicateParent).GetID())->persistentID_ : 0;
-			Uint32 actorPersistentID = actors.Record(ActorAccessor::GetEntity(actor).GetID())->persistentID_;
-			group->Add(MakePtr<ActorCreateCommand>(*context.world_.world_, *context.world_.resource_, nodes, duplicateParentPersistentID, actorPersistentID));
-
 			duplicate.Move(actor);
+			group->Add(MakePtr<ActorCreateCommand>(*context.world_.world_, *context.world_.resource_, duplicate));
 
 			newSelection.push_back(duplicate);
 		}
