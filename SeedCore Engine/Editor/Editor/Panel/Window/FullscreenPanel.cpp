@@ -11,7 +11,8 @@ namespace SeedCore
 
 	void FullscreenPanel::Draw()
 	{
-		if ((ImGui::IsKeyDown(ImGuiKey_LeftCtrl) || ImGui::IsKeyDown(ImGuiKey_RightCtrl)) && ImGui::IsKeyPressed(ImGuiKey_F11))
+		ImGuiIO& io = ImGui::GetIO();
+		if (!io.KeyCtrl && !io.KeyShift && !io.KeyAlt && ImGui::IsKeyPressed(ImGuiKey_F11, false))
 		{
 			open_ = !open_;
 		}

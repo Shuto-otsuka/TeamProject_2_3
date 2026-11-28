@@ -66,7 +66,8 @@ namespace SeedCore
 			Bool isPaused = context_.world_.timer_->Paused();
 			Bool quitRequested = context_.world_.world_->GetService<Application>()->ConsumeQuit();
 
-			if (!isPlaying && ImGui::IsKeyPressed(ImGuiKey_F5))
+			ImGuiIO& io = ImGui::GetIO();
+			if (!isPlaying && !io.KeyCtrl && !io.KeyShift && ImGui::IsKeyPressed(ImGuiKey_F5, false))
 			{
 				context_.world_.sceneSystem_->Capture(playModeScene_);
 				playModeMasterVolume_ = MixerSystem::MasterVolume();
@@ -80,7 +81,7 @@ namespace SeedCore
 				isPlaying = true;
 				ImGui::SetWindowFocus("ゲームビュー");
 			}
-			if (isPlaying && (ImGui::IsKeyPressed(ImGuiKey_F7) || quitRequested))
+			if (isPlaying && ((io.KeyShift && ImGui::IsKeyPressed(ImGuiKey_F5, false)) || quitRequested))
 			{
 				context_.world_.timer_->Stop();
 				context_.world_.sceneSystem_->Reset();
@@ -104,7 +105,7 @@ namespace SeedCore
 				EndPlayMemCheck();
 				ImGui::SetWindowFocus("エディタービュー");
 			}
-			if (isPlaying && ImGui::IsKeyPressed(ImGuiKey_F6))
+			if (!isPlaying && io.KeyCtrl && !io.KeyShift && ImGui::IsKeyPressed(ImGuiKey_F5, false))
 			{
 				if (isPaused)
 				{
