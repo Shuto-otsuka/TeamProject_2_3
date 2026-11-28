@@ -105,7 +105,7 @@ namespace SeedCore
 				EndPlayMemCheck();
 				ImGui::SetWindowFocus("エディタービュー");
 			}
-			if (!isPlaying && io.KeyCtrl && !io.KeyShift && ImGui::IsKeyPressed(ImGuiKey_F5, false))
+			if (isPlaying && io.KeyCtrl && !io.KeyShift && ImGui::IsKeyPressed(ImGuiKey_F5, false))
 			{
 				if (isPaused)
 				{
