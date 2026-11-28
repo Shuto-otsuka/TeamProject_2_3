@@ -222,7 +222,7 @@ namespace SeedCore
 
 		if (ImGui::Selectable(componentName.c_str(), false, ImGuiSelectableFlags_NoAutoClosePopups))
 		{
-			context_.scene_.history_.Push(MakePtr<ComponentAddCommand>(*context_.world_.world_, WorldAccessor::Actors(*context_.world_.world_).Record(ActorAccessor::GetEntity(actor).GetID())->persistentID_, componentID));
+			context_.scene_.history_.Push(MakePtr<ComponentAddCommand>(*context_.world_.world_, actor, componentID));
 			actor.AddComponent(componentID);
 			ImGui::CloseCurrentPopup();
 		}

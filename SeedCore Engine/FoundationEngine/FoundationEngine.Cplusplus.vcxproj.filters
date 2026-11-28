@@ -508,6 +508,9 @@
     <ClCompile Include="String\StringKernel.cpp">
       <Filter>String</Filter>
     </ClCompile>
+    <ClCompile Include="Time\TimerView.cpp">
+      <Filter>Time</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Log\DxFail.h">
@@ -1129,6 +1132,15 @@
     </ClInclude>
     <ClInclude Include="String\StringKernel.h">
       <Filter>String</Filter>
+    </ClInclude>
+    <ClInclude Include="Time\FrameTimer.h">
+      <Filter>Time</Filter>
+    </ClInclude>
+    <ClInclude Include="Time\TotalTimer.h">
+      <Filter>Time</Filter>
+    </ClInclude>
+    <ClInclude Include="Time\TimerView.h">
+      <Filter>Time</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

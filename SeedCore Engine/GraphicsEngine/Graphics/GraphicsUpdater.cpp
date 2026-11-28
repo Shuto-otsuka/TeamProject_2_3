@@ -12,6 +12,7 @@
 #include <GraphicsEngine/Resource/GraphicsModule.h>
 
 #include <FoundationEngine/Benchmark/Benchmark.h>
+#include <FoundationEngine/Time/TimerView.h>
 
 namespace SeedCore
 {
@@ -27,7 +28,7 @@ namespace SeedCore
 		shapeVisible_ = settings.shapeVisible_;
 	}
 
-	void GraphicsUpdater::Update(Float deltaTime, World& world, Float aspectRatio)
+	void GraphicsUpdater::Update(World& world, TimerView timer, Float aspectRatio)
 	{
 		Benchmark::Begin("GraphicsUpdate");
 
@@ -36,32 +37,32 @@ namespace SeedCore
 		BindlessHeap& resourceHeap = device_.ResourceHeap();
 
 		Benchmark::Begin("Font");
-		std::get<FontSystem>(systems_).Update(*resources.fontResource_, context.GetDevice(), *context.GetFrameTransferLane(), &resourceHeap);
+		std::get<FontSystem>(systems_).Execute(*resources.fontResource_, context.GetDevice(), *context.GetFrameTransferLane(), &resourceHeap);
 		Benchmark::End("Font");
 
 		Benchmark::Begin("Movie");
-		std::get<MovieSystem>(systems_).Update(*resources.movieResource_, world);
+		std::get<MovieSystem>(systems_).Execute(*resources.movieResource_, world);
 		std::get<MovieSystem>(systems_).Upload(*resources.movieResource_, context.GetDevice(), context.GetDirectList()->Get(), &resourceHeap);
 		Benchmark::End("Movie");
 
 		Benchmark::Begin("Effect");
-		std::get<EffectSystem>(systems_).Update(*resources.effectResource_, *resources.effekseerResource_, world, deltaTime);
+		std::get<EffectSystem>(systems_).Execute(world, timer, *resources.effectResource_, *resources.effekseerResource_);
 		Benchmark::End("Effect");
 
 		Benchmark::Begin("Celestial");
-		std::get<CelestialSystem>(systems_).Execute(world, deltaTime);
+		std::get<CelestialSystem>(systems_).Execute(world, timer);
 		Benchmark::End("Celestial");
 
 		Benchmark::Begin("Weather");
-		std::get<WeatherSystem>(systems_).Execute(world, deltaTime, std::get<CelestialSystem>(systems_).MonthOfYear());
+		std::get<WeatherSystem>(systems_).Execute(world, timer, std::get<CelestialSystem>(systems_).MonthOfYear());
 		Benchmark::End("Weather");
 
 		Benchmark::Begin("Collider");
-		std::get<ColliderSystem>(systems_).Update(world);
+		std::get<ColliderSystem>(systems_).Execute(world);
 		Benchmark::End("Collider");
 
 		Benchmark::Begin("Shape");
-		std::get<ShapeSystem>(systems_).Update(world, shapeVisible_, aspectRatio);
+		std::get<ShapeSystem>(systems_).Execute(world, shapeVisible_, aspectRatio);
 		Benchmark::End("Shape");
 
 		Benchmark::Begin("Animation");

@@ -9,6 +9,6 @@ namespace SeedCore
 	class FontSystem
 	{
 	public:
-		void Update(FontResource& fontResource, ID3D12Device* device, D3D12TransferLane& lane, BindlessHeap* bindlessHeap);
+		void Execute(FontResource& fontResource, ID3D12Device* device, D3D12TransferLane& lane, BindlessHeap* bindlessHeap);
 	};
 }

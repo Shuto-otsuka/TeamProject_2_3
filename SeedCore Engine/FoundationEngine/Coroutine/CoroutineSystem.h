@@ -3,6 +3,8 @@
 
 namespace SeedCore
 {
+	class TimerView;
+
 	struct TimeEntry
 	{
 		std::coroutine_handle<Coroutine::promise_type> handle_;
@@ -20,7 +22,7 @@ namespace SeedCore
 	class SEEDCORE_API CoroutineSystem
 	{
 	public:
-		static void Update(Float deltaTime);
+		static void Update(TimerView timer);
 
 		static void Cancel(EntityID entity);
 

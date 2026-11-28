@@ -1,4 +1,6 @@
 #pragma once
+#include <FoundationEngine/Time/FrameTimer.h>
+#include <FoundationEngine/Time/TotalTimer.h>
 
 namespace SeedCore
 {
@@ -7,9 +9,9 @@ namespace SeedCore
 	public:
 		void Tick(Float delta);
 
-		Float DeltaTime()const;
+		FrameTimer Frame()const;
 
-		Float TotalTime()const;
+		TotalTimer Total()const;
 
 	private:
 		Float delta_ = 0.0f;

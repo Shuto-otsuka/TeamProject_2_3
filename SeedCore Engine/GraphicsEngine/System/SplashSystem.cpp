@@ -23,7 +23,7 @@ namespace SeedCore
 		return true;
 	}
 
-	void SplashSystem::Update(const ResourceCache& resourceCache)
+	void SplashSystem::Execute(const ResourceCache& resourceCache)
 	{
 		if (phase_ == SplashPhase::Complete)
 		{

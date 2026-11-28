@@ -11,12 +11,14 @@
 #include <FoundationEngine/World/ECS/Query/Query.h>
 #include <FoundationEngine/World/ECS/Component/Active.h>
 #include <FoundationEngine/Resource/Gateway.h>
+#include <FoundationEngine/Time/TimerView.h>
 
 namespace SeedCore
 {
-	void EffectSystem::Update(EffectResource& effectResource, EffekseerResource& effekseerResource, World& world, Float deltaTime)
+	void EffectSystem::Execute(World& world, TimerView timer, EffectResource& effectResource, EffekseerResource& effekseerResource)
 	{
 		EffekseerManager& effekseerManager = Gateway::GetEffekseerManager();
+		FrameTimer frame = timer.Frame();
 
 		Query<Read<Active>, Write<Effect>> query(world);
 		query.ForEach([&](EntityID entityID, const Active& active, Effect& effect)
@@ -41,6 +43,7 @@ namespace SeedCore
 					return;
 				}
 
+				Float deltaTime = effect.time_ == Effect::TimeFlag::Unscaled ? frame.unscaled_ : frame.scaled_;
 				effect.delta_ = deltaTime;
 				effect.age_ += deltaTime;
 				effect.spawnAccumulators_.resize(asset->emitters_.size(), 0.0f);
@@ -178,6 +181,7 @@ namespace SeedCore
 								effekseerManager.Transform(handle, matrix);
 								effekseerManager.Speed(handle, speed);
 								effekseerManager.Color(handle, Color(color));
+								effekseerManager.Time(handle, effect.time_);
 							};
 						apply(playback.current_);
 						apply(playback.previous_);

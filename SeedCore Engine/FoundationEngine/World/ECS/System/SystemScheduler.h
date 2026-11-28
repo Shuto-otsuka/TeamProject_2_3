@@ -11,6 +11,7 @@ namespace SeedCore
 	class World;
 	class ResourceCache;
 	class JobExecutor;
+	class GameTimer;
 
 	class SEEDCORE_API SystemScheduler
 	{
@@ -19,7 +20,7 @@ namespace SeedCore
 
 		~SystemScheduler() = default;
 
-		void Run(World& world, ResourceCache& cache, JobExecutor& executor, Float worldElapsedTime, Float gameElapsedTime, Bool isPlaying = true);
+		void Run(World& world, const GameTimer& timer, Float worldElapsedTime, ResourceCache& cache, JobExecutor& executor);
 
 		void Step(World& world, Float fixedTime);
 

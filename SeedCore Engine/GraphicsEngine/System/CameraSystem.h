@@ -20,7 +20,7 @@ namespace SeedCore
 	class SEEDCORE_API CameraSystem
 	{
 	public:
-		void Update(World& world, GameTimer& timer, Float renderWidth, Float renderHeight);
+		void Execute(World& world, GameTimer& timer, Float renderWidth, Float renderHeight);
 
 		void Navigate(Float deltaTime);
 

@@ -86,7 +86,8 @@ namespace SeedCore
 				{ "Actor を別の Actor へドラッグ&ドロップ", "親子付け替え" },
 				{ "Actor をコンテンツドロワーへドラッグ&ドロップ", "Prefab として保存" },
 				{ "Ctrl + D", "選択中の Actor を複製" },
-				{ "Delete", "選択中の Actor を削除" },
+				{ "Delete", "選択中の Actor を子ごと削除" },
+				{ "Alt + Delete", "選択中の Actor を子を残して削除" },
 			};
 			DrawShortCutTable("##HierarchyShortCuts", hierarchyEntries, std::size(hierarchyEntries));
 

@@ -8,6 +8,7 @@
 #include <FoundationEngine/Resource/Config/GameConfig.h>
 #include <FoundationEngine/Resource/Config/EditorConfig.h>
 #include <FoundationEngine/Log/Error.h>
+#include <FoundationEngine/Time/TimerView.h>
 
 namespace SeedCore
 {
@@ -125,7 +126,7 @@ namespace SeedCore
 		currentName_ = blueprint.Name();
 	}
 
-	void SceneSystem::Update(Float deltaTime)
+	void SceneSystem::Update(TimerView timer)
 	{
 		Scene::system_ = this;
 
@@ -148,7 +149,7 @@ namespace SeedCore
 		}
 		request_ = ChangeRequest();
 
-		transitionSystem_.Update(*world_, *resource_, deltaTime);
+		transitionSystem_.Update(*world_, timer, *resource_);
 
 		if (const SceneBlueprint* switched = transitionSystem_.ConsumeSwitchedScene())
 		{

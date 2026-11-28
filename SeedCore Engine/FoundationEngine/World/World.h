@@ -17,8 +17,15 @@ namespace SeedCore
 {
 	class SEEDCORE_API World
 	{
-	private:
 		friend class WorldAccessor;
+
+	public:
+		enum class DestroyFlag :Uint32
+		{
+			None = 0,
+			Companion = 1 << 0,
+			Loneliness = 1 << 1,
+		};
 
 	public:
 		~World();
@@ -29,7 +36,7 @@ namespace SeedCore
 	public:
 		Actor CreateActor(String name);
 
-		void DestroyActor(Actor actor);
+		void DestroyActor(Actor actor, DestroyFlag flag = DestroyFlag::Companion);
 
 		Actor GetActor(const String& name);
 

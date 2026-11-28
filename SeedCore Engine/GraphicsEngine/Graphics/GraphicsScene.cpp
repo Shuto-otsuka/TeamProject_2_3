@@ -112,8 +112,8 @@ namespace SeedCore
 		scene.showFlagsHigh_ = static_cast<Uint>(showFlags >> 32);
 		scene.debugSource_ = static_cast<Uint>(debugSource);
 		scene.viewKind_ = static_cast<Uint>(view.kind_);
-		scene.totalTime_ = timer.TotalTime();
-		scene.deltaTime_ = timer.DeltaTime();
+		scene.totalTime_ = timer.Total().unscaled_;
+		scene.deltaTime_ = timer.Frame().unscaled_;
 		scene.screenSize_ = Vector2(static_cast<Float>(nativeWidth_), static_cast<Float>(nativeHeight_));
 		scene.inverseScreenSize_ = Vector2(1.0f / nativeWidth_, 1.0f / nativeHeight_);
 		scene.displaySize_ = Vector2(static_cast<Float>(outputWidth_), static_cast<Float>(outputHeight_));
@@ -121,7 +121,7 @@ namespace SeedCore
 
 	void GraphicsScene::AddGameView(GameTimer& timer, CameraSystem& cameraSystem, World& world, RenderViewOutput output, const Vector4& outputRect)
 	{
-		cameraSystem.Update(world, timer, static_cast<Float>(nativeWidth_), static_cast<Float>(nativeHeight_));
+		cameraSystem.Execute(world, timer, static_cast<Float>(nativeWidth_), static_cast<Float>(nativeHeight_));
 
 		if (viewCount_ >= RenderViewCount)
 		{
@@ -194,8 +194,8 @@ namespace SeedCore
 		scene.fieldOfView_ = canvasCamera.Fov();
 		scene.nearPlane_ = canvasCamera.Near();
 		scene.farPlane_ = canvasCamera.Far();
-		scene.totalTime_ = timer.TotalTime();
-		scene.deltaTime_ = timer.DeltaTime();
+		scene.totalTime_ = timer.Total().unscaled_;
+		scene.deltaTime_ = timer.Frame().unscaled_;
 		scene.screenSize_ = Vector2(static_cast<Float>(nativeWidth_), static_cast<Float>(nativeHeight_));
 		scene.inverseScreenSize_ = Vector2(1.0f / nativeWidth_, 1.0f / nativeHeight_);
 		scene.displaySize_ = scene.screenSize_;

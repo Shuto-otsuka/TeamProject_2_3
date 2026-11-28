@@ -5,11 +5,13 @@
 #include <FoundationEngine/World/Actor/Actor.h>
 #include <FoundationEngine/World/Command/CommandBuffer.h>
 #include <FoundationEngine/World/ECS/Component/Lifetime.h>
+#include <FoundationEngine/Time/TimerView.h>
 
 namespace SeedCore
 {
-	void LifetimeSystem::Execute(CommandBuffer& cmd, World& world, Float deltaTime)
+	void LifetimeSystem::Execute(World& world, TimerView timer, CommandBuffer& cmd)
 	{
+		Float deltaTime = timer.Frame().scaled_;
 		Query<Read<Lifetime>> query(world);
 		query.ForEach([&](EntityID entityID, const Lifetime& lifetime)
 			{

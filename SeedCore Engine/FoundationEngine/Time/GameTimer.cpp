@@ -59,27 +59,23 @@ namespace SeedCore
 		accumulator_ = Min(accumulator_ + scaledDelta_, fixedDeltaTime_ * maxAccumulatedSteps);
 	}
 
-	Float GameTimer::ScaledDeltaTime()const
+	FrameTimer GameTimer::Frame()const
 	{
-		return scaledDelta_;
+		FrameTimer timer;
+		timer.scaled_ = static_cast<Float>(scaledDelta_);
+		timer.unscaled_ = static_cast<Float>(unscaledDelta_);
+		return timer;
 	}
 
-	Float GameTimer::UnscaledDeltaTime()const
+	TotalTimer GameTimer::Total()const
 	{
-		return unscaledDelta_;
+		TotalTimer timer;
+		timer.scaled_ = static_cast<Float>(scaledTotal_);
+		timer.unscaled_ = static_cast<Float>(unscaledTotal_);
+		return timer;
 	}
 
-	Float GameTimer::ScaledTotalTime()const
-	{
-		return static_cast<Float>(scaledTotal_);
-	}
-
-	Float GameTimer::UnscaledTotalTime()const
-	{
-		return static_cast<Float>(unscaledTotal_);
-	}
-
-	Float GameTimer::FixedDeltaTime()const
+	Float GameTimer::Fixed()const
 	{
 		return fixedDeltaTime_;
 	}

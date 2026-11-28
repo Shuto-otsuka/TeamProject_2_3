@@ -76,11 +76,8 @@ namespace SeedCore
 					if (preview->IsDelivery())
 					{
 						Actor dropped = *static_cast<const Actor*>(preview->Data);
-						Actor oldParent = dropped.Parent();
-						Uint32 oldParentId = oldParent ? WorldAccessor::Actors(*context_.world_.world_).Record(ActorAccessor::GetEntity(oldParent).GetID())->persistentID_ : 0;
-						Uint32 oldPrevSiblingId = PrevSiblingPersistentId(dropped);
+						context_.scene_.history_.Push(MakePtr<ActorReparentCommand>(*context_.world_.world_, dropped, Actor()));
 						dropped.Parent(Actor());
-						context_.scene_.history_.Push(MakePtr<ActorReparentCommand>(*context_.world_.world_, WorldAccessor::Actors(*context_.world_.world_).Record(ActorAccessor::GetEntity(dropped).GetID())->persistentID_, oldParentId, oldPrevSiblingId, 0));
 					}
 				}
 
@@ -162,9 +159,7 @@ namespace SeedCore
 				{
 					String uniqueName = GetUniqueName();
 					Actor actor = context_.world_.world_->CreateActor(uniqueName);
-					DynamicArray<BlueprintNode> nodes;
-					BlueprintNode::Capture(actor, nodes);
-					context_.scene_.history_.Push(MakePtr<ActorCreateCommand>(*context_.world_.world_, *context_.world_.resource_, nodes));
+					context_.scene_.history_.Push(MakePtr<ActorCreateCommand>(*context_.world_.world_, *context_.world_.resource_, actor));
 				}
 				ImGui::EndPopup();
 			}
@@ -179,7 +174,7 @@ namespace SeedCore
 				}
 				if (ImGui::IsKeyPressed(ImGuiKey_Delete, false))
 				{
-					ActorEditing::DeleteSelection(context_);
+					ActorEditing::DeleteSelection(context_, io.KeyAlt ? World::DestroyFlag::Loneliness : World::DestroyFlag::Companion);
 				}
 			}
 
@@ -195,9 +190,7 @@ namespace SeedCore
 			{
 				String uniqueName = GetUniqueName();
 				Actor actor = context_.world_.world_->CreateActor(uniqueName);
-				DynamicArray<BlueprintNode> nodes;
-				BlueprintNode::Capture(actor, nodes);
-				context_.scene_.history_.Push(MakePtr<ActorCreateCommand>(*context_.world_.world_, *context_.world_.resource_, nodes));
+				context_.scene_.history_.Push(MakePtr<ActorCreateCommand>(*context_.world_.world_, *context_.world_.resource_, actor));
 			}
 
 			ImGui::Dummy(ImVec2(0.0f, 8.0f));
@@ -317,11 +310,8 @@ namespace SeedCore
 
 					if (preview->IsDelivery())
 					{
-						Actor oldParent = dropped.Parent();
-						Uint32 oldParentId = oldParent ? WorldAccessor::Actors(*context_.world_.world_).Record(ActorAccessor::GetEntity(oldParent).GetID())->persistentID_ : 0;
-						Uint32 oldPrevSiblingId = PrevSiblingPersistentId(dropped);
+						context_.scene_.history_.Push(MakePtr<ActorReparentCommand>(*context_.world_.world_, dropped, actor));
 						dropped.Parent(actor);
-						context_.scene_.history_.Push(MakePtr<ActorReparentCommand>(*context_.world_.world_, WorldAccessor::Actors(*context_.world_.world_).Record(ActorAccessor::GetEntity(dropped).GetID())->persistentID_, oldParentId, oldPrevSiblingId, WorldAccessor::Actors(*context_.world_.world_).Record(ActorAccessor::GetEntity(actor).GetID())->persistentID_));
 					}
 				}
 			}
@@ -355,15 +345,18 @@ namespace SeedCore
 				ActorEditing::DuplicationSelection(context_);
 				rangeAnchor_ = context_.selection_.Primary();
 			}
-			if (ImGui::MenuItem("Actorを削除"))
+			Bool loneliness = ImGui::MenuItem("子を残して削除");
+			Bool companion = ImGui::MenuItem("削除");
+			if (loneliness || companion)
 			{
+				World::DestroyFlag flag = loneliness ? World::DestroyFlag::Loneliness : World::DestroyFlag::Companion;
 				if (Selected(actor))
 				{
-					ActorEditing::DeleteSelection(context_);
+					ActorEditing::DeleteSelection(context_, flag);
 				}
 				else
 				{
-					ActorEditing::DeleteActor(context_, actor);
+					ActorEditing::DeleteActor(context_, actor, flag);
 				}
 				ImGui::EndPopup();
 				if (opened)
@@ -524,23 +517,5 @@ namespace SeedCore
 			context_.selection_.Select(actor);
 			rangeAnchor_ = actor;
 		}
-	}
-
-	Uint32 HierarchyPanel::PrevSiblingPersistentId(Actor actor)const
-	{
-		Actor parent = actor.Parent();
-		if (!parent)
-		{
-			return 0;
-		}
-
-		const DynamicArray<Actor>& siblings = parent.Children();
-		auto it = std::ranges::find(siblings, actor);
-		if (it == siblings.end() || it == siblings.begin())
-		{
-			return 0;
-		}
-
-		return WorldAccessor::Actors(*context_.world_.world_).Record(ActorAccessor::GetEntity(*(it - 1)).GetID())->persistentID_;
 	}
 }

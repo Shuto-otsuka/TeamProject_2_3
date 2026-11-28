@@ -16,6 +16,7 @@ namespace SeedCore
 
 	class GraphicsModule;
 	class RenderDevice;
+	class TimerView;
 	class World;
 
 	class GraphicsUpdater
@@ -29,7 +30,7 @@ namespace SeedCore
 		void Configure(const GraphicsSettings& settings);
 
 	public:
-		void Update(Float deltaTime, World& world, Float aspectRatio);
+		void Update(World& world, TimerView timer, Float aspectRatio);
 
 		NODISCARD const CelestialResult& Celestial()const;
 
