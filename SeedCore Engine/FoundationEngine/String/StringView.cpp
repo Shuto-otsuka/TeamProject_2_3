@@ -176,7 +176,7 @@ namespace SeedCore
 	{
 		if constexpr (sizeof(T) == 1)
 		{
-			return StringKernel::FindCharacter(reinterpret_cast<const Char*>(data_), size_, static_cast<Char*>(character)) != StringKernel::Npos;
+			return StringKernel::FindCharacter(reinterpret_cast<const Char*>(data_), size_, static_cast<Char>(character)) != StringKernel::Npos;
 		}
 		else
 		{
