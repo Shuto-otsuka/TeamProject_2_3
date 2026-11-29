@@ -2,6 +2,26 @@
 
 namespace SeedCore
 {
+	constinit const StaticArray<Uint64, 256> StringKernel::compress_ = []()
+		{
+			StaticArray<Uint64, 256> table = {};
+			for (Size mask = 0;mask < 256;++mask)
+			{
+				Uint64 lanes = 0;
+				Size slot = 0;
+				for (Size lane = 0;lane < 8;++lane)
+				{
+					if ((mask >> lane) & 1)
+					{
+						lanes |= static_cast<Uint64>(lane) << (slot * 8);
+						++slot;
+					}
+				}
+				table[mask] = lanes;
+			}
+			return table;
+		}();
+
 	Uint64 StringKernel::HashView(const Char* data, Size size)
 	{
 		auto read32 = [](const Char* pointer)
@@ -941,5 +961,392 @@ namespace SeedCore
 			}
 		}
 		return Npos;
+	}
+
+	Bool StringKernel::IsAscii(const Char* data, Size size)
+	{
+		auto read64 = [](const Char* pointer)
+			{
+				Uint64 value = 0;
+				std::memcpy(&value, pointer, sizeof(Uint64));
+				return value;
+			};
+		auto read32 = [](const Char* pointer)
+			{
+				Uint32 value = 0;
+				std::memcpy(&value, pointer, sizeof(Uint32));
+				return value;
+			};
+
+		if (size >= 32)
+		{
+			Size offset = 0;
+			while (offset + 128 <= size)
+			{
+				__m256i first = _mm256_loadu_si256(reinterpret_cast<const __m256i*>(data + offset));
+				__m256i second = _mm256_loadu_si256(reinterpret_cast<const __m256i*>(data + offset + 32));
+				__m256i third = _mm256_loadu_si256(reinterpret_cast<const __m256i*>(data + offset + 64));
+				__m256i fourth = _mm256_loadu_si256(reinterpret_cast<const __m256i*>(data + offset + 96));
+				if (_mm256_movemask_epi8(_mm256_or_si256(_mm256_or_si256(first, second), _mm256_or_si256(third, fourth))) != 0)
+				{
+					return false;
+				}
+				offset += 128;
+			}
+			__m256i combined = _mm256_loadu_si256(reinterpret_cast<const __m256i*>(data + size - 32));
+			while (offset + 32 <= size)
+			{
+				combined = _mm256_or_si256(combined, _mm256_loadu_si256(reinterpret_cast<const __m256i*>(data + offset)));
+				offset += 32;
+			}
+			return _mm256_movemask_epi8(combined) == 0;
+		}
+		if (size >= 16)
+		{
+			__m128i combined = _mm_or_si128(_mm_loadu_si128(reinterpret_cast<const __m128i*>(data)), _mm_loadu_si128(reinterpret_cast<const __m128i*>(data + size - 16)));
+			return _mm_movemask_epi8(combined) == 0;
+		}
+		if (size >= 8)
+		{
+			return ((read64(data) | read64(data + size - 8)) & 0x8080808080808080ull) == 0;
+		}
+		if (size >= 4)
+		{
+			return ((read32(data) | read32(data + size - 4)) & 0x80808080u) == 0;
+		}
+		Uint8 combined = 0;
+		for (Size index = 0;index < size;++index)
+		{
+			combined |= static_cast<Uint8>(data[index]);
+		}
+		return (combined & 0x80) == 0;
+	}
+
+	Bool StringKernel::IsUtf8(const Char* data, Size size)
+	{
+		__m256i leadHighs = _mm256_setr_epi64x(0x0202020202020202ll, 0x4915012180808080ll, 0x0202020202020202ll, 0x4915012180808080ll);
+		__m256i leadLows = _mm256_setr_epi64x(static_cast<Int64>(0xCBCBCB8B8383A3E7ull), static_cast<Int64>(0xCBCBDBCBCBCBCBCBull), static_cast<Int64>(0xCBCBCB8B8383A3E7ull), static_cast<Int64>(0xCBCBDBCBCBCBCBCBull));
+		__m256i nextHighs = _mm256_setr_epi64x(0x0101010101010101ll, 0x01010101BABAAEE6ll, 0x0101010101010101ll, 0x01010101BABAAEE6ll);
+		__m256i limits = _mm256_setr_epi64x(-1, -1, -1, static_cast<Int64>(0xBFDFEFFFFFFFFFFFull));
+		__m256i nibble = _mm256_set1_epi8(0x0F);
+		__m256i prior = _mm256_setzero_si256();
+		__m256i incomplete = _mm256_setzero_si256();
+		auto check = [&](__m256i block)
+			{
+				if (_mm256_movemask_epi8(block) == 0)
+				{
+					Bool valid = _mm256_testz_si256(incomplete, incomplete) != 0;
+					prior = block;
+					incomplete = _mm256_setzero_si256();
+					return valid;
+				}
+				__m256i shifted = _mm256_permute2x128_si256(prior, block, 0x21);
+				__m256i before1 = _mm256_alignr_epi8(block, shifted, 15);
+				__m256i before2 = _mm256_alignr_epi8(block, shifted, 14);
+				__m256i before3 = _mm256_alignr_epi8(block, shifted, 13);
+				__m256i leadHigh = _mm256_shuffle_epi8(leadHighs, _mm256_and_si256(_mm256_srli_epi16(before1, 4), nibble));
+				__m256i leadLow = _mm256_shuffle_epi8(leadLows, _mm256_and_si256(before1, nibble));
+				__m256i nextHigh = _mm256_shuffle_epi8(nextHighs, _mm256_and_si256(_mm256_srli_epi16(block, 4), nibble));
+				__m256i special = _mm256_and_si256(_mm256_and_si256(leadHigh, leadLow), nextHigh);
+				__m256i required = _mm256_and_si256(_mm256_or_si256(_mm256_subs_epu8(before2, _mm256_set1_epi8(0x60)), _mm256_subs_epu8(before3, _mm256_set1_epi8(0x70))), _mm256_set1_epi8(static_cast<Char>(0x80)));
+				__m256i error = _mm256_xor_si256(required, special);
+				prior = block;
+				incomplete = _mm256_subs_epu8(block, limits);
+				return _mm256_testz_si256(error, error) != 0;
+			};
+
+		Size offset = 0;
+		while (offset + 64 <= size)
+		{
+			__m256i first = _mm256_loadu_si256(reinterpret_cast<const __m256i*>(data + offset));
+			__m256i second = _mm256_loadu_si256(reinterpret_cast<const __m256i*>(data + offset + 32));
+			if (_mm256_movemask_epi8(_mm256_or_si256(first, second)) == 0)
+			{
+				if (!_mm256_testz_si256(incomplete, incomplete))
+				{
+					return false;
+				}
+				prior = second;
+			}
+			else if (!check(first) || !check(second))
+			{
+				return false;
+			}
+			offset += 64;
+		}
+		while (offset + 32 <= size)
+		{
+			if (!check(_mm256_loadu_si256(reinterpret_cast<const __m256i*>(data + offset))))
+			{
+				return false;
+			}
+			offset += 32;
+		}
+		alignas(32) Char tail[32] = {};
+		std::memcpy(tail, data + offset, size - offset);
+		return check(_mm256_loadu_si256(reinterpret_cast<const __m256i*>(tail)));
+	}
+
+	Size StringKernel::CountUtf8(const Char* data, Size size)
+	{
+		__m256i limit = _mm256_set1_epi8(-64);
+		Size continuations = 0;
+		Size offset = 0;
+		while (offset + 128 <= size)
+		{
+			Uint32 first = static_cast<Uint32>(_mm256_movemask_epi8(_mm256_cmpgt_epi8(limit, _mm256_loadu_si256(reinterpret_cast<const __m256i*>(data + offset)))));
+			Uint32 second = static_cast<Uint32>(_mm256_movemask_epi8(_mm256_cmpgt_epi8(limit, _mm256_loadu_si256(reinterpret_cast<const __m256i*>(data + offset + 32)))));
+			Uint32 third = static_cast<Uint32>(_mm256_movemask_epi8(_mm256_cmpgt_epi8(limit, _mm256_loadu_si256(reinterpret_cast<const __m256i*>(data + offset + 64)))));
+			Uint32 fourth = static_cast<Uint32>(_mm256_movemask_epi8(_mm256_cmpgt_epi8(limit, _mm256_loadu_si256(reinterpret_cast<const __m256i*>(data + offset + 96)))));
+			continuations += std::popcount((static_cast<Uint64>(second) << 32) | first) + std::popcount((static_cast<Uint64>(fourth) << 32) | third);
+			offset += 128;
+		}
+		while (offset + 32 <= size)
+		{
+			continuations += std::popcount(static_cast<Uint32>(_mm256_movemask_epi8(_mm256_cmpgt_epi8(limit, _mm256_loadu_si256(reinterpret_cast<const __m256i*>(data + offset))))));
+			offset += 32;
+		}
+		if (offset < size)
+		{
+			if (size >= 32)
+			{
+				Uint32 mask = static_cast<Uint32>(_mm256_movemask_epi8(_mm256_cmpgt_epi8(limit, _mm256_loadu_si256(reinterpret_cast<const __m256i*>(data + size - 32)))));
+				continuations += std::popcount(mask >> (32 - (size - offset)));
+			}
+			else
+			{
+				alignas(32) Char tail[32] = {};
+				std::memcpy(tail, data, size);
+				continuations += std::popcount(static_cast<Uint32>(_mm256_movemask_epi8(_mm256_cmpgt_epi8(limit, _mm256_load_si256(reinterpret_cast<const __m256i*>(tail))))));
+			}
+		}
+		return size - continuations;
+	}
+
+	Size StringKernel::EncodeUtf16(const Char* data, Size size, Char16* output)
+	{
+		Size offset = 0;
+		Size written = 0;
+		auto decode = [&]()
+			{
+				Uint8 lead = static_cast<Uint8>(data[offset]);
+				if (lead < 0x80)
+				{
+					output[written] = static_cast<Char16>(lead);
+					++offset;
+					++written;
+					return;
+				}
+				Size length = 0;
+				Uint32 code = 0;
+				Uint8 lower = 0x80;
+				Uint8 upper = 0xBF;
+				if (lead >= 0xC2 && lead <= 0xDF)
+				{
+					length = 2;
+					code = lead & 0x1F;
+				}
+				else if (lead >= 0xE0 && lead <= 0xEF)
+				{
+					length = 3;
+					code = lead & 0x0F;
+					lower = lead == 0xE0 ? 0xA0 : 0x80;
+					upper = lead == 0xED ? 0x9F : 0xBF;
+				}
+				else if (lead >= 0xF0 && lead <= 0xF4)
+				{
+					length = 4;
+					code = lead & 0x07;
+					lower = lead == 0xF0 ? 0x90 : 0x80;
+					upper = lead == 0xF4 ? 0x8F : 0xBF;
+				}
+				Size consumed = 1;
+				while (consumed < length && offset + consumed < size)
+				{
+					Uint8 next = static_cast<Uint8>(data[offset + consumed]);
+					if (next<lower || next>upper)
+					{
+						break;
+					}
+					code = (code << 6) | (next & 0x3F);
+					lower = 0x80;
+					upper = 0xBF;
+					++consumed;
+				}
+				if (consumed != length)
+				{
+					output[written] = static_cast<Char16>(0xFFFD);
+					++written;
+				}
+				else if (code >= 0x10000)
+				{
+					output[written] = static_cast<Char16>(0xD800 | ((code - 0x10000) >> 10));
+					output[written + 1] = static_cast<Char16>(0xDC00 | (code & 0x3FF));
+					written += 2;
+				}
+				else
+				{
+					output[written] = static_cast<Char16>(code);
+					++written;
+				}
+				offset += consumed;
+			};
+		auto compress = [](Uint32 mask)
+			{
+				__m128i lanes = _mm_cvtsi64_si128(static_cast<Int64>(compress_[mask]));
+				__m128i doubled = _mm_unpacklo_epi8(lanes, lanes);
+				return _mm_add_epi8(_mm_add_epi8(doubled, doubled), _mm_set1_epi16(0x0100));
+			};
+
+		if (IsUtf8(data, size))
+		{
+			while (offset + 18 <= size)
+			{
+				if (offset + 32 <= size)
+				{
+					__m256i block = _mm256_loadu_si256(reinterpret_cast<const __m256i*>(data + offset));
+					if (_mm256_movemask_epi8(block) == 0)
+					{
+						_mm256_storeu_si256(reinterpret_cast<__m256i*>(output + written), _mm256_cvtepu8_epi16(_mm256_castsi256_si128(block)));
+						_mm256_storeu_si256(reinterpret_cast<__m256i*>(output + written + 16), _mm256_cvtepu8_epi16(_mm256_extracti128_si256(block, 1)));
+						offset += 32;
+						written += 32;
+						continue;
+					}
+				}
+				__m128i first = _mm_loadu_si128(reinterpret_cast<const __m128i*>(data + offset));
+				if (_mm_movemask_epi8(_mm_cmpeq_epi8(_mm_and_si128(first, _mm_set1_epi8(static_cast<Char>(0xF0))), _mm_set1_epi8(static_cast<Char>(0xF0)))) != 0)
+				{
+					Size end = offset + 16;
+					while (offset < end)
+					{
+						decode();
+					}
+					continue;
+				}
+				__m128i second = _mm_loadu_si128(reinterpret_cast<const __m128i*>(data + offset + 1));
+				__m128i third = _mm_loadu_si128(reinterpret_cast<const __m128i*>(data + offset + 2));
+				Uint32 starts = ~static_cast<Uint32>(_mm_movemask_epi8(_mm_cmpeq_epi8(_mm_and_si128(first, _mm_set1_epi8(static_cast<Char>(0xC0))), _mm_set1_epi8(static_cast<Char>(0x80))))) & 0xFFFF;
+				__m256i lead = _mm256_cvtepu8_epi16(first);
+				__m256i next = _mm256_and_si256(_mm256_cvtepu8_epi16(second), _mm256_set1_epi16(0x3F));
+				__m256i last = _mm256_and_si256(_mm256_cvtepu8_epi16(third), _mm256_set1_epi16(0x3F));
+				__m256i two = _mm256_or_si256(_mm256_slli_epi16(_mm256_and_si256(lead, _mm256_set1_epi16(0x1F)), 6), next);
+				__m256i three = _mm256_or_si256(_mm256_or_si256(_mm256_slli_epi16(lead, 12), _mm256_slli_epi16(next, 6)), last);
+				__m256i code = _mm256_blendv_epi8(lead, two, _mm256_cmpgt_epi16(lead, _mm256_set1_epi16(0x7F)));
+				code = _mm256_blendv_epi8(code, three, _mm256_cmpgt_epi16(lead, _mm256_set1_epi16(0xDF)));
+				_mm_storeu_si128(reinterpret_cast<__m128i*>(output + written), _mm_shuffle_epi8(_mm256_castsi256_si128(code), compress(starts & 0xFF)));
+				written += std::popcount(starts & 0xFF);
+				_mm_storeu_si128(reinterpret_cast<__m128i*>(output + written), _mm_shuffle_epi8(_mm256_extracti128_si256(code, 1), compress(starts >> 8)));
+				written += std::popcount(starts >> 8);
+				Size carry = static_cast<Size>((static_cast<Uint8>(data[offset + 16]) & 0xC0) == 0x80);
+				offset += 16 + carry + (carry & static_cast<Size>((static_cast<Uint8>(data[offset + 17]) & 0xC0) == 0x80));
+			}
+		}
+		while (offset < size)
+		{
+			decode();
+		}
+		return written;
+	}
+
+	Size StringKernel::EncodeUtf8(const Char16* data, Size size, Char* output)
+	{
+		Size offset = 0;
+		Size written = 0;
+		auto decode = [&]()
+			{
+				Uint32 unit = static_cast<Uint32>(data[offset]);
+				if (unit < 0x80)
+				{
+					output[written] = static_cast<Char>(unit);
+					++offset;
+					++written;
+					return;
+				}
+				if (unit < 0x800)
+				{
+					output[written] = static_cast<Char>(0xC0 | (unit >> 6));
+					output[written + 1] = static_cast<Char>(0x80 | (unit & 0x3F));
+					++offset;
+					written += 2;
+					return;
+				}
+				Uint32 code = unit;
+				Size consumed = 1;
+				if ((unit & 0xF800) == 0xD800)
+				{
+					code = 0xFFFD;
+					if (unit < 0xDC00 && offset + 1 < size && (static_cast<Uint32>(data[offset + 1]) & 0xFC00) == 0xDC00)
+					{
+						code = 0x10000 + ((unit - 0xD800) << 10) + (static_cast<Uint32>(data[offset + 1]) - 0xDC00);
+						consumed = 2;
+					}
+				}
+				if (code >= 0x10000)
+				{
+					output[written] = static_cast<Char>(0xF0 | (code >> 18));
+					output[written + 1] = static_cast<Char>(0x80 | ((code >> 12) & 0x3F));
+					output[written + 2] = static_cast<Char>(0x80 | ((code >> 6) & 0x3F));
+					output[written + 3] = static_cast<Char>(0x80 | (code & 0x3F));
+					written += 4;
+				}
+				else
+				{
+					output[written] = static_cast<Char>(0xE0 | (code >> 12));
+					output[written + 1] = static_cast<Char>(0x80 | ((code >> 6) & 0x3F));
+					output[written + 2] = static_cast<Char>(0x80 | (code & 0x3F));
+					written += 3;
+				}
+				offset += consumed;
+			};
+		auto compress = [](Uint32 mask, Uint64 base)
+			{
+				return _mm_cvtsi64_si128(static_cast<Int64>(compress_[mask] + base));
+			};
+
+		while (offset + 16 <= size)
+		{
+			__m256i block = _mm256_loadu_si256(reinterpret_cast<const __m256i*>(data + offset));
+			if (_mm256_testz_si256(block, _mm256_set1_epi16(static_cast<Int16>(0xFF80))))
+			{
+				_mm_storeu_si128(reinterpret_cast<__m128i*>(output + written), _mm_packus_epi16(_mm256_castsi256_si128(block), _mm256_extracti128_si256(block, 1)));
+				offset += 16;
+				written += 16;
+				continue;
+			}
+			__m128i units = _mm256_castsi256_si128(block);
+			if (_mm_movemask_epi8(_mm_cmpeq_epi16(_mm_and_si128(units, _mm_set1_epi16(static_cast<Int16>(0xF800))), _mm_set1_epi16(static_cast<Int16>(0xD800)))) != 0)
+			{
+				Size end = offset + 8;
+				while (offset < end)
+				{
+					decode();
+				}
+				continue;
+			}
+			__m256i unit = _mm256_cvtepu16_epi32(units);
+			__m256i two = _mm256_or_si256(_mm256_or_si256(_mm256_srli_epi32(unit, 6), _mm256_slli_epi32(_mm256_and_si256(unit, _mm256_set1_epi32(0x3F)), 8)), _mm256_set1_epi32(0x80C0));
+			__m256i three = _mm256_or_si256(_mm256_or_si256(_mm256_srli_epi32(unit, 12), _mm256_slli_epi32(_mm256_and_si256(_mm256_srli_epi32(unit, 6), _mm256_set1_epi32(0x3F)), 8)), _mm256_or_si256(_mm256_slli_epi32(_mm256_and_si256(unit, _mm256_set1_epi32(0x3F)), 16), _mm256_set1_epi32(0x8080E0)));
+			__m256i wide = _mm256_cmpgt_epi32(unit, _mm256_set1_epi32(0x7F));
+			__m256i wider = _mm256_cmpgt_epi32(unit, _mm256_set1_epi32(0x7FF));
+			__m256i code = _mm256_blendv_epi8(_mm256_blendv_epi8(unit, two, wide), three, wider);
+			Uint32 keep = static_cast<Uint32>(_mm256_movemask_epi8(_mm256_or_si256(_mm256_set1_epi32(0xFF), _mm256_or_si256(_mm256_and_si256(wide, _mm256_set1_epi32(0xFF00)), _mm256_and_si256(wider, _mm256_set1_epi32(0xFF0000))))));
+			__m128i low = _mm256_castsi256_si128(code);
+			__m128i high = _mm256_extracti128_si256(code, 1);
+			_mm_storel_epi64(reinterpret_cast<__m128i*>(output + written), _mm_shuffle_epi8(low, compress(keep & 0xFF, 0)));
+			written += std::popcount(keep & 0xFF);
+			_mm_storel_epi64(reinterpret_cast<__m128i*>(output + written), _mm_shuffle_epi8(low, compress((keep >> 8) & 0xFF, 0x0808080808080808ull)));
+			written += std::popcount((keep >> 8) & 0xFF);
+			_mm_storel_epi64(reinterpret_cast<__m128i*>(output + written), _mm_shuffle_epi8(high, compress((keep >> 16) & 0xFF, 0)));
+			written += std::popcount((keep >> 16) & 0xFF);
+			_mm_storel_epi64(reinterpret_cast<__m128i*>(output + written), _mm_shuffle_epi8(high, compress(keep >> 24, 0x0808080808080808ull)));
+			written += std::popcount(keep >> 24);
+			offset += 8;
+		}
+		while (offset < size)
+		{
+			decode();
+		}
+		return written;
 	}
 }

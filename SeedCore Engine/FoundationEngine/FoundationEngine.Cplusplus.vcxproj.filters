@@ -511,6 +511,9 @@
     <ClCompile Include="Time\TimerView.cpp">
       <Filter>Time</Filter>
     </ClCompile>
+    <ClCompile Include="String\StringView.cpp">
+      <Filter>String</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Log\DxFail.h">
@@ -1141,6 +1144,9 @@
     </ClInclude>
     <ClInclude Include="Time\TimerView.h">
       <Filter>Time</Filter>
+    </ClInclude>
+    <ClInclude Include="String\StringView.h">
+      <Filter>String</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

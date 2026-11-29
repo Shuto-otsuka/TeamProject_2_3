@@ -1,8 +1,4 @@
 #pragma once
-#include <FoundationEngine/Utility/Types.h>
-#include <iterator>
-#include <stdexcept>
-#include <utility>
 
 namespace SeedCore
 {

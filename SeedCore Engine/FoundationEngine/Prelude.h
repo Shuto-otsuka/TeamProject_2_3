@@ -83,6 +83,7 @@
 #include <fstream>
 #include <functional>
 #include <future>
+#include <initializer_list>
 #include <iomanip>
 #include <iostream>
 #include <iterator>
@@ -102,6 +103,7 @@
 #include <source_location>
 #include <span>
 #include <sstream>
+#include <stdexcept>
 #include <stack>
 #include <string>
 #include <thread>
@@ -191,8 +193,11 @@
 #pragma clang diagnostic pop
 #endif
 
+
 #include <FoundationEngine/Utility/Types.h>
 #include <FoundationEngine/Utility/Keyword.h>
+
+#include <FoundationEngine/Log/Assert.h>
 
 #include <FoundationEngine/Utility/Array.h>
 #include <FoundationEngine/Utility/Bitset.h>
