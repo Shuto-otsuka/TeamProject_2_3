@@ -26,6 +26,7 @@
 #include <UserProject/Script/StageSelectButtonController.h>
 #include <UserProject/Script/StopController.h>
 #include <UserProject/Script/SwitchSystem.h>
+#include <UserProject/Script/SynchroMarkerController.h>
 #include <UserProject/Script/TitleChapterChangeSystem.h>
 #include <UserProject/Script/TitleLogoController.h>
 
@@ -55,6 +56,7 @@ extern "C" int _force_reflection_PlayerController = 0;
 extern "C" int _force_reflection_StageSelectButtonController = 0;
 extern "C" int _force_reflection_StopController = 0;
 extern "C" int _force_reflection_SwitchSystem = 0;
+extern "C" int _force_reflection_SynchroMarkerController = 0;
 extern "C" int _force_reflection_TitleChapterChangeSystem = 0;
 extern "C" int _force_reflection_TitleLogoController = 0;
 
@@ -640,6 +642,19 @@ namespace SeedCore
 			}
 		};
 		static Register_SwitchSystem global_SwitchSystem_register;
+
+		// ---- UserProject/Script/SynchroMarkerController.h ----
+		struct Register_SynchroMarkerController
+		{
+			Register_SynchroMarkerController()
+			{
+				ReflectionRegistry::Register(String("SynchroMarkerController"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
+					SynchroMarkerController& obj = *static_cast<SynchroMarkerController*>(ptr);
+					outInfo.push_back({ String("回転を追従させるかどうか"), offsetof(SynchroMarkerController, rotateFollow), AttributeType::Bool });
+				});
+			}
+		};
+		static Register_SynchroMarkerController global_SynchroMarkerController_register;
 
 		// ---- UserProject/Script/TitleChapterChangeSystem.h ----
 		struct Register_TitleChapterChangeSystem

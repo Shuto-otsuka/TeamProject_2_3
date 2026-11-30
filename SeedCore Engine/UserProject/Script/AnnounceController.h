@@ -20,7 +20,8 @@ public:
 		DEATH,
 		OPEN_GATE,
 		BREAKE_WALL,
-		SWITCH_ON
+		SWITCH_ON,
+		NO_SCAFFOLD,
 	};
 
 	SC_PAYLOAD_FIELD(Texture)
@@ -43,6 +44,8 @@ public:
 		SeedCore::Uint32 breakeWallImage;
 	SC_PAYLOAD_FIELD(Texture)
 		SeedCore::Uint32 switchOnImage;
+	SC_PAYLOAD_FIELD(Texture)
+		SeedCore::Uint32 noScaffoldImage;
 	SC_REFLECTION_FIELD()
 		float announceTime = 1.0f;
 	SC_REFLECTION_FIELD()

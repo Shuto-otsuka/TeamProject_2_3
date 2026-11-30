@@ -31,6 +31,19 @@ void BombController::OnStart()
     SeedCore::DynamicArray<SeedCore::Actor> children = GetActor().Children();
     SeedCore::Actor bombCountAudioActor = children[0];
     if (bombCountAudioActor)bombCountAudio = bombCountAudioActor.GetComponent<SeedCore::AudioSource>();
+
+    while (true)
+    {
+        //ターゲットへのベクトルの長さがゼロベクトルじゃなくなるまで方向を変え続ける
+        SeedCore::Vector3 direction = targetPoints[endNum] - targetPoints[startNum];
+
+        if (direction.Length() > 0.001f)break;
+
+        startNum++;
+        if (startNum > 3)startNum = 0;
+        endNum++;
+        if (endNum > 3)endNum = 0;
+    }
 }
 
 void BombController::OnTick(float elapsedTime)
@@ -82,26 +95,19 @@ void BombController::OnTick(float elapsedTime)
         SeedCore::Vector3 direction = targetPosition - position;
         SeedCore::Scale* scale = GetActor().GetComponent<SeedCore::Scale>();
         float length = direction.Length();
-        if (length < 0.001f)
+
+        direction.Normalize();
+        float radius = scale->x_ / 2.0f + 0.1f;//自分自身に当たらないように調整
+        SeedCore::Vector3 start = position + direction * radius;
+        SeedCore::RaycastHit hit;
+        SeedCore::Uint32 layerMask = ~(1 << 1) & ~(1 << 4);//プレイヤーとエリアを除くレイヤーマスク
+        if (GetActor().GetService<SeedCore::Physics>()->Raycast(start, direction, length, hit, layerMask))
         {
-            change = true;
-            isBlocked = false;
+            isBlocked = true;
         }
         else
         {
-            direction.Normalize();
-            float radius = scale->x_ / 2.0f + 0.1f;//自分自身に当たらないように調整
-            SeedCore::Vector3 start = position + direction * radius;
-            SeedCore::RaycastHit hit;
-            SeedCore::Uint32 layerMask = ~(1 << 1) & ~(1 << 4);//プレイヤーとエリアを除くレイヤーマスク
-            if (GetActor().GetService<SeedCore::Physics>()->Raycast(start, direction, length, hit, layerMask))
-            {
-                isBlocked = true;
-            }
-            else
-            {
-                isBlocked = false;
-            }
+            isBlocked = false;
         }
        
 
@@ -129,10 +135,18 @@ void BombController::OnTick(float elapsedTime)
             //方向転換
             moveRate = 0.0f;
 
-            startNum++;
-            if (startNum > 3)startNum = 0;
-            endNum++;
-            if (endNum > 3)endNum = 0;
+            while (true)
+            {
+                startNum++;
+                if (startNum > 3)startNum = 0;
+                endNum++;
+                if (endNum > 3)endNum = 0;
+
+                //ターゲットへのベクトルの長さがゼロベクトルじゃなくなるまで方向を変え続ける
+                direction = targetPoints[endNum] - targetPoints[startNum];
+
+                if (direction.Length() > 0.001f)break;
+            }
         }
 
         explosionTimer += elapsedTime;

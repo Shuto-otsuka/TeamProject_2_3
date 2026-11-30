@@ -65,6 +65,9 @@ void AnnounceController::StartAnnounce(Type type)
 	case AnnounceController::Type::SWITCH_ON:
 		image->textureID_ = switchOnImage;
 		break;
+	case AnnounceController::Type::NO_SCAFFOLD:
+		image->textureID_ = noScaffoldImage;
+		break;
 	default:
 		break;
 	}

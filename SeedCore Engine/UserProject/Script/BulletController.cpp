@@ -3,6 +3,7 @@
 #include"UserProject/Script/StopController.h"
 #include"UserProject/Script/BallReseterController.h"
 #include"UserProject/Script/HintSystem.h"
+#include"AnnounceController.h"
 #include<SeedCore/ScLog.h>
 #include<SeedCore/ScPrefab.h>
 #include<SeedCore/ScScreen.h>
@@ -13,6 +14,7 @@ void BulletController::OnStart()
     hintAudioActor = GetWorld().GetActor("AudioHint");
     thirdPersonCameraActor = GetWorld().GetActor("CameraBrain");
     firstPersonCameraActor = GetWorld().GetActor("FirstPersonCameraBrain");
+    announce = GetWorld().GetActor("Announce");
     playerController = player.GetComponent<PlayerController>();
     linearVelocity = GetActor().GetComponent<SeedCore::LinearVelocity>();
     angularVelocity = GetActor().GetComponent<SeedCore::AngularVelocity>();
@@ -156,6 +158,13 @@ void BulletController::OnTriggerEnter(SeedCore::Actor other)
                     stopEffectPosition->x_ = position->x_;
                     stopEffectPosition->y_ = position->y_;
                     stopEffectPosition->z_ = position->z_;
+                }
+
+                if (announce)
+                {
+                    //アナウンス
+                    AnnounceController* announceController = announce.GetComponent<AnnounceController>();
+                    announceController->StartAnnounce(AnnounceController::Type::NO_SCAFFOLD);
                 }
 
                 return;

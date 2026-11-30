@@ -41,6 +41,7 @@ namespace SeedCore
 					outInfo.push_back({ String("openGateImage"), offsetof(AnnounceController, openGateImage), AttributeType::Int, PayloadType::Texture });
 					outInfo.push_back({ String("breakeWallImage"), offsetof(AnnounceController, breakeWallImage), AttributeType::Int, PayloadType::Texture });
 					outInfo.push_back({ String("switchOnImage"), offsetof(AnnounceController, switchOnImage), AttributeType::Int, PayloadType::Texture });
+					outInfo.push_back({ String("noScaffoldImage"), offsetof(AnnounceController, noScaffoldImage), AttributeType::Int, PayloadType::Texture });
 				});
 			}
 		};
