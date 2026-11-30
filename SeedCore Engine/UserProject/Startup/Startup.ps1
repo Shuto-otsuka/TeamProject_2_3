@@ -58,9 +58,13 @@ foreach ($archive in $archives)
 	$destination = Join-Path $platformDirectory $name
 	$stamp = Join-Path $destination 'archive.sha256'
 	$hash = ($parts | ForEach-Object { (Get-FileHash -Path $_.FullName -Algorithm SHA256).Hash }) -join ''
-	if ((Test-Path $stamp) -and ((Get-Content -Path $stamp -Raw).Trim() -eq $hash) -and (@(Get-ChildItem -Path $destination -Force).Count -gt 1))
+	if (Test-Path $stamp)
 	{
-		continue
+		$count = @(Get-ChildItem -Path $destination -Recurse -File -Force | Where-Object { $_.FullName -ne $stamp }).Count
+		if ((Get-Content -Path $stamp -Raw).Trim() -eq "$hash $count")
+		{
+			continue
+		}
 	}
 
 	$zip = $archive.FullName
@@ -79,10 +83,18 @@ foreach ($archive in $archives)
 
 	if (Test-Path $destination)
 	{
-		Remove-Item -Path $destination -Recurse -Force
+		try
+		{
+			Remove-Item -Path $destination -Recurse -Force
+		}
+		catch
+		{
+			throw "$destination を消せません。Visual Studio とエディタを閉じてから、もう一度実行してください。`n$_"
+		}
 	}
 	[IO.Compression.ZipFile]::ExtractToDirectory($zip, $platformDirectory)
-	Set-Content -Path $stamp -Value $hash
+	$count = @(Get-ChildItem -Path $destination -Recurse -File -Force).Count
+	Set-Content -Path $stamp -Value "$hash $count"
 	if ($zip -ne $archive.FullName)
 	{
 		Remove-Item -Path $zip
