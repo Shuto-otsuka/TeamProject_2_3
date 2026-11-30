@@ -263,7 +263,7 @@ namespace SeedCore
 		std::wstring commandLine =
 			L"\"" + msbuildPath->wstring() + L"\" "
 			L"\"" + runtimeProject.wstring() + L"\" "
-			L"-t:Rebuild -p:Configuration=Release -p:Platform=x64 -m "
+			L"-t:Build -p:Configuration=Release -p:Platform=x64 -m "
 			L"\"-p:SolutionDir=" + solutionDirArgument + L"\"";
 
 		DynamicArray<Bool> projectCompleted(projectNames.size(), false);
