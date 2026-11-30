@@ -86,7 +86,8 @@ namespace SeedCore
 				{ "Actor を別の Actor へドラッグ&ドロップ", "親子付け替え" },
 				{ "Actor をコンテンツドロワーへドラッグ&ドロップ", "Prefab として保存" },
 				{ "Ctrl + D", "選択中の Actor を複製" },
-				{ "Delete", "選択中の Actor を削除" },
+				{ "Delete", "選択中の Actor を子ごと削除" },
+				{ "Alt + Delete", "選択中の Actor を子を残して削除" },
 			};
 			DrawShortCutTable("##HierarchyShortCuts", hierarchyEntries, std::size(hierarchyEntries));
 
@@ -149,8 +150,8 @@ namespace SeedCore
 			static const ShortCutEntry playEntries[] = 
 			{
 				{ "F5", "再生" },
-				{ "F6", "一時停止 / 再開" },
-				{ "F7", "停止" },
+				{ "Ctrl + F5", "一時停止 / 再開" },
+				{ "Shift + F5", "停止" },
 			};
 			DrawShortCutTable("##PlayShortCuts", playEntries, std::size(playEntries));
 
@@ -169,7 +170,7 @@ namespace SeedCore
 				{ "Ctrl + F4", "パフォーマンスプロファイラーを開く" },
 				{ "Ctrl + F8", "ToDoリストを開く" },
 				{ "Ctrl + F9", "バージョン情報を開く" },
-				{ "Ctrl + F11", "ゲームウィンドウの全画面表示切り替え" },
+				{ "F11", "ゲームウィンドウの全画面表示切り替え" },
 				{ "Alt + F4", "エディターの終了（未保存の変更があれば確認）" },
 			};
 			DrawShortCutTable("##MiscShortCuts", miscEntries, std::size(miscEntries));

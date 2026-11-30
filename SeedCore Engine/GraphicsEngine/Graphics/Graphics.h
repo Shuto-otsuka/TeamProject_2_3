@@ -1,5 +1,6 @@
 #pragma once
 #include <GraphicsEngine/Quality/Upscale.h>
+#include <FoundationEngine/Time/TimerView.h>
 
 namespace SeedCore
 {
@@ -67,7 +68,7 @@ namespace SeedCore
 		void End();
 
 	public:
-		void Update(Float deltaTime, World& world);
+		void Update(World& world, TimerView timer);
 
 	public:
 		void EditorRender(WorldTimer& timer, const EditorCamera& editorCamera, World& world, RenderViewMode viewMode, RenderDebugSource debugSource, Uint64 showFlags);

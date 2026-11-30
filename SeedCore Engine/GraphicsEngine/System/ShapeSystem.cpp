@@ -24,7 +24,7 @@
 
 namespace SeedCore
 {
-	void ShapeSystem::Update(World& world, Bool visible, Float aspectRatio)
+	void ShapeSystem::Execute(World& world, Bool visible, Float aspectRatio)
 	{
 		shapes_.clear();
 

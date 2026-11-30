@@ -24,7 +24,7 @@ namespace SeedCore
 
 		Bool Initialize(const EditorConfig& editorConfig);
 
-		void Update(const ResourceCache& resourceCache);
+		void Execute(const ResourceCache& resourceCache);
 
 		Bool Complete()const;
 

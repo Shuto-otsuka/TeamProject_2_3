@@ -6,6 +6,7 @@
 #include <FoundationEngine/World/Actor/ActorAccessor.h>
 #include <FoundationEngine/World/ECS/Query/Query.h>
 #include <FoundationEngine/World/ECS/Component/Active.h>
+#include <FoundationEngine/Time/TimerView.h>
 
 namespace SeedCore
 {
@@ -61,8 +62,9 @@ namespace SeedCore
 		}
 	}
 
-	void CelestialSystem::Execute(World& world, Float deltaTime)
+	void CelestialSystem::Execute(World& world, TimerView timer)
 	{
+		Float deltaTime = timer.Frame().scaled_;
 		enabled_ = false;
 		sunEnabled_ = false;
 		sunLightDriven_ = false;

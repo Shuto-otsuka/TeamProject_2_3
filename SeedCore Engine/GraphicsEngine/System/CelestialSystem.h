@@ -26,13 +26,15 @@ namespace SeedCore
 		Float skyHorizonColor_[3] = { 0.65f, 0.75f, 0.9f };
 	};
 
-	class World;
 	struct Celestial;
+
+	class TimerView;
+	class World;
 
 	class SEEDCORE_API CelestialSystem
 	{
 	public:
-		void Execute(World& world, Float deltaTime);
+		void Execute(World& world, TimerView timer);
 
 		NODISCARD const CelestialResult& Result()const;
 

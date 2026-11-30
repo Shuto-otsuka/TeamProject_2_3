@@ -9,7 +9,7 @@ namespace SeedCore
 	class ShapeSystem
 	{
 	public:
-		void Update(World& world, Bool visible, Float aspectRatio);
+		void Execute(World& world, Bool visible, Float aspectRatio);
 
 	public:
 		NODISCARD std::span<const ShapeDesc> Shapes()const;

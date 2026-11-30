@@ -18,7 +18,7 @@
 
 namespace SeedCore
 {
-	void ColliderSystem::Update(World& world)
+	void ColliderSystem::Execute(World& world)
 	{
 		colliders_.clear();
 

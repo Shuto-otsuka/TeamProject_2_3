@@ -208,9 +208,9 @@ namespace SeedCore
 		impl_->device_->DepthStencilHeap().Retire();
 	}
 
-	void Graphics::Update(Float deltaTime, World& world)
+	void Graphics::Update(World& world, TimerView timer)
 	{
-		impl_->updater_->Update(deltaTime, world, impl_->scene_->AspectRatio());
+		impl_->updater_->Update(world, timer, impl_->scene_->AspectRatio());
 	}
 
 	void Graphics::EditorRender(WorldTimer& timer, const EditorCamera& editorCamera, World& world, RenderViewMode viewMode, RenderDebugSource debugSource, Uint64 showFlags)

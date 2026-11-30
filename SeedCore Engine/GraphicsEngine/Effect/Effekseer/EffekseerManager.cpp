@@ -4,6 +4,7 @@
 #include <GraphicsEngine/D3D12/Context/D3D12CommandQueue.h>
 #include <GraphicsEngine/D3D12/Context/D3D12CommandList.h>
 #include <FoundationEngine/Resource/Gateway.h>
+#include <FoundationEngine/Time/GameTimer.h>
 
 namespace SeedCore
 {
@@ -48,9 +49,10 @@ namespace SeedCore
 		return true;
 	}
 
-	void EffekseerManager::Execute(Float elapsedTime)
+	void EffekseerManager::Execute(const GameTimer& timer)
 	{
-		totalTime_ += elapsedTime;
+		FrameTimer frame = timer.Frame();
+		totalTime_ += frame.scaled_;
 		memoryPool_->NewFrame();
 
 		SeedCore::erase_if(handles_, [this](Effekseer::Handle handle) { return !manager_->Exists(handle); });
@@ -65,8 +67,11 @@ namespace SeedCore
 		}
 		handles_.erase(handles_.begin(), handles_.begin() + static_cast<std::ptrdiff_t>(evicted));
 
+		manager_->SetTimeScaleByGroup(1, timer.TimeScale());
+		manager_->SetTimeScaleByGroup(2, 1.0f);
+
 		Effekseer::Manager::UpdateParameter updateParameter;
-		updateParameter.DeltaFrame = elapsedTime * 60.0f;
+		updateParameter.DeltaFrame = frame.unscaled_ * 60.0f;
 		manager_->Update(updateParameter);
 	}
 
@@ -196,6 +201,11 @@ namespace SeedCore
 				return static_cast<Uint8>(Clamp(value, 0.0f, 1.0f) * 255.0f + 0.5f);
 			};
 		manager_->SetAllColor(handle, Effekseer::Color(channel(color.r), channel(color.g), channel(color.b), channel(color.a)));
+	}
+
+	void EffekseerManager::Time(Effekseer::Handle handle, Effect::TimeFlag flag)
+	{
+		manager_->SetGroupMask(handle, flag == Effect::TimeFlag::Unscaled ? 2 : 1);
 	}
 
 	Effekseer::ManagerRef EffekseerManager::GetManager()const

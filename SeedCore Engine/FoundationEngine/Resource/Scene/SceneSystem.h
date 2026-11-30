@@ -5,11 +5,13 @@
 
 namespace SeedCore
 {
+	struct GameConfig;
+	struct EditorConfig;
+
 	class World;
 	class ResourceCache;
 	class JobExecutor;
-	struct GameConfig;
-	struct EditorConfig;
+	class TimerView;
 
 	class SEEDCORE_API SceneSystem :public NonTransferable
 	{
@@ -34,7 +36,7 @@ namespace SeedCore
 		void Restore(const SceneBlueprint& blueprint);
 
 	public:
-		void Update(Float deltaTime);
+		void Update(TimerView timer);
 
 		void Reset();
 

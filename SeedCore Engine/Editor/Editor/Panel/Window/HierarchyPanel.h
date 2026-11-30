@@ -27,8 +27,6 @@ namespace SeedCore
 
 		Bool Selected(Actor actor)const;
 
-		Uint32 PrevSiblingPersistentId(Actor actor)const;
-
 	private:
 		struct RowRect
 		{

@@ -4,6 +4,7 @@
 #include <FoundationEngine/World/WorldAccessor.h>
 #include <FoundationEngine/JobSystem/JobExecutor.h>
 #include <FoundationEngine/Math/Algorithm.h>
+#include <FoundationEngine/Time/TimerView.h>
 
 namespace SeedCore
 {
@@ -148,8 +149,9 @@ namespace SeedCore
 		LoadScene(world, cache, executor, std::filesystem::path(targetAsset->fullpath_.c_str()), std::filesystem::path(loadingAsset->fullpath_.c_str()), coverDuration, revealDuration);
 	}
 
-	void SceneTransitionSystem::Update(World& world, ResourceCache& cache, Float deltaTime)
+	void SceneTransitionSystem::Update(World& world, TimerView timer, ResourceCache& cache)
 	{
+		Float deltaTime = timer.Frame().scaled_;
 		switch (state_)
 		{
 		case State::WaitingBackground:

@@ -4,6 +4,7 @@
 #include <FoundationEngine/World/ECS/Query/Query.h>
 #include <FoundationEngine/World/World.h>
 #include <FoundationEngine/World/ECS/Component/Active.h>
+#include <FoundationEngine/Time/TimerView.h>
 
 namespace SeedCore
 {
@@ -127,8 +128,9 @@ namespace SeedCore
 		return WeatherType::Clear;
 	}
 
-	void WeatherSystem::Execute(World& world, Float deltaTime, Uint32 monthOfYear)
+	void WeatherSystem::Execute(World& world, TimerView timer, Uint32 monthOfYear)
 	{
+		Float deltaTime = timer.Frame().scaled_;
 		Query<Read<Active>, Write<Weather>> query(world);
 
 		Bool found = false;

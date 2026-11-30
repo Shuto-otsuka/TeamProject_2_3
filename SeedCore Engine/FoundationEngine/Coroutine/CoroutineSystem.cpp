@@ -1,4 +1,5 @@
 #include <FoundationEngine/Coroutine/CoroutineSystem.h>
+#include <FoundationEngine/Time/TimerView.h>
 
 namespace SeedCore
 {
@@ -8,8 +9,9 @@ namespace SeedCore
 	DynamicArray<std::coroutine_handle<Coroutine::promise_type>> CoroutineSystem::ready_;
 	DynamicArray<std::coroutine_handle<Coroutine::promise_type>> CoroutineSystem::resuming_;
 
-	void CoroutineSystem::Update(Float deltaTime)
+	void CoroutineSystem::Update(TimerView timer)
 	{
+		Float deltaTime = timer.Frame().scaled_;
 		for (TimeEntry& entry : timer_)
 		{
 			entry.remainingTime_ -= deltaTime;

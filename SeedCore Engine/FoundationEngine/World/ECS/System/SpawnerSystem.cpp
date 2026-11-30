@@ -6,11 +6,13 @@
 #include <FoundationEngine/World/Command/CommandBuffer.h>
 #include <FoundationEngine/World/ECS/Component/Spawner.h>
 #include <FoundationEngine/World/ECS/Component/Transform.h>
+#include <FoundationEngine/Time/TimerView.h>
 
 namespace SeedCore
 {
-	void SpawnerSystem::Execute(CommandBuffer& cmd, World& world, Float deltaTime)
+	void SpawnerSystem::Execute(World& world, TimerView timer, CommandBuffer& cmd)
 	{
+		Float deltaTime = timer.Frame().scaled_;
 		Query<Read<Spawner>> query(world);
 		query.ForEach([&](EntityID entityID, const Spawner& spawner)
 			{

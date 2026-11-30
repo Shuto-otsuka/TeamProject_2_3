@@ -1,4 +1,6 @@
 #pragma once
+#include <FoundationEngine/Time/FrameTimer.h>
+#include <FoundationEngine/Time/TotalTimer.h>
 
 namespace SeedCore
 {
@@ -15,15 +17,11 @@ namespace SeedCore
 
 		void Tick(Float worldDelta);
 
-		Float ScaledDeltaTime()const;
+		FrameTimer Frame()const;
 
-		Float UnscaledDeltaTime()const;
+		TotalTimer Total()const;
 
-		Float ScaledTotalTime()const;
-
-		Float UnscaledTotalTime()const;
-
-		Float FixedDeltaTime()const;
+		Float Fixed()const;
 
 		Bool Step();
 

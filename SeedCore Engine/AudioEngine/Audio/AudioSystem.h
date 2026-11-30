@@ -4,6 +4,7 @@ namespace SeedCore
 {
 	class World;
 	class AudioResource;
+	class TimerView;
 
 	/**
 	* [JP]
@@ -41,16 +42,16 @@ namespace SeedCore
 		* 聞く側と鳴らす側の部品を、毎フレーム更新する。
 		*
 		* @brief 部品を更新する
-		* @param world     部品を探す世界
-		* @param deltaTime 前のフレームからの時間
+		* @param world 部品を探す世界
+		* @param timer 前のフレームからの時間を持つタイマー
 		*
 		* [EN]
 		* Updates the listener and source parts every frame.
 		*
 		* @brief Updates the parts
-		* @param world     The world to look for parts in
-		* @param deltaTime Time since the last frame
+		* @param world The world to look for parts in
+		* @param timer Timer that holds the time since the last frame
 		*/
-		static void Update(World& world, Float deltaTime);
+		static void Update(World& world, TimerView timer);
 	};
 }

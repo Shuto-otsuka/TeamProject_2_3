@@ -7,7 +7,7 @@
 
 namespace SeedCore
 {
-	void MovieSystem::Update(MovieResource& movieResource, World& world)
+	void MovieSystem::Execute(MovieResource& movieResource, World& world)
 	{
 		Query<Read<Active>, Read<Movie>> query(world);
 		query.ForEach([&](EntityID entityID, const Active& active, const Movie& movie)

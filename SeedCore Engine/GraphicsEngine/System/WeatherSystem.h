@@ -3,14 +3,15 @@
 
 namespace SeedCore
 {
-	class World;
-
 	struct VolumetricCloudScapes;
+
+	class TimerView;
+	class World;
 
 	class SEEDCORE_API WeatherSystem
 	{
 	public:
-		void Execute(World& world, Float deltaTime, Uint32 monthOfYear);
+		void Execute(World& world, TimerView timer, Uint32 monthOfYear);
 
 	private:
 		static void GetTarget(WeatherType type, VolumetricCloudScapes& target);

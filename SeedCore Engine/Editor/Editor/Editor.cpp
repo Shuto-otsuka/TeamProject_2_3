@@ -155,12 +155,12 @@ namespace SeedCore
 
 		FocusedView focused = context_.view_.focused_;
 
-		Float deltaTime = worldTimer_.DeltaTime();
+		TimerView timer = worldTimer_;
 		if (focused != FocusedView::Editor && (focused == FocusedView::Game || gameTimer.Playing()))
 		{
-			deltaTime = gameTimer.ScaledDeltaTime();
+			timer = gameTimer;
 		}
-		graphics.Update(deltaTime, world);
+		graphics.Update(world, timer);
 
 		if (focused == FocusedView::Editor)
 		{
@@ -184,7 +184,7 @@ namespace SeedCore
 			request.meshAssetID_ = preview.timeline_.meshAssetID_;
 			request.animationAssetID_ = preview.timeline_.animationAssetID_;
 			request.time_ = preview.timeline_.time_;
-			graphics.PreviewRender(PreviewSlot::Timeline, request, preview.timeline_.camera_, worldTimer_.TotalTime());
+			graphics.PreviewRender(PreviewSlot::Timeline, request, preview.timeline_.camera_, worldTimer_.Total().unscaled_);
 		}
 		if (preview.modelTransform_.active_)
 		{
@@ -192,14 +192,14 @@ namespace SeedCore
 			request.meshAssetID_ = preview.modelTransform_.meshAssetID_;
 			request.world_ = preview.modelTransform_.worldMatrix_;
 			request.axes_ = true;
-			graphics.PreviewRender(PreviewSlot::ModelTransform, request, preview.modelTransform_.camera_, worldTimer_.TotalTime());
+			graphics.PreviewRender(PreviewSlot::ModelTransform, request, preview.modelTransform_.camera_, worldTimer_.Total().unscaled_);
 		}
 		if (preview.material_.active_)
 		{
 			PreviewRequest request;
 			request.meshAssetID_ = preview.material_.meshAssetID_;
 			request.surfaceAssetID_ = preview.material_.surfaceAssetID_;
-			graphics.PreviewRender(PreviewSlot::Material, request, preview.material_.camera_, worldTimer_.TotalTime());
+			graphics.PreviewRender(PreviewSlot::Material, request, preview.material_.camera_, worldTimer_.Total().unscaled_);
 		}
 		if (preview.skeletonController_.active_)
 		{
@@ -207,7 +207,7 @@ namespace SeedCore
 			request.meshAssetID_ = preview.skeletonController_.meshAssetID_;
 			request.bones_ = true;
 			request.joint_ = preview.skeletonController_.nodeIndex_;
-			graphics.PreviewRender(PreviewSlot::Skeleton, request, preview.skeletonController_.camera_, worldTimer_.TotalTime());
+			graphics.PreviewRender(PreviewSlot::Skeleton, request, preview.skeletonController_.camera_, worldTimer_.Total().unscaled_);
 		}
 		if (preview.avatar_.active_ && preview.avatar_.mesh_)
 		{
@@ -220,13 +220,13 @@ namespace SeedCore
 			{
 				request.regionTextures_[regionIndex] = preview.avatar_.regionTextureIndices_[regionIndex];
 			}
-			graphics.PreviewRender(PreviewSlot::Avatar, request, preview.avatar_.camera_, worldTimer_.TotalTime());
+			graphics.PreviewRender(PreviewSlot::Avatar, request, preview.avatar_.camera_, worldTimer_.Total().unscaled_);
 		}
 		if (preview.bootScreen_.active_ && preview.bootScreen_.texture_ && preview.bootScreen_.config_)
 		{
 			BootRequest request;
 			request.progress_ = preview.bootScreen_.progress_;
-			request.time_ = worldTimer_.TotalTime();
+			request.time_ = worldTimer_.Total().unscaled_;
 			request.config_ = preview.bootScreen_.config_;
 			request.texture_ = preview.bootScreen_.texture_;
 			graphics.PreviewRender(request, preview.bootScreen_.width_, preview.bootScreen_.height_);

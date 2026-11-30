@@ -6,6 +6,7 @@ namespace SeedCore
 {
 	class D3D12Context;
 	class D3D12CommandList;
+	class GameTimer;
 
 	class EffekseerManager :public NonCopyable
 	{
@@ -15,7 +16,7 @@ namespace SeedCore
 
 		Bool Initialize(D3D12Context& context);
 
-		void Execute(Float elapsedTime);
+		void Execute(const GameTimer& timer);
 
 		void Finalize();
 
@@ -34,6 +35,8 @@ namespace SeedCore
 		void Speed(Effekseer::Handle handle, Float speed);
 
 		void Color(Effekseer::Handle handle, const SeedCore::Color& color);
+
+		void Time(Effekseer::Handle handle, Effect::TimeFlag flag);
 
 	public:
 		NODISCARD Effekseer::ManagerRef GetManager()const;

@@ -10,6 +10,8 @@
 #include <FoundationEngine/World/ECS/Component/ComponentRegistry.h>
 #include <FoundationEngine/World/ECS/Component/Spawner.h>
 #include <FoundationEngine/World/ECS/Component/Lifetime.h>
+#include <FoundationEngine/Time/GameTimer.h>
+#include <FoundationEngine/Time/TimerView.h>
 
 namespace SeedCore
 {
@@ -59,8 +61,10 @@ namespace SeedCore
 		}
 	}
 
-	void SystemScheduler::Run(World& world, ResourceCache& cache, JobExecutor& executor, Float worldElapsedTime, Float gameElapsedTime, Bool isPlaying)
+	void SystemScheduler::Run(World& world, const GameTimer& timer, Float worldElapsedTime, ResourceCache& cache, JobExecutor& executor)
 	{
+		Float gameElapsedTime = timer.Frame().scaled_;
+		Bool isPlaying = timer.Playing();
 		if (isPlaying)
 		{
 			Benchmark::Begin("Transform");
@@ -93,14 +97,14 @@ namespace SeedCore
 		if (isPlaying)
 		{
 			systemGraph_.Clear();
-			systemGraph_.Add(Query<Read<Spawner>, Read<Lifetime>>::ReadSignature(), Query<Read<Spawner>, Read<Lifetime>>::WriteSignature(), [this, &world, gameElapsedTime]()
+			systemGraph_.Add(Query<Read<Spawner>, Read<Lifetime>>::ReadSignature(), Query<Read<Spawner>, Read<Lifetime>>::WriteSignature(), [this, &world, &timer]()
 				{
 					Benchmark::Begin("Spawner");
-					spawnerSystem_.Execute(commandBuffer_, world, gameElapsedTime);
+					spawnerSystem_.Execute(world, timer, commandBuffer_);
 					Benchmark::End("Spawner");
 
 					Benchmark::Begin("Lifetime");
-					lifetimeSystem_.Execute(commandBuffer_, world, gameElapsedTime);
+					lifetimeSystem_.Execute(world, timer, commandBuffer_);
 					Benchmark::End("Lifetime");
 				});
 
