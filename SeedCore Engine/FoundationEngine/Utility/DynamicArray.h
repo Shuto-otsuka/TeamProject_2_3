@@ -1,15 +1,4 @@
 #pragma once
-#include <FoundationEngine/Utility/Types.h>
-#include <algorithm>
-#include <cstring>
-#include <initializer_list>
-#include <iterator>
-#include <memory>
-#include <new>
-#include <stdexcept>
-#include <type_traits>
-#include <utility>
-#include <vector>
 
 namespace SeedCore
 {

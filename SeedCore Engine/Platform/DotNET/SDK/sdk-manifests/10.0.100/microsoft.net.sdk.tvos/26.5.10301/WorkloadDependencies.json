@@ -1,0 +1,15 @@
+{
+  "microsoft.net.sdk.tvos": {
+    "workload": {
+      "alias": [ "tvos" ],
+      "version": "26.5.10301"
+    },
+    "xcode": {
+      "version": "[26.6,)",
+      "recommendedVersion": "26.6"
+    },
+    "sdk": {
+      "version": "26.5"
+    }
+  }
+}

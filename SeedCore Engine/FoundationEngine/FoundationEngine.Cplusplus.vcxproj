@@ -104,6 +104,8 @@
     <ClCompile Include="Resource\Sharing\SharedCatalog.cpp" />
     <ClCompile Include="Resource\Sharing\SharedScene.cpp" />
     <ClCompile Include="Resource\Sharing\SharingWorker.cpp" />
+    <ClCompile Include="String\StringKernel.cpp" />
+    <ClCompile Include="String\StringView.cpp" />
     <ClCompile Include="Time\TimerView.cpp" />
     <ClCompile Include="Utility\Widgets.cpp" />
     <ClCompile Include="World\Actor\Actor.cpp" />
@@ -260,6 +262,8 @@
     <ClInclude Include="Resource\Sharing\SharedCatalog.h" />
     <ClInclude Include="Resource\Sharing\SharedScene.h" />
     <ClInclude Include="Resource\Sharing\SharingWorker.h" />
+    <ClInclude Include="String\StringKernel.h" />
+    <ClInclude Include="String\StringView.h" />
     <ClInclude Include="Time\FrameTimer.h" />
     <ClInclude Include="Time\TimerView.h" />
     <ClInclude Include="Time\TotalTimer.h" />
@@ -542,6 +546,7 @@
       <AdditionalIncludeDirectories>$(SolutionDir)..\;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
       <AdditionalOptions>/utf-8 /Zc:preprocessor %(AdditionalOptions)</AdditionalOptions>
+      <EnableEnhancedInstructionSet>AdvancedVectorExtensions2</EnableEnhancedInstructionSet>
     </ClCompile>
     <Link>
       <SubSystem>
@@ -570,6 +575,7 @@
       <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
       <FunctionLevelLinking>true</FunctionLevelLinking>
       <PreprocessorDefinitions>NDEBUG;_LIB;%(PreprocessorDefinitions);SEEDCORE_EXPORTS</PreprocessorDefinitions>
+      <EnableEnhancedInstructionSet>AdvancedVectorExtensions2</EnableEnhancedInstructionSet>
     </ClCompile>
     <Link>
       <SubSystem>
@@ -598,6 +604,7 @@
       <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
       <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
       <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
+      <EnableEnhancedInstructionSet>AdvancedVectorExtensions2</EnableEnhancedInstructionSet>
     </ClCompile>
     <Link>
       <SubSystem>
