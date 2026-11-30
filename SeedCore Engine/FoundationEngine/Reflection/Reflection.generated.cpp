@@ -192,7 +192,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("ドップラー倍率");
-						fi.offset_ = offsetof(AudioListener, dopplerMultiplier_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.dopplerMultiplier_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 10.0f;
@@ -213,17 +213,17 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("cueName_");
-						fi.offset_ = offsetof(AudioSource, cueName_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.cueName_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::String;
 						fi.editorVisible_ = false;
 						outInfo.push_back(std::move(fi));
 					}
-					outInfo.push_back({ String("自動再生"), offsetof(AudioSource, autoPlay_), AttributeType::Bool });
-					outInfo.push_back({ String("ループ再生"), offsetof(AudioSource, loop_), AttributeType::Bool });
+					outInfo.push_back({ String("自動再生"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.autoPlay_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Bool });
+					outInfo.push_back({ String("ループ再生"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.loop_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Bool });
 					{
 						FieldInfo fi;
 						fi.name_ = String("音量");
-						fi.offset_ = offsetof(AudioSource, volume_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.volume_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 5.0f;
@@ -232,17 +232,17 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("ピッチ(半音)");
-						fi.offset_ = offsetof(AudioSource, pitch_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.pitch_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = -12.0f;
 						fi.clampMax_ = 12.0f;
 						outInfo.push_back(std::move(fi));
 					}
-					outInfo.push_back({ String("立体音響"), offsetof(AudioSource, spatial_), AttributeType::Bool });
+					outInfo.push_back({ String("立体音響"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.spatial_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Bool });
 					{
 						FieldInfo fi;
 						fi.name_ = String("減衰開始距離");
-						fi.offset_ = offsetof(AudioSource, minDistance_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.minDistance_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<AudioSource*>(p); return o.spatial_; };
 						fi.clampMin_ = 0.0f;
@@ -252,7 +252,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("減衰終了距離");
-						fi.offset_ = offsetof(AudioSource, maxDistance_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.maxDistance_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<AudioSource*>(p); return o.spatial_; };
 						fi.clampMin_ = 0.0f;
@@ -274,7 +274,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("生存時間(秒)");
-						fi.offset_ = offsetof(Lifetime, duration_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.duration_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.05f;
 						fi.clampMax_ = 3600.0f;
@@ -295,7 +295,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("name_");
-						fi.offset_ = offsetof(Name, name_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.name_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::String;
 						fi.editorVisible_ = false;
 						outInfo.push_back(std::move(fi));
@@ -315,7 +315,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("x_");
-						fi.offset_ = offsetof(Position, x_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.x_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.editorVisible_ = false;
 						outInfo.push_back(std::move(fi));
@@ -323,7 +323,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("y_");
-						fi.offset_ = offsetof(Position, y_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.y_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.editorVisible_ = false;
 						outInfo.push_back(std::move(fi));
@@ -331,7 +331,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("z_");
-						fi.offset_ = offsetof(Position, z_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.z_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.editorVisible_ = false;
 						outInfo.push_back(std::move(fi));
@@ -351,7 +351,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("x_");
-						fi.offset_ = offsetof(Rotation, x_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.x_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.editorVisible_ = false;
 						outInfo.push_back(std::move(fi));
@@ -359,7 +359,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("y_");
-						fi.offset_ = offsetof(Rotation, y_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.y_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.editorVisible_ = false;
 						outInfo.push_back(std::move(fi));
@@ -367,7 +367,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("z_");
-						fi.offset_ = offsetof(Rotation, z_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.z_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.editorVisible_ = false;
 						outInfo.push_back(std::move(fi));
@@ -375,7 +375,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("w_");
-						fi.offset_ = offsetof(Rotation, w_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.w_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.editorVisible_ = false;
 						outInfo.push_back(std::move(fi));
@@ -395,7 +395,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("x_");
-						fi.offset_ = offsetof(Scale, x_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.x_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.editorVisible_ = false;
 						outInfo.push_back(std::move(fi));
@@ -403,7 +403,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("y_");
-						fi.offset_ = offsetof(Scale, y_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.y_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.editorVisible_ = false;
 						outInfo.push_back(std::move(fi));
@@ -411,7 +411,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("z_");
-						fi.offset_ = offsetof(Scale, z_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.z_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.editorVisible_ = false;
 						outInfo.push_back(std::move(fi));
@@ -428,11 +428,11 @@ namespace SeedCore
 			{
 				ReflectionRegistry::Register(String("Spawner"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					Spawner& obj = *static_cast<Spawner*>(ptr);
-					outInfo.push_back({ String("開始時に自動生成"), offsetof(Spawner, autoStart_), AttributeType::Bool });
+					outInfo.push_back({ String("開始時に自動生成"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.autoStart_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Bool });
 					{
 						FieldInfo fi;
 						fi.name_ = String("生成間隔");
-						fi.offset_ = offsetof(Spawner, spawnInterval_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.spawnInterval_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 3600.0f;
@@ -441,7 +441,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("最大生成数");
-						fi.offset_ = offsetof(Spawner, maxCount_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.maxCount_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Int;
 						fi.clampMin_ = 1;
 						fi.clampMax_ = 1000;
@@ -450,17 +450,17 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("生存時間");
-						fi.offset_ = offsetof(Spawner, lifeTime_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.lifeTime_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.1f;
 						fi.clampMax_ = 3600.0f;
 						outInfo.push_back(std::move(fi));
 					}
-					outInfo.push_back({ String("ランダムスポーン"), offsetof(Spawner, randomSpawn_), AttributeType::Bool });
+					outInfo.push_back({ String("ランダムスポーン"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.randomSpawn_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Bool });
 					{
 						FieldInfo fi;
 						fi.name_ = String("ランダム範囲");
-						fi.offset_ = offsetof(Spawner, randomRadius_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.randomRadius_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<Spawner*>(p); return o.randomSpawn_; };
 						fi.clampMin_ = 0.0f;
@@ -482,7 +482,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("x_");
-						fi.offset_ = offsetof(LinearVelocity, x_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.x_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.editorVisible_ = false;
 						outInfo.push_back(std::move(fi));
@@ -490,7 +490,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("y_");
-						fi.offset_ = offsetof(LinearVelocity, y_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.y_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.editorVisible_ = false;
 						outInfo.push_back(std::move(fi));
@@ -498,7 +498,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("z_");
-						fi.offset_ = offsetof(LinearVelocity, z_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.z_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.editorVisible_ = false;
 						outInfo.push_back(std::move(fi));
@@ -517,7 +517,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("x_");
-						fi.offset_ = offsetof(AngularVelocity, x_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.x_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.editorVisible_ = false;
 						outInfo.push_back(std::move(fi));
@@ -525,7 +525,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("y_");
-						fi.offset_ = offsetof(AngularVelocity, y_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.y_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.editorVisible_ = false;
 						outInfo.push_back(std::move(fi));
@@ -533,7 +533,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("z_");
-						fi.offset_ = offsetof(AngularVelocity, z_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.z_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.editorVisible_ = false;
 						outInfo.push_back(std::move(fi));
@@ -550,10 +550,10 @@ namespace SeedCore
 			{
 				ReflectionRegistry::Register(String("Camera"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					Camera& obj = *static_cast<Camera*>(ptr);
-					outInfo.push_back({ String("FOV"), offsetof(Camera, fieldOfView_), AttributeType::Float });
-					outInfo.push_back({ String("近クリップ面"), offsetof(Camera, nearPlane_), AttributeType::Float });
-					outInfo.push_back({ String("遠クリップ面"), offsetof(Camera, farPlane_), AttributeType::Float });
-					outInfo.push_back({ String("アクティブカメラ"), offsetof(Camera, isActive_), AttributeType::Bool });
+					outInfo.push_back({ String("FOV"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.fieldOfView_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("近クリップ面"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.nearPlane_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("遠クリップ面"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.farPlane_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("アクティブカメラ"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.isActive_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Bool });
 				});
 			}
 		};
@@ -569,16 +569,16 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("モード");
-						fi.offset_ = offsetof(CameraBrain, mode_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.mode_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Enum;
 						fi.enum_.typeName_ = String("CameraBrainMode");
 						outInfo.push_back(std::move(fi));
 					}
-					outInfo.push_back({ String("カメラ向き"), offsetof(CameraBrain, direction_), AttributeType::Vector3 });
+					outInfo.push_back({ String("カメラ向き"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.direction_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Vector3 });
 					{
 						FieldInfo fi;
 						fi.name_ = String("重み");
-						fi.offset_ = offsetof(CameraBrain, weight_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.weight_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Int;
 						fi.clampMin_ = 1;
 						fi.clampMax_ = 500;
@@ -587,7 +587,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("ブレンド時間");
-						fi.offset_ = offsetof(CameraBrain, blendTime_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.blendTime_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 10.0f;
@@ -596,7 +596,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("距離");
-						fi.offset_ = offsetof(CameraBrain, distance_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.distance_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<CameraBrain*>(p); return o.mode_ == CameraBrainMode::Orbit || o.mode_ == CameraBrainMode::Follow || o.mode_ == CameraBrainMode::Lockon; };
 						fi.clampMin_ = 0.1f;
@@ -606,7 +606,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("遅れ");
-						fi.offset_ = offsetof(CameraBrain, damping_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.damping_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<CameraBrain*>(p); return o.mode_ == CameraBrainMode::Follow || o.mode_ == CameraBrainMode::Lockon; };
 						fi.clampMin_ = 0.0f;
@@ -625,22 +625,22 @@ namespace SeedCore
 			{
 				ReflectionRegistry::Register(String("AttachmentConstraint"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					AttachmentConstraint& obj = *static_cast<AttachmentConstraint*>(ptr);
-					outInfo.push_back({ String("有効"), offsetof(AttachmentConstraint, enabled_), AttributeType::Bool });
+					outInfo.push_back({ String("有効"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.enabled_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Bool });
 					{
 						FieldInfo fi;
 						fi.name_ = String("重み");
-						fi.offset_ = offsetof(AttachmentConstraint, weight_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.weight_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 1.0f;
 						outInfo.push_back(std::move(fi));
 					}
-					outInfo.push_back({ String("位置オフセット"), offsetof(AttachmentConstraint, positionOffset_), AttributeType::Vector3 });
-					outInfo.push_back({ String("回転オフセット(オイラー角)"), offsetof(AttachmentConstraint, rotationOffset_), AttributeType::Vector3 });
+					outInfo.push_back({ String("位置オフセット"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.positionOffset_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Vector3 });
+					outInfo.push_back({ String("回転オフセット(オイラー角)"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.rotationOffset_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Vector3 });
 					{
 						FieldInfo fi;
 						fi.name_ = String("boneName_");
-						fi.offset_ = offsetof(AttachmentConstraint, boneName_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.boneName_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::String;
 						fi.editorVisible_ = false;
 						outInfo.push_back(std::move(fi));
@@ -660,7 +660,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("重み");
-						fi.offset_ = offsetof(Effector, weight_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.weight_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 1.0f;
@@ -669,7 +669,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("effectorBoneName_");
-						fi.offset_ = offsetof(Effector, effectorBoneName_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.effectorBoneName_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::String;
 						fi.editorVisible_ = false;
 						outInfo.push_back(std::move(fi));
@@ -685,7 +685,7 @@ namespace SeedCore
 			{
 				ReflectionRegistry::Register(String("IKConstraint"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					IKConstraint& obj = *static_cast<IKConstraint*>(ptr);
-					outInfo.push_back({ String("有効"), offsetof(IKConstraint, enabled_), AttributeType::Bool });
+					outInfo.push_back({ String("有効"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.enabled_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Bool });
 					{
 						auto& arr = obj.entries_;
 						FieldInfo header;
@@ -719,17 +719,17 @@ namespace SeedCore
 			{
 				ReflectionRegistry::Register(String("LookAtConstraint"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					LookAtConstraint& obj = *static_cast<LookAtConstraint*>(ptr);
-					outInfo.push_back({ String("有効"), offsetof(LookAtConstraint, enabled_), AttributeType::Bool });
+					outInfo.push_back({ String("有効"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.enabled_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Bool });
 					{
 						FieldInfo fi;
 						fi.name_ = String("重み");
-						fi.offset_ = offsetof(LookAtConstraint, weight_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.weight_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 1.0f;
 						outInfo.push_back(std::move(fi));
 					}
-					outInfo.push_back({ String("上方向"), offsetof(LookAtConstraint, upVector_), AttributeType::Vector3 });
+					outInfo.push_back({ String("上方向"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.upVector_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Vector3 });
 				});
 			}
 		};
@@ -742,18 +742,18 @@ namespace SeedCore
 			{
 				ReflectionRegistry::Register(String("ParentConstraint"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					ParentConstraint& obj = *static_cast<ParentConstraint*>(ptr);
-					outInfo.push_back({ String("有効"), offsetof(ParentConstraint, enabled_), AttributeType::Bool });
+					outInfo.push_back({ String("有効"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.enabled_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Bool });
 					{
 						FieldInfo fi;
 						fi.name_ = String("重み");
-						fi.offset_ = offsetof(ParentConstraint, weight_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.weight_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 1.0f;
 						outInfo.push_back(std::move(fi));
 					}
-					outInfo.push_back({ String("位置オフセット"), offsetof(ParentConstraint, positionOffset_), AttributeType::Vector3 });
-					outInfo.push_back({ String("回転オフセット(オイラー角)"), offsetof(ParentConstraint, rotationOffset_), AttributeType::Vector3 });
+					outInfo.push_back({ String("位置オフセット"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.positionOffset_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Vector3 });
+					outInfo.push_back({ String("回転オフセット(オイラー角)"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.rotationOffset_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Vector3 });
 				});
 			}
 		};
@@ -766,17 +766,17 @@ namespace SeedCore
 			{
 				ReflectionRegistry::Register(String("PositionConstraint"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					PositionConstraint& obj = *static_cast<PositionConstraint*>(ptr);
-					outInfo.push_back({ String("有効"), offsetof(PositionConstraint, enabled_), AttributeType::Bool });
+					outInfo.push_back({ String("有効"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.enabled_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Bool });
 					{
 						FieldInfo fi;
 						fi.name_ = String("重み");
-						fi.offset_ = offsetof(PositionConstraint, weight_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.weight_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 1.0f;
 						outInfo.push_back(std::move(fi));
 					}
-					outInfo.push_back({ String("オフセット"), offsetof(PositionConstraint, offset_), AttributeType::Vector3 });
+					outInfo.push_back({ String("オフセット"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.offset_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Vector3 });
 				});
 			}
 		};
@@ -789,17 +789,17 @@ namespace SeedCore
 			{
 				ReflectionRegistry::Register(String("RotationConstraint"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					RotationConstraint& obj = *static_cast<RotationConstraint*>(ptr);
-					outInfo.push_back({ String("有効"), offsetof(RotationConstraint, enabled_), AttributeType::Bool });
+					outInfo.push_back({ String("有効"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.enabled_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Bool });
 					{
 						FieldInfo fi;
 						fi.name_ = String("重み");
-						fi.offset_ = offsetof(RotationConstraint, weight_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.weight_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 1.0f;
 						outInfo.push_back(std::move(fi));
 					}
-					outInfo.push_back({ String("オフセット(オイラー角)"), offsetof(RotationConstraint, offset_), AttributeType::Vector3 });
+					outInfo.push_back({ String("オフセット(オイラー角)"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.offset_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Vector3 });
 				});
 			}
 		};
@@ -812,11 +812,11 @@ namespace SeedCore
 			{
 				ReflectionRegistry::Register(String("Effect"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					Effect& obj = *static_cast<Effect*>(ptr);
-					outInfo.push_back({ String("自動再生"), offsetof(Effect, autoPlay_), AttributeType::Bool });
+					outInfo.push_back({ String("自動再生"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.autoPlay_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Bool });
 					{
 						FieldInfo fi;
 						fi.name_ = String("タイマーフラグ");
-						fi.offset_ = offsetof(Effect, time_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.time_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Enum;
 						fi.enum_.typeName_ = String("Effect::TimeFlag");
 						outInfo.push_back(std::move(fi));
@@ -833,11 +833,11 @@ namespace SeedCore
 			{
 				ReflectionRegistry::Register(String("SunSettings"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					SunSettings& obj = *static_cast<SunSettings*>(ptr);
-					outInfo.push_back({ String("有効"), offsetof(SunSettings, enable_), AttributeType::Bool });
+					outInfo.push_back({ String("有効"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.enable_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Bool });
 					{
 						FieldInfo fi;
 						fi.name_ = String("地平線の色");
-						fi.offset_ = offsetof(SunSettings, horizonColor_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.horizonColor_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Color;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<SunSettings*>(p); return o.enable_; };
 						outInfo.push_back(std::move(fi));
@@ -845,7 +845,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("天頂の色");
-						fi.offset_ = offsetof(SunSettings, zenithColor_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.zenithColor_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Color;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<SunSettings*>(p); return o.enable_; };
 						outInfo.push_back(std::move(fi));
@@ -853,7 +853,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("最大の強さ");
-						fi.offset_ = offsetof(SunSettings, maxIntensity_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.maxIntensity_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<SunSettings*>(p); return o.enable_; };
 						fi.clampMin_ = 0.0f;
@@ -863,7 +863,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("光が消える仰角（度）");
-						fi.offset_ = offsetof(SunSettings, minElevationDegrees_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.minElevationDegrees_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<SunSettings*>(p); return o.enable_; };
 						fi.clampMin_ = -20.0f;
@@ -873,7 +873,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("角半径");
-						fi.offset_ = offsetof(SunSettings, angularRadius_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.angularRadius_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<SunSettings*>(p); return o.enable_; };
 						fi.clampMin_ = 0.005f;
@@ -891,11 +891,11 @@ namespace SeedCore
 			{
 				ReflectionRegistry::Register(String("MoonSettings"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					MoonSettings& obj = *static_cast<MoonSettings*>(ptr);
-					outInfo.push_back({ String("有効"), offsetof(MoonSettings, enable_), AttributeType::Bool });
+					outInfo.push_back({ String("有効"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.enable_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Bool });
 					{
 						FieldInfo fi;
 						fi.name_ = String("色");
-						fi.offset_ = offsetof(MoonSettings, color_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.color_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Color;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<MoonSettings*>(p); return o.enable_; };
 						outInfo.push_back(std::move(fi));
@@ -903,7 +903,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("最大の強さ");
-						fi.offset_ = offsetof(MoonSettings, maxIntensity_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.maxIntensity_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<MoonSettings*>(p); return o.enable_; };
 						fi.clampMin_ = 0.0f;
@@ -913,7 +913,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("角半径");
-						fi.offset_ = offsetof(MoonSettings, angularRadius_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.angularRadius_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<MoonSettings*>(p); return o.enable_; };
 						fi.clampMin_ = 0.005f;
@@ -931,11 +931,11 @@ namespace SeedCore
 			{
 				ReflectionRegistry::Register(String("Celestial"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					Celestial& obj = *static_cast<Celestial*>(ptr);
-					outInfo.push_back({ String("有効"), offsetof(Celestial, enable_), AttributeType::Bool });
+					outInfo.push_back({ String("有効"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.enable_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Bool });
 					{
 						FieldInfo fi;
 						fi.name_ = String("時刻");
-						fi.offset_ = offsetof(Celestial, hourOfDay_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.hourOfDay_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<Celestial*>(p); return o.enable_; };
 						fi.clampMin_ = 0.0f;
@@ -945,7 +945,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("日");
-						fi.offset_ = offsetof(Celestial, dayOfMonth_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.dayOfMonth_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Int;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<Celestial*>(p); return o.enable_; };
 						fi.clampMin_ = 1;
@@ -955,7 +955,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("1 か月の日数");
-						fi.offset_ = offsetof(Celestial, daysPerMonth_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.daysPerMonth_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Int;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<Celestial*>(p); return o.enable_; };
 						fi.clampMin_ = 1;
@@ -965,7 +965,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("月");
-						fi.offset_ = offsetof(Celestial, monthOfYear_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.monthOfYear_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Int;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<Celestial*>(p); return o.enable_; };
 						fi.clampMin_ = 1;
@@ -975,7 +975,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("1 日の長さ（分）");
-						fi.offset_ = offsetof(Celestial, dayLengthMinutes_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.dayLengthMinutes_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<Celestial*>(p); return o.enable_; };
 						fi.clampMin_ = 0.1f;
@@ -985,7 +985,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("時間の倍率");
-						fi.offset_ = offsetof(Celestial, timeScale_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.timeScale_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<Celestial*>(p); return o.enable_; };
 						fi.clampMin_ = 0.0f;
@@ -995,7 +995,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("一時停止");
-						fi.offset_ = offsetof(Celestial, paused_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.paused_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Bool;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<Celestial*>(p); return o.enable_; };
 						outInfo.push_back(std::move(fi));
@@ -1003,7 +1003,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("太陽");
-						fi.offset_ = offsetof(Celestial, sun_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.sun_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Struct;
 						fi.nestedTypeName_ = String("SunSettings");
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<Celestial*>(p); return o.enable_; };
@@ -1012,7 +1012,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("月");
-						fi.offset_ = offsetof(Celestial, moon_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.moon_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Struct;
 						fi.nestedTypeName_ = String("MoonSettings");
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<Celestial*>(p); return o.enable_; };
@@ -1033,7 +1033,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("雲の大きさ（m）");
-						fi.offset_ = offsetof(VolumetricCloudShapeSettings, size_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.size_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 200.0f;
 						fi.clampMax_ = 20000.0f;
@@ -1042,7 +1042,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("塊と晴れ間の大きさ（km）");
-						fi.offset_ = offsetof(VolumetricCloudShapeSettings, weatherSize_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.weatherSize_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 2.0f;
 						fi.clampMax_ = 200.0f;
@@ -1051,7 +1051,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("塊と晴れ間の強さ");
-						fi.offset_ = offsetof(VolumetricCloudShapeSettings, weatherAmount_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.weatherAmount_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 1.0f;
@@ -1060,7 +1060,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("縁のディテールの細かさ");
-						fi.offset_ = offsetof(VolumetricCloudShapeSettings, detailScale_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.detailScale_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 1.0f;
 						fi.clampMax_ = 16.0f;
@@ -1069,7 +1069,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("縁の侵食");
-						fi.offset_ = offsetof(VolumetricCloudShapeSettings, detailStrength_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.detailStrength_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 1.0f;
@@ -1078,7 +1078,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("縁の流れる速さ");
-						fi.offset_ = offsetof(VolumetricCloudShapeSettings, detailWindSpeed_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.detailWindSpeed_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 2.0f;
@@ -1095,11 +1095,11 @@ namespace SeedCore
 			{
 				ReflectionRegistry::Register(String("VolumetricCloudLightingSettings"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					VolumetricCloudLightingSettings& obj = *static_cast<VolumetricCloudLightingSettings*>(ptr);
-					outInfo.push_back({ String("雲の色"), offsetof(VolumetricCloudLightingSettings, albedo_), AttributeType::Color });
+					outInfo.push_back({ String("雲の色"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.albedo_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Color });
 					{
 						FieldInfo fi;
 						fi.name_ = String("濃さ");
-						fi.offset_ = offsetof(VolumetricCloudLightingSettings, density_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.density_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 1.0f;
@@ -1108,7 +1108,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("光の通りやすさ");
-						fi.offset_ = offsetof(VolumetricCloudLightingSettings, lightPenetration_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.lightPenetration_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 1.0f;
@@ -1117,7 +1117,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("太陽の当たり方");
-						fi.offset_ = offsetof(VolumetricCloudLightingSettings, sunStrength_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.sunStrength_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 4.0f;
@@ -1126,7 +1126,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("影の明るさ（環境光）");
-						fi.offset_ = offsetof(VolumetricCloudLightingSettings, ambientStrength_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.ambientStrength_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 2.0f;
@@ -1135,7 +1135,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("縁の光り（前方散乱）");
-						fi.offset_ = offsetof(VolumetricCloudLightingSettings, forwardScattering_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.forwardScattering_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 0.9f;
@@ -1144,7 +1144,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("もこもこ感（パウダー）");
-						fi.offset_ = offsetof(VolumetricCloudLightingSettings, powderStrength_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.powderStrength_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 1.0f;
@@ -1164,7 +1164,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("後方散乱の異方性");
-						fi.offset_ = offsetof(VolumetricCloudAdvancedSettings, phaseBackward_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.phaseBackward_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 0.9f;
@@ -1173,7 +1173,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("前方・後方のブレンド");
-						fi.offset_ = offsetof(VolumetricCloudAdvancedSettings, phaseBlend_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.phaseBlend_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 1.0f;
@@ -1182,7 +1182,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("多重散乱のオクターブ数");
-						fi.offset_ = offsetof(VolumetricCloudAdvancedSettings, multiScatterOctaves_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.multiScatterOctaves_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Int;
 						fi.clampMin_ = 1;
 						fi.clampMax_ = 8;
@@ -1191,7 +1191,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("多重散乱の消散の減衰");
-						fi.offset_ = offsetof(VolumetricCloudAdvancedSettings, multiScatterAttenuation_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.multiScatterAttenuation_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.1f;
 						fi.clampMax_ = 0.95f;
@@ -1200,7 +1200,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("多重散乱の寄与の減衰");
-						fi.offset_ = offsetof(VolumetricCloudAdvancedSettings, multiScatterContribution_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.multiScatterContribution_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.1f;
 						fi.clampMax_ = 0.95f;
@@ -1209,7 +1209,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("多重散乱の偏心の減衰");
-						fi.offset_ = offsetof(VolumetricCloudAdvancedSettings, multiScatterEccentricity_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.multiScatterEccentricity_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.1f;
 						fi.clampMax_ = 0.95f;
@@ -1218,7 +1218,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("空気遠近の密度");
-						fi.offset_ = offsetof(VolumetricCloudAdvancedSettings, aerialDensity_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.aerialDensity_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 0.0002f;
@@ -1227,7 +1227,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("IBL の強さ");
-						fi.offset_ = offsetof(VolumetricCloudAdvancedSettings, iblIntensity_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.iblIntensity_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 4.0f;
@@ -1236,7 +1236,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("惑星の半径");
-						fi.offset_ = offsetof(VolumetricCloudAdvancedSettings, planetRadius_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.planetRadius_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 100000.0f;
 						fi.clampMax_ = 40000000.0f;
@@ -1253,12 +1253,12 @@ namespace SeedCore
 			{
 				ReflectionRegistry::Register(String("VolumetricCloudSkySettings"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					VolumetricCloudSkySettings& obj = *static_cast<VolumetricCloudSkySettings*>(ptr);
-					outInfo.push_back({ String("天頂の色"), offsetof(VolumetricCloudSkySettings, zenithColor_), AttributeType::Color });
-					outInfo.push_back({ String("地平線の色"), offsetof(VolumetricCloudSkySettings, horizonColor_), AttributeType::Color });
+					outInfo.push_back({ String("天頂の色"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.zenithColor_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Color });
+					outInfo.push_back({ String("地平線の色"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.horizonColor_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Color });
 					{
 						FieldInfo fi;
 						fi.name_ = String("空の明るさ");
-						fi.offset_ = offsetof(VolumetricCloudSkySettings, brightness_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.brightness_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 4.0f;
@@ -1267,7 +1267,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("太陽の視半径");
-						fi.offset_ = offsetof(VolumetricCloudSkySettings, sunSize_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.sunSize_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.005f;
 						fi.clampMax_ = 0.2f;
@@ -1276,13 +1276,13 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("太陽の発光強度");
-						fi.offset_ = offsetof(VolumetricCloudSkySettings, sunEmissive_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.sunEmissive_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 100.0f;
 						outInfo.push_back(std::move(fi));
 					}
-					outInfo.push_back({ String("地面の色"), offsetof(VolumetricCloudSkySettings, groundColor_), AttributeType::Color });
+					outInfo.push_back({ String("地面の色"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.groundColor_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Color });
 				});
 			}
 		};
@@ -1294,11 +1294,11 @@ namespace SeedCore
 			{
 				ReflectionRegistry::Register(String("VolumetricCloudScapes"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					VolumetricCloudScapes& obj = *static_cast<VolumetricCloudScapes*>(ptr);
-					outInfo.push_back({ String("有効"), offsetof(VolumetricCloudScapes, enable_), AttributeType::Bool });
+					outInfo.push_back({ String("有効"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.enable_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Bool });
 					{
 						FieldInfo fi;
 						fi.name_ = String("雲量");
-						fi.offset_ = offsetof(VolumetricCloudScapes, coverage_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.coverage_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<VolumetricCloudScapes*>(p); return o.enable_; };
 						fi.clampMin_ = 0.0f;
@@ -1308,7 +1308,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("雲の形（層雲～積雲）");
-						fi.offset_ = offsetof(VolumetricCloudScapes, cloudType_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.cloudType_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<VolumetricCloudScapes*>(p); return o.enable_; };
 						fi.clampMin_ = 0.0f;
@@ -1318,7 +1318,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("雨雲の度合い");
-						fi.offset_ = offsetof(VolumetricCloudScapes, rain_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.rain_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<VolumetricCloudScapes*>(p); return o.enable_; };
 						fi.clampMin_ = 0.0f;
@@ -1328,7 +1328,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("雲の高さ（下端 m）");
-						fi.offset_ = offsetof(VolumetricCloudScapes, cloudBottom_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.cloudBottom_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<VolumetricCloudScapes*>(p); return o.enable_; };
 						fi.clampMin_ = 0.0f;
@@ -1338,7 +1338,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("雲の厚さ（m）");
-						fi.offset_ = offsetof(VolumetricCloudScapes, cloudThickness_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.cloudThickness_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<VolumetricCloudScapes*>(p); return o.enable_; };
 						fi.clampMin_ = 100.0f;
@@ -1348,7 +1348,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("風の向き（度）");
-						fi.offset_ = offsetof(VolumetricCloudScapes, windDirection_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.windDirection_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<VolumetricCloudScapes*>(p); return o.enable_; };
 						fi.clampMin_ = 0.0f;
@@ -1358,7 +1358,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("風の速さ（m/s）");
-						fi.offset_ = offsetof(VolumetricCloudScapes, windSpeed_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.windSpeed_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<VolumetricCloudScapes*>(p); return o.enable_; };
 						fi.clampMin_ = 0.0f;
@@ -1368,7 +1368,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("形");
-						fi.offset_ = offsetof(VolumetricCloudScapes, shape_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.shape_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Struct;
 						fi.nestedTypeName_ = String("VolumetricCloudShapeSettings");
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<VolumetricCloudScapes*>(p); return o.enable_; };
@@ -1377,7 +1377,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("ライティング");
-						fi.offset_ = offsetof(VolumetricCloudScapes, lighting_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.lighting_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Struct;
 						fi.nestedTypeName_ = String("VolumetricCloudLightingSettings");
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<VolumetricCloudScapes*>(p); return o.enable_; };
@@ -1386,7 +1386,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("品質");
-						fi.offset_ = offsetof(VolumetricCloudScapes, quality_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.quality_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Enum;
 						fi.enum_.typeName_ = String("VolumetricCloudQuality");
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<VolumetricCloudScapes*>(p); return o.enable_; };
@@ -1395,7 +1395,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("詳細");
-						fi.offset_ = offsetof(VolumetricCloudScapes, advanced_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.advanced_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Struct;
 						fi.nestedTypeName_ = String("VolumetricCloudAdvancedSettings");
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<VolumetricCloudScapes*>(p); return o.enable_; };
@@ -1404,7 +1404,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("空（天体が太陽を動かしていないときだけ効く）");
-						fi.offset_ = offsetof(VolumetricCloudScapes, sky_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.sky_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Struct;
 						fi.nestedTypeName_ = String("VolumetricCloudSkySettings");
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<VolumetricCloudScapes*>(p); return o.enable_; };
@@ -1422,11 +1422,11 @@ namespace SeedCore
 			{
 				ReflectionRegistry::Register(String("VolumetricStar"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					VolumetricStar& obj = *static_cast<VolumetricStar*>(ptr);
-					outInfo.push_back({ String("有効"), offsetof(VolumetricStar, enable_), AttributeType::Bool });
+					outInfo.push_back({ String("有効"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.enable_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Bool });
 					{
 						FieldInfo fi;
 						fi.name_ = String("セルのサイズ");
-						fi.offset_ = offsetof(VolumetricStar, cellSize_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.cellSize_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<VolumetricStar*>(p); return o.enable_; };
 						fi.clampMin_ = 0.02f;
@@ -1436,7 +1436,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("星の密度");
-						fi.offset_ = offsetof(VolumetricStar, density_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.density_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<VolumetricStar*>(p); return o.enable_; };
 						fi.clampMin_ = 0.0f;
@@ -1446,7 +1446,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("明るさ");
-						fi.offset_ = offsetof(VolumetricStar, brightness_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.brightness_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<VolumetricStar*>(p); return o.enable_; };
 						fi.clampMin_ = 0.0f;
@@ -1456,7 +1456,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("IBL の強さ");
-						fi.offset_ = offsetof(VolumetricStar, iblIntensity_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.iblIntensity_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<VolumetricStar*>(p); return o.enable_; };
 						fi.clampMin_ = 0.0f;
@@ -1466,7 +1466,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("またたく速さ");
-						fi.offset_ = offsetof(VolumetricStar, twinkleSpeed_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.twinkleSpeed_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<VolumetricStar*>(p); return o.enable_; };
 						fi.clampMin_ = 0.0f;
@@ -1476,7 +1476,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("星の色");
-						fi.offset_ = offsetof(VolumetricStar, color_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.color_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Color;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<VolumetricStar*>(p); return o.enable_; };
 						outInfo.push_back(std::move(fi));
@@ -1484,7 +1484,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("最小サイズ");
-						fi.offset_ = offsetof(VolumetricStar, sizeMin_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.sizeMin_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<VolumetricStar*>(p); return o.enable_; };
 						fi.clampMin_ = 0.005f;
@@ -1494,7 +1494,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("最大サイズ");
-						fi.offset_ = offsetof(VolumetricStar, sizeMax_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.sizeMax_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<VolumetricStar*>(p); return o.enable_; };
 						fi.clampMin_ = 0.005f;
@@ -1504,7 +1504,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("グローの強さ");
-						fi.offset_ = offsetof(VolumetricStar, glowIntensity_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.glowIntensity_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<VolumetricStar*>(p); return o.enable_; };
 						fi.clampMin_ = 0.0f;
@@ -1514,7 +1514,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("グローの減衰");
-						fi.offset_ = offsetof(VolumetricStar, glowFalloff_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.glowFalloff_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<VolumetricStar*>(p); return o.enable_; };
 						fi.clampMin_ = 10.0f;
@@ -1524,7 +1524,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("流れ星の出現確率（毎秒）");
-						fi.offset_ = offsetof(VolumetricStar, shootingStarChancePerSecond_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.shootingStarChancePerSecond_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<VolumetricStar*>(p); return o.enable_; };
 						fi.clampMin_ = 0.0f;
@@ -1534,7 +1534,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("流れ星の明るさ");
-						fi.offset_ = offsetof(VolumetricStar, shootingStarBrightness_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.shootingStarBrightness_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<VolumetricStar*>(p); return o.enable_; };
 						fi.clampMin_ = 0.0f;
@@ -1544,7 +1544,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("流れ星の幅");
-						fi.offset_ = offsetof(VolumetricStar, shootingStarWidth_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.shootingStarWidth_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<VolumetricStar*>(p); return o.enable_; };
 						fi.clampMin_ = 0.0002f;
@@ -1566,7 +1566,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("密度");
-						fi.offset_ = offsetof(Rain, density_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.density_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 1.0f;
@@ -1575,7 +1575,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("落下速度");
-						fi.offset_ = offsetof(Rain, fallSpeed_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.fallSpeed_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 1.0f;
 						fi.clampMax_ = 30.0f;
@@ -1584,7 +1584,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("サイズ");
-						fi.offset_ = offsetof(Rain, size_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.size_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.005f;
 						fi.clampMax_ = 0.2f;
@@ -1593,7 +1593,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("筋の長さ");
-						fi.offset_ = offsetof(Rain, streakLength_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.streakLength_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 2.0f;
@@ -1602,7 +1602,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("明るさ");
-						fi.offset_ = offsetof(Rain, brightness_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.brightness_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 3.0f;
@@ -1611,7 +1611,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("スポーン範囲(半径)");
-						fi.offset_ = offsetof(Rain, volumeRadius_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.volumeRadius_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 2.0f;
 						fi.clampMax_ = 60.0f;
@@ -1620,13 +1620,13 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("スポーン範囲(高さ)");
-						fi.offset_ = offsetof(Rain, volumeHeight_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.volumeHeight_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 2.0f;
 						fi.clampMax_ = 40.0f;
 						outInfo.push_back(std::move(fi));
 					}
-					outInfo.push_back({ String("色"), offsetof(Rain, color_), AttributeType::Color });
+					outInfo.push_back({ String("色"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.color_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Color });
 				});
 			}
 		};
@@ -1641,7 +1641,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("密度");
-						fi.offset_ = offsetof(Snow, density_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.density_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 1.0f;
@@ -1650,7 +1650,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("落下速度");
-						fi.offset_ = offsetof(Snow, fallSpeed_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.fallSpeed_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.1f;
 						fi.clampMax_ = 10.0f;
@@ -1659,7 +1659,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("サイズ");
-						fi.offset_ = offsetof(Snow, size_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.size_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.005f;
 						fi.clampMax_ = 0.3f;
@@ -1668,7 +1668,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("揺れ幅");
-						fi.offset_ = offsetof(Snow, swayAmount_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.swayAmount_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 2.0f;
@@ -1677,7 +1677,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("明るさ");
-						fi.offset_ = offsetof(Snow, brightness_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.brightness_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 3.0f;
@@ -1686,7 +1686,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("スポーン範囲(半径)");
-						fi.offset_ = offsetof(Snow, volumeRadius_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.volumeRadius_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 2.0f;
 						fi.clampMax_ = 60.0f;
@@ -1695,13 +1695,13 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("スポーン範囲(高さ)");
-						fi.offset_ = offsetof(Snow, volumeHeight_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.volumeHeight_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 2.0f;
 						fi.clampMax_ = 40.0f;
 						outInfo.push_back(std::move(fi));
 					}
-					outInfo.push_back({ String("色"), offsetof(Snow, color_), AttributeType::Color });
+					outInfo.push_back({ String("色"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.color_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Color });
 				});
 			}
 		};
@@ -1716,16 +1716,16 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("天候");
-						fi.offset_ = offsetof(Weather, type_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.type_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Enum;
 						fi.enum_.typeName_ = String("WeatherType");
 						outInfo.push_back(std::move(fi));
 					}
-					outInfo.push_back({ String("自動サイクル"), offsetof(Weather, autoCycle_), AttributeType::Bool });
+					outInfo.push_back({ String("自動サイクル"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.autoCycle_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Bool });
 					{
 						FieldInfo fi;
 						fi.name_ = String("最短間隔(分)");
-						fi.offset_ = offsetof(Weather, minIntervalMinutes_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.minIntervalMinutes_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.1f;
 						fi.clampMax_ = 180.0f;
@@ -1734,7 +1734,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("最長間隔(分)");
-						fi.offset_ = offsetof(Weather, maxIntervalMinutes_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.maxIntervalMinutes_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.1f;
 						fi.clampMax_ = 180.0f;
@@ -1743,31 +1743,31 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("遷移時間(秒)");
-						fi.offset_ = offsetof(Weather, transitionSeconds_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.transitionSeconds_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.1f;
 						fi.clampMax_ = 300.0f;
 						outInfo.push_back(std::move(fi));
 					}
-					outInfo.push_back({ String("雨を季節無視で許可"), offsetof(Weather, forceRain_), AttributeType::Bool });
-					outInfo.push_back({ String("雪を季節無視で許可"), offsetof(Weather, forceSnow_), AttributeType::Bool });
-					outInfo.push_back({ String("雷を強制的に許可"), offsetof(Weather, forceThunder_), AttributeType::Bool });
-					outInfo.push_back({ String("暴風を強制的に許可"), offsetof(Weather, forceStorm_), AttributeType::Bool });
-					outInfo.push_back({ String("雨パーティクル"), offsetof(Weather, rainEnabled_), AttributeType::Bool });
+					outInfo.push_back({ String("雨を季節無視で許可"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.forceRain_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Bool });
+					outInfo.push_back({ String("雪を季節無視で許可"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.forceSnow_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Bool });
+					outInfo.push_back({ String("雷を強制的に許可"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.forceThunder_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Bool });
+					outInfo.push_back({ String("暴風を強制的に許可"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.forceStorm_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Bool });
+					outInfo.push_back({ String("雨パーティクル"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.rainEnabled_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Bool });
 					{
 						FieldInfo fi;
 						fi.name_ = String("雨");
-						fi.offset_ = offsetof(Weather, rain_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.rain_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Struct;
 						fi.nestedTypeName_ = String("Rain");
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<Weather*>(p); return o.rainEnabled_; };
 						outInfo.push_back(std::move(fi));
 					}
-					outInfo.push_back({ String("雪パーティクル"), offsetof(Weather, snowEnabled_), AttributeType::Bool });
+					outInfo.push_back({ String("雪パーティクル"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.snowEnabled_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Bool });
 					{
 						FieldInfo fi;
 						fi.name_ = String("雪");
-						fi.offset_ = offsetof(Weather, snow_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.snow_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Struct;
 						fi.nestedTypeName_ = String("Snow");
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<Weather*>(p); return o.snowEnabled_; };
@@ -1785,36 +1785,36 @@ namespace SeedCore
 			{
 				ReflectionRegistry::Register(String("Text"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					Text& obj = *static_cast<Text*>(ptr);
-					outInfo.push_back({ String("テキスト"), offsetof(Text, text_), AttributeType::String });
-					outInfo.push_back({ String("文字サイズ"), offsetof(Text, fontSize_), AttributeType::Float });
-					outInfo.push_back({ String("文字間隔"), offsetof(Text, letterSpacing_), AttributeType::Float });
-					outInfo.push_back({ String("行間"), offsetof(Text, lineSpacing_), AttributeType::Float });
-					outInfo.push_back({ String("中心点"), offsetof(Text, pivot_), AttributeType::Vector2 });
-					outInfo.push_back({ String("色"), offsetof(Text, color_), AttributeType::Color });
+					outInfo.push_back({ String("テキスト"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.text_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::String });
+					outInfo.push_back({ String("文字サイズ"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.fontSize_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("文字間隔"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.letterSpacing_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("行間"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.lineSpacing_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("中心点"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.pivot_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Vector2 });
+					outInfo.push_back({ String("色"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.color_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Color });
 					{
 						FieldInfo fi;
 						fi.name_ = String("アウトライン幅");
-						fi.offset_ = offsetof(Text, outlineWidth_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.outlineWidth_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 28.0f;
 						outInfo.push_back(std::move(fi));
 					}
-					outInfo.push_back({ String("アウトライン色"), offsetof(Text, outlineColor_), AttributeType::Color });
+					outInfo.push_back({ String("アウトライン色"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.outlineColor_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Color });
 					{
 						FieldInfo fi;
 						fi.name_ = String("発光量");
-						fi.offset_ = offsetof(Text, glowPower_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.glowPower_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 8.0f;
 						outInfo.push_back(std::move(fi));
 					}
-					outInfo.push_back({ String("発光色"), offsetof(Text, glowColor_), AttributeType::Color });
+					outInfo.push_back({ String("発光色"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.glowColor_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Color });
 					{
 						FieldInfo fi;
 						fi.name_ = String("表示形式");
-						fi.offset_ = offsetof(Text, viewType_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.viewType_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Enum;
 						fi.enum_.typeName_ = String("Text::ViewType");
 						outInfo.push_back(std::move(fi));
@@ -1822,7 +1822,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("描画順");
-						fi.offset_ = offsetof(Text, order_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.order_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Int;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<Text*>(p); return o.viewType_ == Text::ViewType::Sprite; };
 						outInfo.push_back(std::move(fi));
@@ -1830,16 +1830,16 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("カメラ正対");
-						fi.offset_ = offsetof(Text, faceCamera_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.faceCamera_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Bool;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<Text*>(p); return o.viewType_ == Text::ViewType::Billboard; };
 						outInfo.push_back(std::move(fi));
 					}
-					outInfo.push_back({ String("影"), offsetof(Text, shadowEnable_), AttributeType::Bool });
+					outInfo.push_back({ String("影"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.shadowEnable_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Bool });
 					{
 						FieldInfo fi;
 						fi.name_ = String("影オフセット");
-						fi.offset_ = offsetof(Text, shadowOffset_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.shadowOffset_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Vector2;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<Text*>(p); return o.shadowEnable_; };
 						outInfo.push_back(std::move(fi));
@@ -1847,7 +1847,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("影色");
-						fi.offset_ = offsetof(Text, shadowColor_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.shadowColor_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Color;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<Text*>(p); return o.shadowEnable_; };
 						outInfo.push_back(std::move(fi));
@@ -1867,7 +1867,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("レイの本数");
-						fi.offset_ = offsetof(RaytracingAmbientOcclusionSettings, rayCount_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.rayCount_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Int;
 						fi.clampMin_ = 1;
 						fi.clampMax_ = 32;
@@ -1876,7 +1876,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("法線方向のオフセット");
-						fi.offset_ = offsetof(RaytracingAmbientOcclusionSettings, normalBias_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.normalBias_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0001f;
 						fi.clampMax_ = 1.0f;
@@ -1896,7 +1896,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("減衰の範囲");
-						fi.offset_ = offsetof(GroundTruthAmbientOcclusionSettings, falloffRange_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.falloffRange_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 1.0f;
@@ -1905,7 +1905,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("スライス数");
-						fi.offset_ = offsetof(GroundTruthAmbientOcclusionSettings, sliceCount_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.sliceCount_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Int;
 						fi.clampMin_ = 1;
 						fi.clampMax_ = 8;
@@ -1914,7 +1914,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("スライスあたりのステップ数");
-						fi.offset_ = offsetof(GroundTruthAmbientOcclusionSettings, stepsPerSlice_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.stepsPerSlice_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Int;
 						fi.clampMin_ = 1;
 						fi.clampMax_ = 8;
@@ -1934,7 +1934,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("バイアス");
-						fi.offset_ = offsetof(ScreenSpaceAmbientOcclusionSettings, bias_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.bias_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 0.2f;
@@ -1943,7 +1943,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("強さ");
-						fi.offset_ = offsetof(ScreenSpaceAmbientOcclusionSettings, intensity_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.intensity_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 4.0f;
@@ -1952,7 +1952,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("サンプル数");
-						fi.offset_ = offsetof(ScreenSpaceAmbientOcclusionSettings, sampleCount_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.sampleCount_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Int;
 						fi.clampMin_ = 4;
 						fi.clampMax_ = 128;
@@ -1969,11 +1969,11 @@ namespace SeedCore
 			{
 				ReflectionRegistry::Register(String("AmbientOcclusion"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					AmbientOcclusion& obj = *static_cast<AmbientOcclusion*>(ptr);
-					outInfo.push_back({ String("有効"), offsetof(AmbientOcclusion, enable_), AttributeType::Bool });
+					outInfo.push_back({ String("有効"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.enable_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Bool });
 					{
 						FieldInfo fi;
 						fi.name_ = String("手法");
-						fi.offset_ = offsetof(AmbientOcclusion, technique_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.technique_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Enum;
 						fi.enum_.typeName_ = String("AmbientOcclusionTechnique");
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<AmbientOcclusion*>(p); return o.enable_; };
@@ -1982,7 +1982,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("遮蔽の半径");
-						fi.offset_ = offsetof(AmbientOcclusion, radius_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.radius_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<AmbientOcclusion*>(p); return o.enable_; };
 						fi.clampMin_ = 0.05f;
@@ -1992,7 +1992,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("コントラスト");
-						fi.offset_ = offsetof(AmbientOcclusion, power_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.power_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<AmbientOcclusion*>(p); return o.enable_; };
 						fi.clampMin_ = 0.25f;
@@ -2002,7 +2002,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("レイトレーシングAO");
-						fi.offset_ = offsetof(AmbientOcclusion, raytracing_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.raytracing_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Struct;
 						fi.nestedTypeName_ = String("RaytracingAmbientOcclusionSettings");
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<AmbientOcclusion*>(p); return o.enable_&& o.technique_ == AmbientOcclusionTechnique::Raytracing; };
@@ -2011,7 +2011,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("グラウンドトゥルースAO（SSAO）");
-						fi.offset_ = offsetof(AmbientOcclusion, groundTruth_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.groundTruth_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Struct;
 						fi.nestedTypeName_ = String("GroundTruthAmbientOcclusionSettings");
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<AmbientOcclusion*>(p); return o.enable_&& o.technique_ == AmbientOcclusionTechnique::GroundTruth; };
@@ -2020,7 +2020,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("スクリーンスペースAO（SSAO）");
-						fi.offset_ = offsetof(AmbientOcclusion, screenSpace_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.screenSpace_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Struct;
 						fi.nestedTypeName_ = String("ScreenSpaceAmbientOcclusionSettings");
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<AmbientOcclusion*>(p); return o.enable_&& o.technique_ == AmbientOcclusionTechnique::ScreenSpace; };
@@ -2038,11 +2038,11 @@ namespace SeedCore
 			{
 				ReflectionRegistry::Register(String("Caustics"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					Caustics& obj = *static_cast<Caustics*>(ptr);
-					outInfo.push_back({ String("有効"), offsetof(Caustics, enable_), AttributeType::Bool });
+					outInfo.push_back({ String("有効"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.enable_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Bool });
 					{
 						FieldInfo fi;
 						fi.name_ = String("手法");
-						fi.offset_ = offsetof(Caustics, technique_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.technique_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Enum;
 						fi.enum_.typeName_ = String("CausticsTechnique");
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<Caustics*>(p); return o.enable_; };
@@ -2051,7 +2051,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("レイトレーシングコースティクス");
-						fi.offset_ = offsetof(Caustics, raytracing_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.raytracing_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Unknown;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<Caustics*>(p); return o.enable_&& o.technique_ == CausticsTechnique::Raytracing; };
 						outInfo.push_back(std::move(fi));
@@ -2059,7 +2059,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("スクリーンスペースコースティクス");
-						fi.offset_ = offsetof(Caustics, screenSpace_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.screenSpace_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Unknown;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<Caustics*>(p); return o.enable_&& o.technique_ == CausticsTechnique::ScreenSpace; };
 						outInfo.push_back(std::move(fi));
@@ -2079,7 +2079,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("レイの本数");
-						fi.offset_ = offsetof(RaytracingGlobalIlluminationSettings, rayCount_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.rayCount_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Int;
 						fi.clampMin_ = 1;
 						fi.clampMax_ = 16;
@@ -2088,7 +2088,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("バウンス数");
-						fi.offset_ = offsetof(RaytracingGlobalIlluminationSettings, bounceCount_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.bounceCount_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Int;
 						fi.clampMin_ = 1;
 						fi.clampMax_ = 4;
@@ -2097,7 +2097,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("レイの最大長");
-						fi.offset_ = offsetof(RaytracingGlobalIlluminationSettings, rayTMax_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.rayTMax_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 50.0f;
 						fi.clampMax_ = 20000.0f;
@@ -2106,7 +2106,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("法線方向のオフセット");
-						fi.offset_ = offsetof(RaytracingGlobalIlluminationSettings, normalBias_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.normalBias_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 1.0f;
@@ -2126,7 +2126,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("プローブあたりのレイ数");
-						fi.offset_ = offsetof(DynamicDiffuseGlobalIlluminationSettings, raysPerProbe_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.raysPerProbe_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Int;
 						fi.clampMin_ = 32;
 						fi.clampMax_ = 512;
@@ -2135,7 +2135,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("プローブの間隔");
-						fi.offset_ = offsetof(DynamicDiffuseGlobalIlluminationSettings, probeSpacing_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.probeSpacing_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.25f;
 						fi.clampMax_ = 20.0f;
@@ -2144,7 +2144,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("履歴の重み");
-						fi.offset_ = offsetof(DynamicDiffuseGlobalIlluminationSettings, hysteresis_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.hysteresis_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.5f;
 						fi.clampMax_ = 0.999f;
@@ -2153,7 +2153,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("法線方向のオフセット");
-						fi.offset_ = offsetof(DynamicDiffuseGlobalIlluminationSettings, normalBias_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.normalBias_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 1.0f;
@@ -2173,7 +2173,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("格子の解像度");
-						fi.offset_ = offsetof(LightPropagationVolumesSettings, gridResolution_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.gridResolution_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Int;
 						fi.clampMin_ = 16;
 						fi.clampMax_ = 64;
@@ -2182,7 +2182,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("ボリュームの大きさ");
-						fi.offset_ = offsetof(LightPropagationVolumesSettings, volumeSize_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.volumeSize_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 8.0f;
 						fi.clampMax_ = 512.0f;
@@ -2191,7 +2191,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("カスケードの数");
-						fi.offset_ = offsetof(LightPropagationVolumesSettings, cascadeCount_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.cascadeCount_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Int;
 						fi.clampMin_ = 1;
 						fi.clampMax_ = 4;
@@ -2200,7 +2200,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("伝播の回数");
-						fi.offset_ = offsetof(LightPropagationVolumesSettings, propagationIterations_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.propagationIterations_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Int;
 						fi.clampMin_ = 1;
 						fi.clampMax_ = 32;
@@ -2209,7 +2209,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("RSM（反射シャドウマップ）の解像度");
-						fi.offset_ = offsetof(LightPropagationVolumesSettings, reflectiveShadowMapResolution_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.reflectiveShadowMapResolution_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Int;
 						fi.clampMin_ = 128;
 						fi.clampMax_ = 2048;
@@ -2218,17 +2218,17 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("注入のオフセット");
-						fi.offset_ = offsetof(LightPropagationVolumesSettings, injectionBias_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.injectionBias_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 2.0f;
 						outInfo.push_back(std::move(fi));
 					}
-					outInfo.push_back({ String("遮蔽"), offsetof(LightPropagationVolumesSettings, occlusionEnabled_), AttributeType::Bool });
+					outInfo.push_back({ String("遮蔽"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.occlusionEnabled_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Bool });
 					{
 						FieldInfo fi;
 						fi.name_ = String("遮蔽の強さ");
-						fi.offset_ = offsetof(LightPropagationVolumesSettings, occlusionStrength_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.occlusionStrength_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<LightPropagationVolumesSettings*>(p); return o.occlusionEnabled_; };
 						fi.clampMin_ = 0.0f;
@@ -2249,7 +2249,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("レイの長さ");
-						fi.offset_ = offsetof(ScreenSpaceGlobalIlluminationSettings, rayLength_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.rayLength_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.1f;
 						fi.clampMax_ = 20.0f;
@@ -2258,7 +2258,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("厚み");
-						fi.offset_ = offsetof(ScreenSpaceGlobalIlluminationSettings, thickness_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.thickness_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.01f;
 						fi.clampMax_ = 2.0f;
@@ -2267,7 +2267,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("サンプル数");
-						fi.offset_ = offsetof(ScreenSpaceGlobalIlluminationSettings, sampleCount_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.sampleCount_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Int;
 						fi.clampMin_ = 2;
 						fi.clampMax_ = 64;
@@ -2284,11 +2284,11 @@ namespace SeedCore
 			{
 				ReflectionRegistry::Register(String("GlobalIllumination"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					GlobalIllumination& obj = *static_cast<GlobalIllumination*>(ptr);
-					outInfo.push_back({ String("有効"), offsetof(GlobalIllumination, enable_), AttributeType::Bool });
+					outInfo.push_back({ String("有効"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.enable_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Bool });
 					{
 						FieldInfo fi;
 						fi.name_ = String("手法");
-						fi.offset_ = offsetof(GlobalIllumination, technique_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.technique_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Enum;
 						fi.enum_.typeName_ = String("GlobalIlluminationTechnique");
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<GlobalIllumination*>(p); return o.enable_; };
@@ -2297,7 +2297,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("間接光の強さ");
-						fi.offset_ = offsetof(GlobalIllumination, intensity_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.intensity_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<GlobalIllumination*>(p); return o.enable_; };
 						fi.clampMin_ = 0.0f;
@@ -2307,7 +2307,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("レイトレーシングGI");
-						fi.offset_ = offsetof(GlobalIllumination, raytracing_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.raytracing_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Struct;
 						fi.nestedTypeName_ = String("RaytracingGlobalIlluminationSettings");
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<GlobalIllumination*>(p); return o.enable_&& o.technique_ == GlobalIlluminationTechnique::Raytracing; };
@@ -2316,7 +2316,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("動的ディフューズGI（DDGI）");
-						fi.offset_ = offsetof(GlobalIllumination, dynamicDiffuse_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.dynamicDiffuse_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Struct;
 						fi.nestedTypeName_ = String("DynamicDiffuseGlobalIlluminationSettings");
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<GlobalIllumination*>(p); return o.enable_&& o.technique_ == GlobalIlluminationTechnique::DynamicDiffuse; };
@@ -2325,7 +2325,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("ライト・プロパゲーション・ボリューム（LPV）");
-						fi.offset_ = offsetof(GlobalIllumination, lightPropagationVolumes_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.lightPropagationVolumes_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Struct;
 						fi.nestedTypeName_ = String("LightPropagationVolumesSettings");
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<GlobalIllumination*>(p); return o.enable_&& o.technique_ == GlobalIlluminationTechnique::LightPropagationVolumes; };
@@ -2334,7 +2334,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("スクリーンスペースGI（SSGI）");
-						fi.offset_ = offsetof(GlobalIllumination, screenSpace_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.screenSpace_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Struct;
 						fi.nestedTypeName_ = String("ScreenSpaceGlobalIlluminationSettings");
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<GlobalIllumination*>(p); return o.enable_&& o.technique_ == GlobalIlluminationTechnique::ScreenSpace; };
@@ -2355,7 +2355,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("レイの本数");
-						fi.offset_ = offsetof(RaytracingReflectionSettings, rayCount_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.rayCount_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Int;
 						fi.clampMin_ = 1;
 						fi.clampMax_ = 32;
@@ -2364,7 +2364,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("バウンス数");
-						fi.offset_ = offsetof(RaytracingReflectionSettings, bounceCount_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.bounceCount_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Int;
 						fi.clampMin_ = 1;
 						fi.clampMax_ = 4;
@@ -2373,7 +2373,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("バウンス後の最大の粗さ");
-						fi.offset_ = offsetof(RaytracingReflectionSettings, bounceRoughnessThreshold_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.bounceRoughnessThreshold_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 1.0f;
@@ -2382,7 +2382,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("レイの最大長");
-						fi.offset_ = offsetof(RaytracingReflectionSettings, rayTMax_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.rayTMax_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 1.0f;
 						fi.clampMax_ = 5000.0f;
@@ -2391,7 +2391,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("法線方向のオフセット");
-						fi.offset_ = offsetof(RaytracingReflectionSettings, normalBias_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.normalBias_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0001f;
 						fi.clampMax_ = 1.0f;
@@ -2411,7 +2411,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("最大距離");
-						fi.offset_ = offsetof(SignedDistanceFieldReflectionSettings, maxDistance_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.maxDistance_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 1.0f;
 						fi.clampMax_ = 5000.0f;
@@ -2420,7 +2420,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("コーンの角度");
-						fi.offset_ = offsetof(SignedDistanceFieldReflectionSettings, coneAngle_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.coneAngle_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 0.5f;
@@ -2429,7 +2429,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("法線方向のオフセット");
-						fi.offset_ = offsetof(SignedDistanceFieldReflectionSettings, normalBias_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.normalBias_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0001f;
 						fi.clampMax_ = 1.0f;
@@ -2449,7 +2449,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("反射する最大の粗さ");
-						fi.offset_ = offsetof(ScreenSpaceReflectionSettings, maxRoughness_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.maxRoughness_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 1.0f;
@@ -2458,7 +2458,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("厚み");
-						fi.offset_ = offsetof(ScreenSpaceReflectionSettings, thickness_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.thickness_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.01f;
 						fi.clampMax_ = 2.0f;
@@ -2467,7 +2467,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("最大ステップ数");
-						fi.offset_ = offsetof(ScreenSpaceReflectionSettings, maxStepCount_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.maxStepCount_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Int;
 						fi.clampMin_ = 8;
 						fi.clampMax_ = 256;
@@ -2484,11 +2484,11 @@ namespace SeedCore
 			{
 				ReflectionRegistry::Register(String("Reflection"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					Reflection& obj = *static_cast<Reflection*>(ptr);
-					outInfo.push_back({ String("有効"), offsetof(Reflection, enable_), AttributeType::Bool });
+					outInfo.push_back({ String("有効"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.enable_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Bool });
 					{
 						FieldInfo fi;
 						fi.name_ = String("手法");
-						fi.offset_ = offsetof(Reflection, technique_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.technique_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Enum;
 						fi.enum_.typeName_ = String("ReflectionTechnique");
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<Reflection*>(p); return o.enable_; };
@@ -2497,7 +2497,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("反射の強さ");
-						fi.offset_ = offsetof(Reflection, strength_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.strength_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<Reflection*>(p); return o.enable_; };
 						fi.clampMin_ = 0.0f;
@@ -2507,7 +2507,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("レイトレーシング反射");
-						fi.offset_ = offsetof(Reflection, raytracing_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.raytracing_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Struct;
 						fi.nestedTypeName_ = String("RaytracingReflectionSettings");
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<Reflection*>(p); return o.enable_&& o.technique_ == ReflectionTechnique::Raytracing; };
@@ -2516,7 +2516,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("距離フィールド反射（SDFR）");
-						fi.offset_ = offsetof(Reflection, signedDistanceField_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.signedDistanceField_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Struct;
 						fi.nestedTypeName_ = String("SignedDistanceFieldReflectionSettings");
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<Reflection*>(p); return o.enable_&& o.technique_ == ReflectionTechnique::SignedDistanceField; };
@@ -2525,7 +2525,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("スクリーンスペース反射（SSR）");
-						fi.offset_ = offsetof(Reflection, screenSpace_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.screenSpace_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Struct;
 						fi.nestedTypeName_ = String("ScreenSpaceReflectionSettings");
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<Reflection*>(p); return o.enable_&& o.technique_ == ReflectionTechnique::ScreenSpace; };
@@ -2546,7 +2546,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("レイの最大長");
-						fi.offset_ = offsetof(RaytracingRefractionSettings, rayTMax_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.rayTMax_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 1.0f;
 						fi.clampMax_ = 5000.0f;
@@ -2555,7 +2555,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("法線方向のオフセット");
-						fi.offset_ = offsetof(RaytracingRefractionSettings, normalBias_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.normalBias_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0001f;
 						fi.clampMax_ = 1.0f;
@@ -2572,11 +2572,11 @@ namespace SeedCore
 			{
 				ReflectionRegistry::Register(String("Refraction"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					Refraction& obj = *static_cast<Refraction*>(ptr);
-					outInfo.push_back({ String("有効"), offsetof(Refraction, enable_), AttributeType::Bool });
+					outInfo.push_back({ String("有効"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.enable_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Bool });
 					{
 						FieldInfo fi;
 						fi.name_ = String("手法");
-						fi.offset_ = offsetof(Refraction, technique_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.technique_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Enum;
 						fi.enum_.typeName_ = String("RefractionTechnique");
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<Refraction*>(p); return o.enable_; };
@@ -2585,7 +2585,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("屈折の強さ");
-						fi.offset_ = offsetof(Refraction, strength_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.strength_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<Refraction*>(p); return o.enable_; };
 						fi.clampMin_ = 0.0f;
@@ -2595,7 +2595,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("レイトレーシング屈折");
-						fi.offset_ = offsetof(Refraction, raytracing_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.raytracing_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Struct;
 						fi.nestedTypeName_ = String("RaytracingRefractionSettings");
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<Refraction*>(p); return o.enable_&& o.technique_ == RefractionTechnique::Raytracing; };
@@ -2604,7 +2604,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("スクリーンスペース屈折");
-						fi.offset_ = offsetof(Refraction, screenSpace_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.screenSpace_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Unknown;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<Refraction*>(p); return o.enable_&& o.technique_ == RefractionTechnique::ScreenSpace; };
 						outInfo.push_back(std::move(fi));
@@ -2624,7 +2624,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("レイの本数");
-						fi.offset_ = offsetof(RaytracingShadowSettings, rayCount_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.rayCount_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Int;
 						fi.clampMin_ = 1;
 						fi.clampMax_ = 32;
@@ -2633,7 +2633,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("レイの最大長");
-						fi.offset_ = offsetof(RaytracingShadowSettings, rayTMax_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.rayTMax_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 1.0f;
 						fi.clampMax_ = 5000.0f;
@@ -2642,7 +2642,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("法線方向のオフセット");
-						fi.offset_ = offsetof(RaytracingShadowSettings, normalBias_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.normalBias_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0001f;
 						fi.clampMax_ = 1.0f;
@@ -2651,7 +2651,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("影の濃さ");
-						fi.offset_ = offsetof(RaytracingShadowSettings, shadowStrength_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.shadowStrength_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 2.0f;
@@ -2660,7 +2660,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("太陽の角半径");
-						fi.offset_ = offsetof(RaytracingShadowSettings, sunAngularRadius_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.sunAngularRadius_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 0.2f;
@@ -2669,7 +2669,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("点光源の半径");
-						fi.offset_ = offsetof(RaytracingShadowSettings, punctualLightRadius_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.punctualLightRadius_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 2.0f;
@@ -2689,7 +2689,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("仮想解像度（2の累乗）");
-						fi.offset_ = offsetof(VirtualShadowMapSettings, virtualResolutionLog2_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.virtualResolutionLog2_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Int;
 						fi.clampMin_ = 11;
 						fi.clampMax_ = 16;
@@ -2698,7 +2698,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("ページプールのサイズ（MiB）");
-						fi.offset_ = offsetof(VirtualShadowMapSettings, pagePoolSizeMib_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.pagePoolSizeMib_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Int;
 						fi.clampMin_ = 16;
 						fi.clampMax_ = 512;
@@ -2707,7 +2707,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("クリップマップの段数");
-						fi.offset_ = offsetof(VirtualShadowMapSettings, clipmapLevelCount_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.clipmapLevelCount_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Int;
 						fi.clampMin_ = 1;
 						fi.clampMax_ = 12;
@@ -2716,7 +2716,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("柔らかさの半径");
-						fi.offset_ = offsetof(VirtualShadowMapSettings, softnessRadius_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.softnessRadius_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 4.0f;
@@ -2725,7 +2725,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("深度バイアス");
-						fi.offset_ = offsetof(VirtualShadowMapSettings, depthBias_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.depthBias_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0001f;
 						fi.clampMax_ = 0.05f;
@@ -2745,7 +2745,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("カスケードの数");
-						fi.offset_ = offsetof(CascadedShadowMapSettings, cascadeCount_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.cascadeCount_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Int;
 						fi.clampMin_ = 1;
 						fi.clampMax_ = 4;
@@ -2754,7 +2754,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("分割の比率");
-						fi.offset_ = offsetof(CascadedShadowMapSettings, splitLambda_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.splitLambda_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 1.0f;
@@ -2763,7 +2763,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("PCFのカーネルサイズ");
-						fi.offset_ = offsetof(CascadedShadowMapSettings, pcfKernelSize_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.pcfKernelSize_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Int;
 						fi.clampMin_ = 1;
 						fi.clampMax_ = 9;
@@ -2772,7 +2772,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("カスケード境界のブレンド幅");
-						fi.offset_ = offsetof(CascadedShadowMapSettings, cascadeBlendWidth_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.cascadeBlendWidth_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 0.5f;
@@ -2781,13 +2781,13 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("深度バイアス");
-						fi.offset_ = offsetof(CascadedShadowMapSettings, depthBias_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.depthBias_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0001f;
 						fi.clampMax_ = 0.05f;
 						outInfo.push_back(std::move(fi));
 					}
-					outInfo.push_back({ String("ちらつき防止"), offsetof(CascadedShadowMapSettings, stabilize_), AttributeType::Bool });
+					outInfo.push_back({ String("ちらつき防止"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.stabilize_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Bool });
 				});
 			}
 		};
@@ -2799,11 +2799,11 @@ namespace SeedCore
 			{
 				ReflectionRegistry::Register(String("Shadow"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					Shadow& obj = *static_cast<Shadow*>(ptr);
-					outInfo.push_back({ String("有効"), offsetof(Shadow, enable_), AttributeType::Bool });
+					outInfo.push_back({ String("有効"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.enable_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Bool });
 					{
 						FieldInfo fi;
 						fi.name_ = String("手法");
-						fi.offset_ = offsetof(Shadow, technique_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.technique_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Enum;
 						fi.enum_.typeName_ = String("ShadowTechnique");
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<Shadow*>(p); return o.enable_; };
@@ -2812,7 +2812,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("レイトレーシング影");
-						fi.offset_ = offsetof(Shadow, raytracing_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.raytracing_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Struct;
 						fi.nestedTypeName_ = String("RaytracingShadowSettings");
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<Shadow*>(p); return o.enable_ && o.technique_ == ShadowTechnique::Raytracing; };
@@ -2821,7 +2821,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("バーチャルシャドウマップ（VSM）");
-						fi.offset_ = offsetof(Shadow, virtualShadowMap_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.virtualShadowMap_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Struct;
 						fi.nestedTypeName_ = String("VirtualShadowMapSettings");
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<Shadow*>(p); return o.enable_ && o.technique_ == ShadowTechnique::VirtualShadowMap; };
@@ -2830,7 +2830,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("カスケードシャドウマップ（CSM）");
-						fi.offset_ = offsetof(Shadow, cascadedShadowMap_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.cascadedShadowMap_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Struct;
 						fi.nestedTypeName_ = String("CascadedShadowMapSettings");
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<Shadow*>(p); return o.enable_ && o.technique_ == ShadowTechnique::CascadedShadowMap; };
@@ -2851,7 +2851,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("最大の厚み");
-						fi.offset_ = offsetof(RaytracingSubsurfaceScatteringSettings, rayTMax_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.rayTMax_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.1f;
 						fi.clampMax_ = 50.0f;
@@ -2860,7 +2860,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("厚み計算のオフセット");
-						fi.offset_ = offsetof(RaytracingSubsurfaceScatteringSettings, thicknessBias_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.thicknessBias_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0001f;
 						fi.clampMax_ = 1.0f;
@@ -2877,11 +2877,11 @@ namespace SeedCore
 			{
 				ReflectionRegistry::Register(String("SubsurfaceScattering"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					SubsurfaceScattering& obj = *static_cast<SubsurfaceScattering*>(ptr);
-					outInfo.push_back({ String("有効"), offsetof(SubsurfaceScattering, enable_), AttributeType::Bool });
+					outInfo.push_back({ String("有効"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.enable_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Bool });
 					{
 						FieldInfo fi;
 						fi.name_ = String("手法");
-						fi.offset_ = offsetof(SubsurfaceScattering, technique_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.technique_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Enum;
 						fi.enum_.typeName_ = String("SubsurfaceScatteringTechnique");
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<SubsurfaceScattering*>(p); return o.enable_; };
@@ -2890,7 +2890,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("散乱距離");
-						fi.offset_ = offsetof(SubsurfaceScattering, scatteringDistance_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.scatteringDistance_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<SubsurfaceScattering*>(p); return o.enable_; };
 						fi.clampMin_ = 0.01f;
@@ -2900,7 +2900,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("透光の強さ");
-						fi.offset_ = offsetof(SubsurfaceScattering, strength_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.strength_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<SubsurfaceScattering*>(p); return o.enable_; };
 						fi.clampMin_ = 0.0f;
@@ -2910,7 +2910,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("透けた光の色");
-						fi.offset_ = offsetof(SubsurfaceScattering, subsurfaceColor_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.subsurfaceColor_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Color;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<SubsurfaceScattering*>(p); return o.enable_; };
 						outInfo.push_back(std::move(fi));
@@ -2918,7 +2918,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("レイトレーシングサブサーフェススキャターリング");
-						fi.offset_ = offsetof(SubsurfaceScattering, raytracing_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.raytracing_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Struct;
 						fi.nestedTypeName_ = String("RaytracingSubsurfaceScatteringSettings");
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<SubsurfaceScattering*>(p); return o.enable_&& o.technique_ == SubsurfaceScatteringTechnique::Raytracing; };
@@ -2927,7 +2927,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("スクリーンスペースサブサーフェススキャターリング");
-						fi.offset_ = offsetof(SubsurfaceScattering, screenSpace_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.screenSpace_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Unknown;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<SubsurfaceScattering*>(p); return o.enable_&& o.technique_ == SubsurfaceScatteringTechnique::ScreenSpace; };
 						outInfo.push_back(std::move(fi));
@@ -2947,7 +2947,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("散乱の異方性");
-						fi.offset_ = offsetof(RaytracingVolumetricLightSettings, scatteringG_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.scatteringG_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 0.95f;
@@ -2956,7 +2956,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("シャドウレイの最大長");
-						fi.offset_ = offsetof(RaytracingVolumetricLightSettings, rayTMax_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.rayTMax_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 10.0f;
 						fi.clampMax_ = 10000.0f;
@@ -2965,13 +2965,13 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("ゴッドレイの強さ");
-						fi.offset_ = offsetof(RaytracingVolumetricLightSettings, godrayStrength_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.godrayStrength_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 8.0f;
 						outInfo.push_back(std::move(fi));
 					}
-					outInfo.push_back({ String("雲の影"), offsetof(RaytracingVolumetricLightSettings, cloudShadowEnabled_), AttributeType::Bool });
+					outInfo.push_back({ String("雲の影"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.cloudShadowEnabled_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Bool });
 				});
 			}
 		};
@@ -2983,11 +2983,11 @@ namespace SeedCore
 			{
 				ReflectionRegistry::Register(String("VolumetricLight"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					VolumetricLight& obj = *static_cast<VolumetricLight*>(ptr);
-					outInfo.push_back({ String("有効"), offsetof(VolumetricLight, enable_), AttributeType::Bool });
+					outInfo.push_back({ String("有効"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.enable_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Bool });
 					{
 						FieldInfo fi;
 						fi.name_ = String("手法");
-						fi.offset_ = offsetof(VolumetricLight, technique_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.technique_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Enum;
 						fi.enum_.typeName_ = String("VolumetricLightTechnique");
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<VolumetricLight*>(p); return o.enable_; };
@@ -2996,7 +2996,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("フォグの密度");
-						fi.offset_ = offsetof(VolumetricLight, density_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.density_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<VolumetricLight*>(p); return o.enable_; };
 						fi.clampMin_ = 0.0001f;
@@ -3006,7 +3006,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("吸収");
-						fi.offset_ = offsetof(VolumetricLight, absorption_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.absorption_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<VolumetricLight*>(p); return o.enable_; };
 						fi.clampMin_ = 0.0f;
@@ -3016,7 +3016,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("高さによる減衰");
-						fi.offset_ = offsetof(VolumetricLight, heightFalloff_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.heightFalloff_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<VolumetricLight*>(p); return o.enable_; };
 						fi.clampMin_ = 0.0f;
@@ -3026,7 +3026,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("基準の高さ");
-						fi.offset_ = offsetof(VolumetricLight, heightReference_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.heightReference_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<VolumetricLight*>(p); return o.enable_; };
 						fi.clampMin_ = -100.0f;
@@ -3036,7 +3036,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("フォグの散乱色");
-						fi.offset_ = offsetof(VolumetricLight, fogAlbedo_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.fogAlbedo_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Color;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<VolumetricLight*>(p); return o.enable_; };
 						outInfo.push_back(std::move(fi));
@@ -3044,7 +3044,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("レイトレーシングボリュームライト");
-						fi.offset_ = offsetof(VolumetricLight, raytracing_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.raytracing_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Struct;
 						fi.nestedTypeName_ = String("RaytracingVolumetricLightSettings");
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<VolumetricLight*>(p); return o.enable_&& o.technique_ == VolumetricLightTechnique::Raytracing; };
@@ -3053,7 +3053,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("高さフォグ");
-						fi.offset_ = offsetof(VolumetricLight, heightFog_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.heightFog_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Unknown;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<VolumetricLight*>(p); return o.enable_&& o.technique_ == VolumetricLightTechnique::HeightFog; };
 						outInfo.push_back(std::move(fi));
@@ -3070,11 +3070,11 @@ namespace SeedCore
 			{
 				ReflectionRegistry::Register(String("DirectionalLight"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					DirectionalLight& obj = *static_cast<DirectionalLight*>(ptr);
-					outInfo.push_back({ String("色"), offsetof(DirectionalLight, color_), AttributeType::Color });
+					outInfo.push_back({ String("色"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.color_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Color });
 					{
 						FieldInfo fi;
 						fi.name_ = String("強度");
-						fi.offset_ = offsetof(DirectionalLight, intensity_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.intensity_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 200.0f;
@@ -3083,7 +3083,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("向き");
-						fi.offset_ = offsetof(DirectionalLight, direction_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.direction_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Vector3;
 						fi.clampMin_ = -1.0f;
 						fi.clampMax_ = 1.0f;
@@ -3101,12 +3101,12 @@ namespace SeedCore
 			{
 				ReflectionRegistry::Register(String("PointLight"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					PointLight& obj = *static_cast<PointLight*>(ptr);
-					outInfo.push_back({ String("色"), offsetof(PointLight, color_), AttributeType::Color });
-					outInfo.push_back({ String("範囲"), offsetof(PointLight, range_), AttributeType::Float });
+					outInfo.push_back({ String("色"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.color_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Color });
+					outInfo.push_back({ String("範囲"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.range_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
 					{
 						FieldInfo fi;
 						fi.name_ = String("強度");
-						fi.offset_ = offsetof(PointLight, intensity_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.intensity_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 200.0f;
@@ -3124,11 +3124,11 @@ namespace SeedCore
 			{
 				ReflectionRegistry::Register(String("RectangleLight"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					RectangleLight& obj = *static_cast<RectangleLight*>(ptr);
-					outInfo.push_back({ String("色"), offsetof(RectangleLight, color_), AttributeType::Color });
+					outInfo.push_back({ String("色"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.color_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Color });
 					{
 						FieldInfo fi;
 						fi.name_ = String("正面の向き");
-						fi.offset_ = offsetof(RectangleLight, direction_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.direction_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Vector3;
 						fi.clampMin_ = -1.0f;
 						fi.clampMax_ = 1.0f;
@@ -3137,7 +3137,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("上方向");
-						fi.offset_ = offsetof(RectangleLight, up_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.up_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Vector3;
 						fi.clampMin_ = -1.0f;
 						fi.clampMax_ = 1.0f;
@@ -3146,7 +3146,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("幅");
-						fi.offset_ = offsetof(RectangleLight, width_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.width_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.01f;
 						fi.clampMax_ = 100.0f;
@@ -3155,17 +3155,17 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("高さ");
-						fi.offset_ = offsetof(RectangleLight, height_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.height_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.01f;
 						fi.clampMax_ = 100.0f;
 						outInfo.push_back(std::move(fi));
 					}
-					outInfo.push_back({ String("範囲"), offsetof(RectangleLight, range_), AttributeType::Float });
+					outInfo.push_back({ String("範囲"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.range_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
 					{
 						FieldInfo fi;
 						fi.name_ = String("強度");
-						fi.offset_ = offsetof(RectangleLight, intensity_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.intensity_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 200.0f;
@@ -3183,11 +3183,11 @@ namespace SeedCore
 			{
 				ReflectionRegistry::Register(String("SkyLight"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					SkyLight& obj = *static_cast<SkyLight*>(ptr);
-					outInfo.push_back({ String("スカイマップ使用"), offsetof(SkyLight, useSkymap_), AttributeType::Bool });
+					outInfo.push_back({ String("スカイマップ使用"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.useSkymap_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Bool });
 					{
 						FieldInfo fi;
 						fi.name_ = String("強度");
-						fi.offset_ = offsetof(SkyLight, intensity_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.intensity_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 1.0f;
@@ -3205,21 +3205,21 @@ namespace SeedCore
 			{
 				ReflectionRegistry::Register(String("SpotLight"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					SpotLight& obj = *static_cast<SpotLight*>(ptr);
-					outInfo.push_back({ String("色"), offsetof(SpotLight, color_), AttributeType::Color });
+					outInfo.push_back({ String("色"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.color_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Color });
 					{
 						FieldInfo fi;
 						fi.name_ = String("向き");
-						fi.offset_ = offsetof(SpotLight, direction_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.direction_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Vector3;
 						fi.clampMin_ = -1.0f;
 						fi.clampMax_ = 1.0f;
 						outInfo.push_back(std::move(fi));
 					}
-					outInfo.push_back({ String("範囲"), offsetof(SpotLight, range_), AttributeType::Float });
+					outInfo.push_back({ String("範囲"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.range_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
 					{
 						FieldInfo fi;
 						fi.name_ = String("強度");
-						fi.offset_ = offsetof(SpotLight, intensity_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.intensity_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 200.0f;
@@ -3228,7 +3228,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("スポット角度");
-						fi.offset_ = offsetof(SpotLight, spotAngle_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.spotAngle_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 1.0f;
 						fi.clampMax_ = 179.0f;
@@ -3237,7 +3237,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("ソフトネス");
-						fi.offset_ = offsetof(SpotLight, softness_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.softness_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 1.0f;
@@ -3258,7 +3258,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("name_");
-						fi.offset_ = offsetof(AnimationParameter, name_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.name_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::String;
 						fi.editorVisible_ = false;
 						outInfo.push_back(std::move(fi));
@@ -3266,7 +3266,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("type_");
-						fi.offset_ = offsetof(AnimationParameter, type_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.type_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Enum;
 						fi.enum_.typeName_ = String("AnimationParameterType");
 						fi.editorVisible_ = false;
@@ -3275,7 +3275,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("value_");
-						fi.offset_ = offsetof(AnimationParameter, value_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.value_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.editorVisible_ = false;
 						outInfo.push_back(std::move(fi));
@@ -3294,7 +3294,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("parameterName_");
-						fi.offset_ = offsetof(AnimationCondition, parameterName_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.parameterName_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::String;
 						fi.editorVisible_ = false;
 						outInfo.push_back(std::move(fi));
@@ -3302,7 +3302,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("comparison_");
-						fi.offset_ = offsetof(AnimationCondition, comparison_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.comparison_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Enum;
 						fi.enum_.typeName_ = String("AnimationConditionComparison");
 						fi.editorVisible_ = false;
@@ -3311,7 +3311,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("value_");
-						fi.offset_ = offsetof(AnimationCondition, value_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.value_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.editorVisible_ = false;
 						outInfo.push_back(std::move(fi));
@@ -3319,7 +3319,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("isOr_");
-						fi.offset_ = offsetof(AnimationCondition, isOr_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.isOr_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Bool;
 						fi.editorVisible_ = false;
 						outInfo.push_back(std::move(fi));
@@ -3338,7 +3338,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("name_");
-						fi.offset_ = offsetof(AnimationState, name_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.name_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::String;
 						fi.editorVisible_ = false;
 						outInfo.push_back(std::move(fi));
@@ -3346,7 +3346,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("animationID_");
-						fi.offset_ = offsetof(AnimationState, animationID_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.animationID_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Int;
 						fi.editorVisible_ = false;
 						outInfo.push_back(std::move(fi));
@@ -3354,7 +3354,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("nodePositionX_");
-						fi.offset_ = offsetof(AnimationState, nodePositionX_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.nodePositionX_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.editorVisible_ = false;
 						outInfo.push_back(std::move(fi));
@@ -3362,7 +3362,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("nodePositionY_");
-						fi.offset_ = offsetof(AnimationState, nodePositionY_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.nodePositionY_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.editorVisible_ = false;
 						outInfo.push_back(std::move(fi));
@@ -3370,7 +3370,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("loop_");
-						fi.offset_ = offsetof(AnimationState, loop_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.loop_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Bool;
 						fi.editorVisible_ = false;
 						outInfo.push_back(std::move(fi));
@@ -3378,7 +3378,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("useRootMotion_");
-						fi.offset_ = offsetof(AnimationState, useRootMotion_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.useRootMotion_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Bool;
 						fi.editorVisible_ = false;
 						outInfo.push_back(std::move(fi));
@@ -3397,7 +3397,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("fromState_");
-						fi.offset_ = offsetof(AnimationTransition, fromState_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.fromState_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Int;
 						fi.editorVisible_ = false;
 						outInfo.push_back(std::move(fi));
@@ -3405,7 +3405,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("toState_");
-						fi.offset_ = offsetof(AnimationTransition, toState_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.toState_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Int;
 						fi.editorVisible_ = false;
 						outInfo.push_back(std::move(fi));
@@ -3413,7 +3413,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("duration_");
-						fi.offset_ = offsetof(AnimationTransition, duration_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.duration_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.editorVisible_ = false;
 						outInfo.push_back(std::move(fi));
@@ -3421,7 +3421,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("hasExitTime_");
-						fi.offset_ = offsetof(AnimationTransition, hasExitTime_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.hasExitTime_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Bool;
 						fi.editorVisible_ = false;
 						outInfo.push_back(std::move(fi));
@@ -3429,7 +3429,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("exitTime_");
-						fi.offset_ = offsetof(AnimationTransition, exitTime_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.exitTime_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.editorVisible_ = false;
 						outInfo.push_back(std::move(fi));
@@ -3437,7 +3437,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("fromOffsetX_");
-						fi.offset_ = offsetof(AnimationTransition, fromOffsetX_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.fromOffsetX_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.editorVisible_ = false;
 						outInfo.push_back(std::move(fi));
@@ -3445,7 +3445,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("fromOffsetY_");
-						fi.offset_ = offsetof(AnimationTransition, fromOffsetY_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.fromOffsetY_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.editorVisible_ = false;
 						outInfo.push_back(std::move(fi));
@@ -3453,7 +3453,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("toOffsetX_");
-						fi.offset_ = offsetof(AnimationTransition, toOffsetX_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.toOffsetX_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.editorVisible_ = false;
 						outInfo.push_back(std::move(fi));
@@ -3461,7 +3461,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("toOffsetY_");
-						fi.offset_ = offsetof(AnimationTransition, toOffsetY_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.toOffsetY_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.editorVisible_ = false;
 						outInfo.push_back(std::move(fi));
@@ -3500,7 +3500,7 @@ namespace SeedCore
 			{
 				ReflectionRegistry::Register(String("Animator"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					Animator& obj = *static_cast<Animator*>(ptr);
-					outInfo.push_back({ String("アニメーション速度"), offsetof(Animator, animationSpeed_), AttributeType::Float });
+					outInfo.push_back({ String("アニメーション速度"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.animationSpeed_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
 					{
 						auto& arr = obj.parameters_;
 						FieldInfo header;
@@ -3573,7 +3573,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("entryStateIndex_");
-						fi.offset_ = offsetof(Animator, entryStateIndex_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.entryStateIndex_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Int;
 						fi.editorVisible_ = false;
 						outInfo.push_back(std::move(fi));
@@ -3581,7 +3581,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("entryNodePositionX_");
-						fi.offset_ = offsetof(Animator, entryNodePositionX_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.entryNodePositionX_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.editorVisible_ = false;
 						outInfo.push_back(std::move(fi));
@@ -3589,7 +3589,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("entryNodePositionY_");
-						fi.offset_ = offsetof(Animator, entryNodePositionY_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.entryNodePositionY_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.editorVisible_ = false;
 						outInfo.push_back(std::move(fi));
@@ -3597,7 +3597,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("exitNodePositionX_");
-						fi.offset_ = offsetof(Animator, exitNodePositionX_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.exitNodePositionX_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.editorVisible_ = false;
 						outInfo.push_back(std::move(fi));
@@ -3605,7 +3605,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("exitNodePositionY_");
-						fi.offset_ = offsetof(Animator, exitNodePositionY_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.exitNodePositionY_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.editorVisible_ = false;
 						outInfo.push_back(std::move(fi));
@@ -3613,7 +3613,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("anyNodePositionX_");
-						fi.offset_ = offsetof(Animator, anyNodePositionX_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.anyNodePositionX_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.editorVisible_ = false;
 						outInfo.push_back(std::move(fi));
@@ -3621,7 +3621,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("anyNodePositionY_");
-						fi.offset_ = offsetof(Animator, anyNodePositionY_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.anyNodePositionY_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.editorVisible_ = false;
 						outInfo.push_back(std::move(fi));
@@ -3689,18 +3689,18 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("表示形式");
-						fi.offset_ = offsetof(Movie, displayMode_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.displayMode_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Enum;
 						fi.enum_.typeName_ = String("Movie::DisplayMode");
 						outInfo.push_back(std::move(fi));
 					}
-					outInfo.push_back({ String("自動再生"), offsetof(Movie, autoPlay_), AttributeType::Bool });
-					outInfo.push_back({ String("ループ再生"), offsetof(Movie, loop_), AttributeType::Bool });
-					outInfo.push_back({ String("色"), offsetof(Movie, color_), AttributeType::Color });
+					outInfo.push_back({ String("自動再生"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.autoPlay_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Bool });
+					outInfo.push_back({ String("ループ再生"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.loop_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Bool });
+					outInfo.push_back({ String("色"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.color_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Color });
 					{
 						FieldInfo fi;
 						fi.name_ = String("サイズ");
-						fi.offset_ = offsetof(Movie, size_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.size_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Vector2;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<Movie*>(p); return o.displayMode_ != Movie::DisplayMode::Fullscreen; };
 						outInfo.push_back(std::move(fi));
@@ -3708,7 +3708,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("中心点");
-						fi.offset_ = offsetof(Movie, pivot_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.pivot_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Vector2;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<Movie*>(p); return o.displayMode_ != Movie::DisplayMode::Fullscreen; };
 						outInfo.push_back(std::move(fi));
@@ -3716,7 +3716,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("描画順");
-						fi.offset_ = offsetof(Movie, order_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.order_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Int;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<Movie*>(p); return o.displayMode_ == Movie::DisplayMode::Sprite; };
 						outInfo.push_back(std::move(fi));
@@ -3724,7 +3724,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("カメラ正対");
-						fi.offset_ = offsetof(Movie, faceCamera_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.faceCamera_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Bool;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<Movie*>(p); return o.displayMode_ == Movie::DisplayMode::Billboard; };
 						outInfo.push_back(std::move(fi));
@@ -3741,11 +3741,11 @@ namespace SeedCore
 			{
 				ReflectionRegistry::Register(String("DepthOfFieldSettings"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					DepthOfFieldSettings& obj = *static_cast<DepthOfFieldSettings*>(ptr);
-					outInfo.push_back({ String("有効"), offsetof(DepthOfFieldSettings, enabled_), AttributeType::Bool });
+					outInfo.push_back({ String("有効"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.enabled_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Bool });
 					{
 						FieldInfo fi;
 						fi.name_ = String("焦点距離");
-						fi.offset_ = offsetof(DepthOfFieldSettings, focusDistance_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.focusDistance_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<DepthOfFieldSettings*>(p); return o.enabled_; };
 						fi.clampMin_ = 0.0f;
@@ -3755,7 +3755,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("焦点範囲");
-						fi.offset_ = offsetof(DepthOfFieldSettings, focusRange_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.focusRange_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<DepthOfFieldSettings*>(p); return o.enabled_; };
 						fi.clampMin_ = 0.01f;
@@ -3765,7 +3765,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("最大ぼけ半径");
-						fi.offset_ = offsetof(DepthOfFieldSettings, maxBlurRadius_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.maxBlurRadius_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<DepthOfFieldSettings*>(p); return o.enabled_; };
 						fi.clampMin_ = 0.0f;
@@ -3783,11 +3783,11 @@ namespace SeedCore
 			{
 				ReflectionRegistry::Register(String("BokehSettings"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					BokehSettings& obj = *static_cast<BokehSettings*>(ptr);
-					outInfo.push_back({ String("有効"), offsetof(BokehSettings, enabled_), AttributeType::Bool });
+					outInfo.push_back({ String("有効"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.enabled_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Bool });
 					{
 						FieldInfo fi;
 						fi.name_ = String("しきい値");
-						fi.offset_ = offsetof(BokehSettings, highlightThreshold_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.highlightThreshold_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<BokehSettings*>(p); return o.enabled_; };
 						fi.clampMin_ = 0.0f;
@@ -3797,7 +3797,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("強度");
-						fi.offset_ = offsetof(BokehSettings, highlightIntensity_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.highlightIntensity_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<BokehSettings*>(p); return o.enabled_; };
 						fi.clampMin_ = 0.0f;
@@ -3807,7 +3807,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("角形の頂点数");
-						fi.offset_ = offsetof(BokehSettings, bladeCount_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.bladeCount_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Int;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<BokehSettings*>(p); return o.enabled_; };
 						fi.clampMin_ = 3;
@@ -3825,11 +3825,11 @@ namespace SeedCore
 			{
 				ReflectionRegistry::Register(String("LensDistortionSettings"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					LensDistortionSettings& obj = *static_cast<LensDistortionSettings*>(ptr);
-					outInfo.push_back({ String("有効"), offsetof(LensDistortionSettings, enabled_), AttributeType::Bool });
+					outInfo.push_back({ String("有効"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.enabled_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Bool });
 					{
 						FieldInfo fi;
 						fi.name_ = String("歪曲 k1");
-						fi.offset_ = offsetof(LensDistortionSettings, k1_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.k1_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<LensDistortionSettings*>(p); return o.enabled_; };
 						fi.clampMin_ = -0.5f;
@@ -3839,7 +3839,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("歪曲 k2");
-						fi.offset_ = offsetof(LensDistortionSettings, k2_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.k2_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<LensDistortionSettings*>(p); return o.enabled_; };
 						fi.clampMin_ = -0.5f;
@@ -3849,7 +3849,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("歪曲 k3");
-						fi.offset_ = offsetof(LensDistortionSettings, k3_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.k3_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<LensDistortionSettings*>(p); return o.enabled_; };
 						fi.clampMin_ = -0.5f;
@@ -3859,7 +3859,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("スケール");
-						fi.offset_ = offsetof(LensDistortionSettings, scale_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.scale_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<LensDistortionSettings*>(p); return o.enabled_; };
 						fi.clampMin_ = 0.5f;
@@ -3877,11 +3877,11 @@ namespace SeedCore
 			{
 				ReflectionRegistry::Register(String("ChromaticAberrationSettings"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					ChromaticAberrationSettings& obj = *static_cast<ChromaticAberrationSettings*>(ptr);
-					outInfo.push_back({ String("有効"), offsetof(ChromaticAberrationSettings, enabled_), AttributeType::Bool });
+					outInfo.push_back({ String("有効"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.enabled_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Bool });
 					{
 						FieldInfo fi;
 						fi.name_ = String("強度");
-						fi.offset_ = offsetof(ChromaticAberrationSettings, intensity_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.intensity_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<ChromaticAberrationSettings*>(p); return o.enabled_; };
 						fi.clampMin_ = 0.0f;
@@ -3891,7 +3891,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("サンプル数");
-						fi.offset_ = offsetof(ChromaticAberrationSettings, sampleCount_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.sampleCount_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Int;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<ChromaticAberrationSettings*>(p); return o.enabled_; };
 						fi.clampMin_ = 3;
@@ -3909,11 +3909,11 @@ namespace SeedCore
 			{
 				ReflectionRegistry::Register(String("VignetteSettings"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					VignetteSettings& obj = *static_cast<VignetteSettings*>(ptr);
-					outInfo.push_back({ String("有効"), offsetof(VignetteSettings, enabled_), AttributeType::Bool });
+					outInfo.push_back({ String("有効"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.enabled_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Bool });
 					{
 						FieldInfo fi;
 						fi.name_ = String("強度");
-						fi.offset_ = offsetof(VignetteSettings, intensity_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.intensity_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<VignetteSettings*>(p); return o.enabled_; };
 						fi.clampMin_ = 0.0f;
@@ -3923,7 +3923,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("減光指数");
-						fi.offset_ = offsetof(VignetteSettings, exponent_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.exponent_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<VignetteSettings*>(p); return o.enabled_; };
 						fi.clampMin_ = 1.0f;
@@ -3933,7 +3933,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("色");
-						fi.offset_ = offsetof(VignetteSettings, color_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.color_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Color;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<VignetteSettings*>(p); return o.enabled_; };
 						outInfo.push_back(std::move(fi));
@@ -3949,11 +3949,11 @@ namespace SeedCore
 			{
 				ReflectionRegistry::Register(String("BloomSettings"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					BloomSettings& obj = *static_cast<BloomSettings*>(ptr);
-					outInfo.push_back({ String("有効"), offsetof(BloomSettings, enabled_), AttributeType::Bool });
+					outInfo.push_back({ String("有効"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.enabled_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Bool });
 					{
 						FieldInfo fi;
 						fi.name_ = String("しきい値");
-						fi.offset_ = offsetof(BloomSettings, threshold_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.threshold_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<BloomSettings*>(p); return o.enabled_; };
 						fi.clampMin_ = 0.0f;
@@ -3963,7 +3963,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("ソフトニー");
-						fi.offset_ = offsetof(BloomSettings, softKnee_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.softKnee_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<BloomSettings*>(p); return o.enabled_; };
 						fi.clampMin_ = 0.0f;
@@ -3973,7 +3973,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("強度");
-						fi.offset_ = offsetof(BloomSettings, intensity_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.intensity_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<BloomSettings*>(p); return o.enabled_; };
 						fi.clampMin_ = 0.0f;
@@ -3983,7 +3983,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("フィルタ半径");
-						fi.offset_ = offsetof(BloomSettings, filterRadius_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.filterRadius_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<BloomSettings*>(p); return o.enabled_; };
 						fi.clampMin_ = 0.001f;
@@ -4001,11 +4001,11 @@ namespace SeedCore
 			{
 				ReflectionRegistry::Register(String("AnamorphicFlareSettings"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					AnamorphicFlareSettings& obj = *static_cast<AnamorphicFlareSettings*>(ptr);
-					outInfo.push_back({ String("有効"), offsetof(AnamorphicFlareSettings, enabled_), AttributeType::Bool });
+					outInfo.push_back({ String("有効"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.enabled_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Bool });
 					{
 						FieldInfo fi;
 						fi.name_ = String("しきい値");
-						fi.offset_ = offsetof(AnamorphicFlareSettings, threshold_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.threshold_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<AnamorphicFlareSettings*>(p); return o.enabled_; };
 						fi.clampMin_ = 0.0f;
@@ -4015,7 +4015,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("強度");
-						fi.offset_ = offsetof(AnamorphicFlareSettings, intensity_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.intensity_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<AnamorphicFlareSettings*>(p); return o.enabled_; };
 						fi.clampMin_ = 0.0f;
@@ -4025,7 +4025,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("筋の長さ");
-						fi.offset_ = offsetof(AnamorphicFlareSettings, streakLength_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.streakLength_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<AnamorphicFlareSettings*>(p); return o.enabled_; };
 						fi.clampMin_ = 0.0f;
@@ -4035,7 +4035,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("減衰");
-						fi.offset_ = offsetof(AnamorphicFlareSettings, attenuation_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.attenuation_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<AnamorphicFlareSettings*>(p); return o.enabled_; };
 						fi.clampMin_ = 0.80f;
@@ -4045,7 +4045,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("色");
-						fi.offset_ = offsetof(AnamorphicFlareSettings, tint_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.tint_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Color;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<AnamorphicFlareSettings*>(p); return o.enabled_; };
 						outInfo.push_back(std::move(fi));
@@ -4061,11 +4061,11 @@ namespace SeedCore
 			{
 				ReflectionRegistry::Register(String("LensFlareSettings"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					LensFlareSettings& obj = *static_cast<LensFlareSettings*>(ptr);
-					outInfo.push_back({ String("有効"), offsetof(LensFlareSettings, enabled_), AttributeType::Bool });
+					outInfo.push_back({ String("有効"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.enabled_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Bool });
 					{
 						FieldInfo fi;
 						fi.name_ = String("しきい値");
-						fi.offset_ = offsetof(LensFlareSettings, threshold_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.threshold_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<LensFlareSettings*>(p); return o.enabled_; };
 						fi.clampMin_ = 0.0f;
@@ -4075,7 +4075,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("全体強度");
-						fi.offset_ = offsetof(LensFlareSettings, intensity_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.intensity_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<LensFlareSettings*>(p); return o.enabled_; };
 						fi.clampMin_ = 0.0f;
@@ -4085,7 +4085,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("スパイク長");
-						fi.offset_ = offsetof(LensFlareSettings, streakLength_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.streakLength_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<LensFlareSettings*>(p); return o.enabled_; };
 						fi.clampMin_ = 0.0f;
@@ -4095,7 +4095,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("減衰");
-						fi.offset_ = offsetof(LensFlareSettings, streakAttenuation_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.streakAttenuation_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<LensFlareSettings*>(p); return o.enabled_; };
 						fi.clampMin_ = 0.80f;
@@ -4105,7 +4105,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("色収差");
-						fi.offset_ = offsetof(LensFlareSettings, chromaticAberration_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.chromaticAberration_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<LensFlareSettings*>(p); return o.enabled_; };
 						fi.clampMin_ = 0.0f;
@@ -4115,7 +4115,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("回転");
-						fi.offset_ = offsetof(LensFlareSettings, angleOffset_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.angleOffset_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<LensFlareSettings*>(p); return o.enabled_; };
 						fi.clampMin_ = -3.14159265f;
@@ -4125,7 +4125,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("ゴースト数");
-						fi.offset_ = offsetof(LensFlareSettings, ghostCount_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.ghostCount_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Int;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<LensFlareSettings*>(p); return o.enabled_; };
 						fi.clampMin_ = 1;
@@ -4135,7 +4135,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("ゴースト間隔");
-						fi.offset_ = offsetof(LensFlareSettings, ghostDispersal_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.ghostDispersal_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<LensFlareSettings*>(p); return o.enabled_; };
 						fi.clampMin_ = 0.0f;
@@ -4145,7 +4145,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("ゴースト強度");
-						fi.offset_ = offsetof(LensFlareSettings, ghostIntensity_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.ghostIntensity_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<LensFlareSettings*>(p); return o.enabled_; };
 						fi.clampMin_ = 0.0f;
@@ -4155,7 +4155,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("ハロー半径");
-						fi.offset_ = offsetof(LensFlareSettings, haloWidth_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.haloWidth_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<LensFlareSettings*>(p); return o.enabled_; };
 						fi.clampMin_ = 0.0f;
@@ -4165,7 +4165,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("棘のばらつき");
-						fi.offset_ = offsetof(LensFlareSettings, spikeVariation_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.spikeVariation_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<LensFlareSettings*>(p); return o.enabled_; };
 						fi.clampMin_ = 0.0f;
@@ -4186,17 +4186,17 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("露出補正(EV)");
-						fi.offset_ = offsetof(ExposureSettings, compensation_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.compensation_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = -8.0f;
 						fi.clampMax_ = 8.0f;
 						outInfo.push_back(std::move(fi));
 					}
-					outInfo.push_back({ String("自動露出(ヒストグラム)を使う"), offsetof(ExposureSettings, enabled_), AttributeType::Bool });
+					outInfo.push_back({ String("自動露出(ヒストグラム)を使う"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.enabled_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Bool });
 					{
 						FieldInfo fi;
 						fi.name_ = String("最小log輝度");
-						fi.offset_ = offsetof(ExposureSettings, minLogLuminance_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.minLogLuminance_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<ExposureSettings*>(p); return o.enabled_; };
 						fi.clampMin_ = -16.0f;
@@ -4206,7 +4206,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("最大log輝度");
-						fi.offset_ = offsetof(ExposureSettings, maxLogLuminance_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.maxLogLuminance_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<ExposureSettings*>(p); return o.enabled_; };
 						fi.clampMin_ = 0.0f;
@@ -4216,7 +4216,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("目標輝度(キー値)");
-						fi.offset_ = offsetof(ExposureSettings, keyValue_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.keyValue_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<ExposureSettings*>(p); return o.enabled_; };
 						fi.clampMin_ = 0.001f;
@@ -4226,7 +4226,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("明順応速度");
-						fi.offset_ = offsetof(ExposureSettings, adaptSpeedToBright_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.adaptSpeedToBright_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<ExposureSettings*>(p); return o.enabled_; };
 						fi.clampMin_ = 0.01f;
@@ -4236,7 +4236,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("暗順応速度");
-						fi.offset_ = offsetof(ExposureSettings, adaptSpeedToDark_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.adaptSpeedToDark_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<ExposureSettings*>(p); return o.enabled_; };
 						fi.clampMin_ = 0.01f;
@@ -4257,7 +4257,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("色温度");
-						fi.offset_ = offsetof(ColorGradingRangeSettings, temperature_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.temperature_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = -1.0f;
 						fi.clampMax_ = 1.0f;
@@ -4266,7 +4266,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("彩度");
-						fi.offset_ = offsetof(ColorGradingRangeSettings, saturation_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.saturation_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 4.0f;
@@ -4275,7 +4275,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("コントラスト");
-						fi.offset_ = offsetof(ColorGradingRangeSettings, contrast_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.contrast_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.1f;
 						fi.clampMax_ = 4.0f;
@@ -4284,7 +4284,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("ガンマ");
-						fi.offset_ = offsetof(ColorGradingRangeSettings, gamma_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.gamma_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.1f;
 						fi.clampMax_ = 4.0f;
@@ -4293,7 +4293,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("ゲイン");
-						fi.offset_ = offsetof(ColorGradingRangeSettings, gain_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.gain_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 4.0f;
@@ -4302,7 +4302,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("オフセット");
-						fi.offset_ = offsetof(ColorGradingRangeSettings, offset_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.offset_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = -1.0f;
 						fi.clampMax_ = 1.0f;
@@ -4319,11 +4319,11 @@ namespace SeedCore
 			{
 				ReflectionRegistry::Register(String("ColorGradingSettings"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					ColorGradingSettings& obj = *static_cast<ColorGradingSettings*>(ptr);
-					outInfo.push_back({ String("有効"), offsetof(ColorGradingSettings, enabled_), AttributeType::Bool });
+					outInfo.push_back({ String("有効"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.enabled_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Bool });
 					{
 						FieldInfo fi;
 						fi.name_ = String("全体");
-						fi.offset_ = offsetof(ColorGradingSettings, global_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.global_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Struct;
 						fi.nestedTypeName_ = String("ColorGradingRangeSettings");
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<ColorGradingSettings*>(p); return o.enabled_; };
@@ -4332,7 +4332,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("シャドウ");
-						fi.offset_ = offsetof(ColorGradingSettings, shadows_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.shadows_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Struct;
 						fi.nestedTypeName_ = String("ColorGradingRangeSettings");
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<ColorGradingSettings*>(p); return o.enabled_; };
@@ -4341,7 +4341,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("中間調");
-						fi.offset_ = offsetof(ColorGradingSettings, midtones_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.midtones_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Struct;
 						fi.nestedTypeName_ = String("ColorGradingRangeSettings");
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<ColorGradingSettings*>(p); return o.enabled_; };
@@ -4350,7 +4350,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("ハイライト");
-						fi.offset_ = offsetof(ColorGradingSettings, highlights_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.highlights_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Struct;
 						fi.nestedTypeName_ = String("ColorGradingRangeSettings");
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<ColorGradingSettings*>(p); return o.enabled_; };
@@ -4359,7 +4359,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("シャドウ上限");
-						fi.offset_ = offsetof(ColorGradingSettings, shadowsMax_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.shadowsMax_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<ColorGradingSettings*>(p); return o.enabled_; };
 						fi.clampMin_ = 0.0f;
@@ -4369,7 +4369,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("ハイライト下限");
-						fi.offset_ = offsetof(ColorGradingSettings, highlightsMin_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.highlightsMin_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<ColorGradingSettings*>(p); return o.enabled_; };
 						fi.clampMin_ = 0.0f;
@@ -4387,11 +4387,11 @@ namespace SeedCore
 			{
 				ReflectionRegistry::Register(String("ToneMappingSettings"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					ToneMappingSettings& obj = *static_cast<ToneMappingSettings*>(ptr);
-					outInfo.push_back({ String("有効"), offsetof(ToneMappingSettings, enabled_), AttributeType::Bool });
+					outInfo.push_back({ String("有効"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.enabled_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Bool });
 					{
 						FieldInfo fi;
 						fi.name_ = String("方式");
-						fi.offset_ = offsetof(ToneMappingSettings, mode_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.mode_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Enum;
 						fi.enum_.typeName_ = String("ToneMappingSettings::ToneCurve");
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<ToneMappingSettings*>(p); return o.enabled_; };
@@ -4408,11 +4408,11 @@ namespace SeedCore
 			{
 				ReflectionRegistry::Register(String("SharpnessSettings"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					SharpnessSettings& obj = *static_cast<SharpnessSettings*>(ptr);
-					outInfo.push_back({ String("有効"), offsetof(SharpnessSettings, enabled_), AttributeType::Bool });
+					outInfo.push_back({ String("有効"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.enabled_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Bool });
 					{
 						FieldInfo fi;
 						fi.name_ = String("強さ");
-						fi.offset_ = offsetof(SharpnessSettings, amount_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.amount_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<SharpnessSettings*>(p); return o.enabled_; };
 						fi.clampMin_ = 0.0f;
@@ -4430,11 +4430,11 @@ namespace SeedCore
 			{
 				ReflectionRegistry::Register(String("FilmGrainSettings"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					FilmGrainSettings& obj = *static_cast<FilmGrainSettings*>(ptr);
-					outInfo.push_back({ String("有効"), offsetof(FilmGrainSettings, enabled_), AttributeType::Bool });
+					outInfo.push_back({ String("有効"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.enabled_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Bool });
 					{
 						FieldInfo fi;
 						fi.name_ = String("強度");
-						fi.offset_ = offsetof(FilmGrainSettings, intensity_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.intensity_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<FilmGrainSettings*>(p); return o.enabled_; };
 						fi.clampMin_ = 0.0f;
@@ -4444,7 +4444,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("粒の大きさ");
-						fi.offset_ = offsetof(FilmGrainSettings, size_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.size_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<FilmGrainSettings*>(p); return o.enabled_; };
 						fi.clampMin_ = 1.0f;
@@ -4454,7 +4454,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("階調応答");
-						fi.offset_ = offsetof(FilmGrainSettings, luminanceResponse_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.luminanceResponse_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<FilmGrainSettings*>(p); return o.enabled_; };
 						fi.clampMin_ = 0.0f;
@@ -4464,7 +4464,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("色付き");
-						fi.offset_ = offsetof(FilmGrainSettings, colored_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.colored_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Bool;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<FilmGrainSettings*>(p); return o.enabled_; };
 						outInfo.push_back(std::move(fi));
@@ -4483,7 +4483,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("被写界深度");
-						fi.offset_ = offsetof(PostProcess, depthOfField_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.depthOfField_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Struct;
 						fi.nestedTypeName_ = String("DepthOfFieldSettings");
 						outInfo.push_back(std::move(fi));
@@ -4491,7 +4491,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("ボケ");
-						fi.offset_ = offsetof(PostProcess, bokeh_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.bokeh_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Struct;
 						fi.nestedTypeName_ = String("BokehSettings");
 						outInfo.push_back(std::move(fi));
@@ -4499,7 +4499,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("レンズ歪曲");
-						fi.offset_ = offsetof(PostProcess, lensDistortion_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.lensDistortion_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Struct;
 						fi.nestedTypeName_ = String("LensDistortionSettings");
 						outInfo.push_back(std::move(fi));
@@ -4507,7 +4507,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("色収差");
-						fi.offset_ = offsetof(PostProcess, chromaticAberration_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.chromaticAberration_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Struct;
 						fi.nestedTypeName_ = String("ChromaticAberrationSettings");
 						outInfo.push_back(std::move(fi));
@@ -4515,7 +4515,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("ビネット");
-						fi.offset_ = offsetof(PostProcess, vignette_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.vignette_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Struct;
 						fi.nestedTypeName_ = String("VignetteSettings");
 						outInfo.push_back(std::move(fi));
@@ -4523,7 +4523,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("ブルーム");
-						fi.offset_ = offsetof(PostProcess, bloom_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.bloom_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Struct;
 						fi.nestedTypeName_ = String("BloomSettings");
 						outInfo.push_back(std::move(fi));
@@ -4531,7 +4531,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("アナモルフィックフレア");
-						fi.offset_ = offsetof(PostProcess, anamorphicFlare_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.anamorphicFlare_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Struct;
 						fi.nestedTypeName_ = String("AnamorphicFlareSettings");
 						outInfo.push_back(std::move(fi));
@@ -4539,7 +4539,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("レンズフレア");
-						fi.offset_ = offsetof(PostProcess, lensFlare_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.lensFlare_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Struct;
 						fi.nestedTypeName_ = String("LensFlareSettings");
 						outInfo.push_back(std::move(fi));
@@ -4547,7 +4547,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("露出");
-						fi.offset_ = offsetof(PostProcess, exposure_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.exposure_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Struct;
 						fi.nestedTypeName_ = String("ExposureSettings");
 						outInfo.push_back(std::move(fi));
@@ -4555,7 +4555,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("カラーグレーディング");
-						fi.offset_ = offsetof(PostProcess, colorGrading_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.colorGrading_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Struct;
 						fi.nestedTypeName_ = String("ColorGradingSettings");
 						outInfo.push_back(std::move(fi));
@@ -4563,7 +4563,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("トーンマップ");
-						fi.offset_ = offsetof(PostProcess, toneMapping_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.toneMapping_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Struct;
 						fi.nestedTypeName_ = String("ToneMappingSettings");
 						outInfo.push_back(std::move(fi));
@@ -4571,7 +4571,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("シャープネス");
-						fi.offset_ = offsetof(PostProcess, sharpness_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.sharpness_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Struct;
 						fi.nestedTypeName_ = String("SharpnessSettings");
 						outInfo.push_back(std::move(fi));
@@ -4579,7 +4579,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("フィルムグレイン");
-						fi.offset_ = offsetof(PostProcess, filmGrain_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.filmGrain_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Struct;
 						fi.nestedTypeName_ = String("FilmGrainSettings");
 						outInfo.push_back(std::move(fi));
@@ -4599,16 +4599,16 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("線の付き方");
-						fi.offset_ = offsetof(Outline, shape_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.shape_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Enum;
 						fi.enum_.typeName_ = String("OutlineShape");
 						outInfo.push_back(std::move(fi));
 					}
-					outInfo.push_back({ String("色"), offsetof(Outline, color_), AttributeType::Color });
+					outInfo.push_back({ String("色"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.color_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Color });
 					{
 						FieldInfo fi;
 						fi.name_ = String("幅");
-						fi.offset_ = offsetof(Outline, width_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.width_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 8.0f;
@@ -4629,7 +4629,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("UVの繰り返し");
-						fi.offset_ = offsetof(BoxShape, uvScale_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.uvScale_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Vector2;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<BoxShape*>(p); return o.textureID_ != 0; };
 						outInfo.push_back(std::move(fi));
@@ -4637,16 +4637,16 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("UVのずらし");
-						fi.offset_ = offsetof(BoxShape, uvOffset_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.uvOffset_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Vector2;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<BoxShape*>(p); return o.textureID_ != 0; };
 						outInfo.push_back(std::move(fi));
 					}
-					outInfo.push_back({ String("色"), offsetof(BoxShape, color_), AttributeType::Color });
+					outInfo.push_back({ String("色"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.color_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Color });
 					{
 						FieldInfo fi;
 						fi.name_ = String("サイズ");
-						fi.offset_ = offsetof(BoxShape, size_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.size_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Vector3;
 						fi.clampMin_ = 0.001f;
 						fi.clampMax_ = 10000.0f;
@@ -4667,7 +4667,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("UVの繰り返し");
-						fi.offset_ = offsetof(CapsuleShape, uvScale_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.uvScale_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Vector2;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<CapsuleShape*>(p); return o.textureID_ != 0; };
 						outInfo.push_back(std::move(fi));
@@ -4675,16 +4675,16 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("UVのずらし");
-						fi.offset_ = offsetof(CapsuleShape, uvOffset_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.uvOffset_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Vector2;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<CapsuleShape*>(p); return o.textureID_ != 0; };
 						outInfo.push_back(std::move(fi));
 					}
-					outInfo.push_back({ String("色"), offsetof(CapsuleShape, color_), AttributeType::Color });
+					outInfo.push_back({ String("色"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.color_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Color });
 					{
 						FieldInfo fi;
 						fi.name_ = String("円柱の高さ");
-						fi.offset_ = offsetof(CapsuleShape, height_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.height_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.001f;
 						fi.clampMax_ = 10000.0f;
@@ -4693,7 +4693,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("半径");
-						fi.offset_ = offsetof(CapsuleShape, radius_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.radius_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.001f;
 						fi.clampMax_ = 10000.0f;
@@ -4714,7 +4714,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("UVの繰り返し");
-						fi.offset_ = offsetof(ConeShape, uvScale_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.uvScale_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Vector2;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<ConeShape*>(p); return o.textureID_ != 0; };
 						outInfo.push_back(std::move(fi));
@@ -4722,16 +4722,16 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("UVのずらし");
-						fi.offset_ = offsetof(ConeShape, uvOffset_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.uvOffset_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Vector2;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<ConeShape*>(p); return o.textureID_ != 0; };
 						outInfo.push_back(std::move(fi));
 					}
-					outInfo.push_back({ String("色"), offsetof(ConeShape, color_), AttributeType::Color });
+					outInfo.push_back({ String("色"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.color_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Color });
 					{
 						FieldInfo fi;
 						fi.name_ = String("高さ");
-						fi.offset_ = offsetof(ConeShape, height_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.height_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.001f;
 						fi.clampMax_ = 10000.0f;
@@ -4740,7 +4740,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("半径");
-						fi.offset_ = offsetof(ConeShape, radius_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.radius_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.001f;
 						fi.clampMax_ = 10000.0f;
@@ -4761,7 +4761,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("UVの繰り返し");
-						fi.offset_ = offsetof(CylinderShape, uvScale_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.uvScale_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Vector2;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<CylinderShape*>(p); return o.textureID_ != 0; };
 						outInfo.push_back(std::move(fi));
@@ -4769,16 +4769,16 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("UVのずらし");
-						fi.offset_ = offsetof(CylinderShape, uvOffset_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.uvOffset_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Vector2;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<CylinderShape*>(p); return o.textureID_ != 0; };
 						outInfo.push_back(std::move(fi));
 					}
-					outInfo.push_back({ String("色"), offsetof(CylinderShape, color_), AttributeType::Color });
+					outInfo.push_back({ String("色"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.color_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Color });
 					{
 						FieldInfo fi;
 						fi.name_ = String("高さ");
-						fi.offset_ = offsetof(CylinderShape, height_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.height_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.001f;
 						fi.clampMax_ = 10000.0f;
@@ -4787,7 +4787,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("半径");
-						fi.offset_ = offsetof(CylinderShape, radius_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.radius_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.001f;
 						fi.clampMax_ = 10000.0f;
@@ -4808,7 +4808,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("UVの繰り返し");
-						fi.offset_ = offsetof(DiscShape, uvScale_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.uvScale_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Vector2;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<DiscShape*>(p); return o.textureID_ != 0; };
 						outInfo.push_back(std::move(fi));
@@ -4816,22 +4816,22 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("UVのずらし");
-						fi.offset_ = offsetof(DiscShape, uvOffset_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.uvOffset_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Vector2;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<DiscShape*>(p); return o.textureID_ != 0; };
 						outInfo.push_back(std::move(fi));
 					}
-					outInfo.push_back({ String("色"), offsetof(DiscShape, color_), AttributeType::Color });
+					outInfo.push_back({ String("色"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.color_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Color });
 					{
 						FieldInfo fi;
 						fi.name_ = String("半径");
-						fi.offset_ = offsetof(DiscShape, radius_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.radius_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.001f;
 						fi.clampMax_ = 10000.0f;
 						outInfo.push_back(std::move(fi));
 					}
-					outInfo.push_back({ String("両面表示"), offsetof(DiscShape, doubleSided_), AttributeType::Bool });
+					outInfo.push_back({ String("両面表示"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.doubleSided_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Bool });
 				});
 			}
 		};
@@ -4847,7 +4847,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("UVの繰り返し");
-						fi.offset_ = offsetof(PlaneShape, uvScale_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.uvScale_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Vector2;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<PlaneShape*>(p); return o.textureID_ != 0; };
 						outInfo.push_back(std::move(fi));
@@ -4855,22 +4855,22 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("UVのずらし");
-						fi.offset_ = offsetof(PlaneShape, uvOffset_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.uvOffset_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Vector2;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<PlaneShape*>(p); return o.textureID_ != 0; };
 						outInfo.push_back(std::move(fi));
 					}
-					outInfo.push_back({ String("色"), offsetof(PlaneShape, color_), AttributeType::Color });
+					outInfo.push_back({ String("色"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.color_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Color });
 					{
 						FieldInfo fi;
 						fi.name_ = String("サイズ");
-						fi.offset_ = offsetof(PlaneShape, size_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.size_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Vector2;
 						fi.clampMin_ = 0.001f;
 						fi.clampMax_ = 10000.0f;
 						outInfo.push_back(std::move(fi));
 					}
-					outInfo.push_back({ String("両面表示"), offsetof(PlaneShape, doubleSided_), AttributeType::Bool });
+					outInfo.push_back({ String("両面表示"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.doubleSided_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Bool });
 				});
 			}
 		};
@@ -4886,7 +4886,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("UVの繰り返し");
-						fi.offset_ = offsetof(RampShape, uvScale_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.uvScale_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Vector2;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<RampShape*>(p); return o.textureID_ != 0; };
 						outInfo.push_back(std::move(fi));
@@ -4894,16 +4894,16 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("UVのずらし");
-						fi.offset_ = offsetof(RampShape, uvOffset_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.uvOffset_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Vector2;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<RampShape*>(p); return o.textureID_ != 0; };
 						outInfo.push_back(std::move(fi));
 					}
-					outInfo.push_back({ String("色"), offsetof(RampShape, color_), AttributeType::Color });
+					outInfo.push_back({ String("色"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.color_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Color });
 					{
 						FieldInfo fi;
 						fi.name_ = String("サイズ");
-						fi.offset_ = offsetof(RampShape, size_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.size_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Vector3;
 						fi.clampMin_ = 0.001f;
 						fi.clampMax_ = 10000.0f;
@@ -4924,7 +4924,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("UVの繰り返し");
-						fi.offset_ = offsetof(SegmentShape, uvScale_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.uvScale_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Vector2;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<SegmentShape*>(p); return o.textureID_ != 0; };
 						outInfo.push_back(std::move(fi));
@@ -4932,16 +4932,16 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("UVのずらし");
-						fi.offset_ = offsetof(SegmentShape, uvOffset_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.uvOffset_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Vector2;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<SegmentShape*>(p); return o.textureID_ != 0; };
 						outInfo.push_back(std::move(fi));
 					}
-					outInfo.push_back({ String("色"), offsetof(SegmentShape, color_), AttributeType::Color });
+					outInfo.push_back({ String("色"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.color_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Color });
 					{
 						FieldInfo fi;
 						fi.name_ = String("長さ");
-						fi.offset_ = offsetof(SegmentShape, length_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.length_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.001f;
 						fi.clampMax_ = 10000.0f;
@@ -4950,7 +4950,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("幅");
-						fi.offset_ = offsetof(SegmentShape, width_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.width_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.001f;
 						fi.clampMax_ = 10000.0f;
@@ -4971,7 +4971,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("UVの繰り返し");
-						fi.offset_ = offsetof(SphereShape, uvScale_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.uvScale_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Vector2;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<SphereShape*>(p); return o.textureID_ != 0; };
 						outInfo.push_back(std::move(fi));
@@ -4979,16 +4979,16 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("UVのずらし");
-						fi.offset_ = offsetof(SphereShape, uvOffset_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.uvOffset_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Vector2;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<SphereShape*>(p); return o.textureID_ != 0; };
 						outInfo.push_back(std::move(fi));
 					}
-					outInfo.push_back({ String("色"), offsetof(SphereShape, color_), AttributeType::Color });
+					outInfo.push_back({ String("色"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.color_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Color });
 					{
 						FieldInfo fi;
 						fi.name_ = String("半径");
-						fi.offset_ = offsetof(SphereShape, radius_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.radius_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.001f;
 						fi.clampMax_ = 10000.0f;
@@ -5009,7 +5009,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("UVの繰り返し");
-						fi.offset_ = offsetof(TorusShape, uvScale_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.uvScale_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Vector2;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<TorusShape*>(p); return o.textureID_ != 0; };
 						outInfo.push_back(std::move(fi));
@@ -5017,16 +5017,16 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("UVのずらし");
-						fi.offset_ = offsetof(TorusShape, uvOffset_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.uvOffset_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Vector2;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<TorusShape*>(p); return o.textureID_ != 0; };
 						outInfo.push_back(std::move(fi));
 					}
-					outInfo.push_back({ String("色"), offsetof(TorusShape, color_), AttributeType::Color });
+					outInfo.push_back({ String("色"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.color_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Color });
 					{
 						FieldInfo fi;
 						fi.name_ = String("輪の半径");
-						fi.offset_ = offsetof(TorusShape, radius_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.radius_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.001f;
 						fi.clampMax_ = 10000.0f;
@@ -5035,7 +5035,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("太さの半径");
-						fi.offset_ = offsetof(TorusShape, thickness_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.thickness_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.001f;
 						fi.clampMax_ = 10000.0f;
@@ -5053,14 +5053,14 @@ namespace SeedCore
 			{
 				ReflectionRegistry::Register(String("Image"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					Image& obj = *static_cast<Image*>(ptr);
-					outInfo.push_back({ String("テクスチャサイズ"), offsetof(Image, textureSize_), AttributeType::Vector2 });
-					outInfo.push_back({ String("テクスチャ位置"), offsetof(Image, texturePosition_), AttributeType::Vector2 });
-					outInfo.push_back({ String("中心点"), offsetof(Image, pivot_), AttributeType::Vector2 });
-					outInfo.push_back({ String("色"), offsetof(Image, color_), AttributeType::Color });
+					outInfo.push_back({ String("テクスチャサイズ"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.textureSize_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Vector2 });
+					outInfo.push_back({ String("テクスチャ位置"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.texturePosition_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Vector2 });
+					outInfo.push_back({ String("中心点"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.pivot_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Vector2 });
+					outInfo.push_back({ String("色"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.color_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Color });
 					{
 						FieldInfo fi;
 						fi.name_ = String("表示形式");
-						fi.offset_ = offsetof(Image, viewType_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.viewType_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Enum;
 						fi.enum_.typeName_ = String("Image::ViewType");
 						outInfo.push_back(std::move(fi));
@@ -5068,7 +5068,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("描画順");
-						fi.offset_ = offsetof(Image, order_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.order_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Int;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<Image*>(p); return o.viewType_ == Image::ViewType::Sprite; };
 						outInfo.push_back(std::move(fi));
@@ -5076,7 +5076,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("カメラ正対");
-						fi.offset_ = offsetof(Image, faceCamera_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.faceCamera_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Bool;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<Image*>(p); return o.viewType_ == Image::ViewType::Billboard; };
 						outInfo.push_back(std::move(fi));
@@ -5084,7 +5084,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("テクスチャタイプ");
-						fi.offset_ = offsetof(Image, motionType_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.motionType_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Enum;
 						fi.enum_.typeName_ = String("Image::MotionType");
 						outInfo.push_back(std::move(fi));
@@ -5092,7 +5092,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("スクロール速度");
-						fi.offset_ = offsetof(Image, scrollSpeed_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.scrollSpeed_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<Image*>(p); return o.motionType_ == Image::MotionType::Dynamic; };
 						outInfo.push_back(std::move(fi));
@@ -5100,7 +5100,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("スクロール向き");
-						fi.offset_ = offsetof(Image, scrollDirection_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.scrollDirection_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Vector2;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<Image*>(p); return o.motionType_ == Image::MotionType::Dynamic; };
 						fi.clampMin_ = -1.0f;
@@ -5122,7 +5122,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("半径");
-						fi.offset_ = offsetof(CharacterController, radius_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.radius_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.001f;
 						fi.clampMax_ = 100.0f;
@@ -5132,7 +5132,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("高さ");
-						fi.offset_ = offsetof(CharacterController, height_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.height_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.001f;
 						fi.clampMax_ = 100.0f;
@@ -5142,7 +5142,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("質量");
-						fi.offset_ = offsetof(CharacterController, mass_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.mass_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.001f;
 						fi.clampMax_ = 1000.0f;
@@ -5152,7 +5152,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("押し出し力");
-						fi.offset_ = offsetof(CharacterController, pushForce_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.pushForce_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 10000.0f;
@@ -5162,7 +5162,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("最大移動速度");
-						fi.offset_ = offsetof(CharacterController, maxMoveSpeed_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.maxMoveSpeed_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 100.0f;
@@ -5172,7 +5172,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("加速度");
-						fi.offset_ = offsetof(CharacterController, acceleration_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.acceleration_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 1000.0f;
@@ -5182,7 +5182,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("減速度");
-						fi.offset_ = offsetof(CharacterController, deceleration_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.deceleration_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 1000.0f;
@@ -5192,7 +5192,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("回転速度");
-						fi.offset_ = offsetof(CharacterController, turnSpeed_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.turnSpeed_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 1000.0f;
@@ -5202,7 +5202,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("空気抵抗");
-						fi.offset_ = offsetof(CharacterController, airDrag_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.airDrag_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 10.0f;
@@ -5212,7 +5212,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("最大斜面角度");
-						fi.offset_ = offsetof(CharacterController, maxSlopeAngle_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.maxSlopeAngle_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 89.0f;
@@ -5222,7 +5222,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("最大許容段差高");
-						fi.offset_ = offsetof(CharacterController, maxStepHeight_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.maxStepHeight_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 10.0f;
@@ -5232,7 +5232,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("重力倍率");
-						fi.offset_ = offsetof(CharacterController, gravityScale_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.gravityScale_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.revision_ = true;
 						outInfo.push_back(std::move(fi));
@@ -5240,7 +5240,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("最大落下速度");
-						fi.offset_ = offsetof(CharacterController, maxFallSpeed_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.maxFallSpeed_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 1000.0f;
@@ -5250,7 +5250,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("ジャンプ力");
-						fi.offset_ = offsetof(CharacterController, jumpPower_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.jumpPower_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 1000.0f;
@@ -5260,7 +5260,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("しゃがみ");
-						fi.offset_ = offsetof(CharacterController, crouch_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.crouch_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Bool;
 						fi.revision_ = true;
 						outInfo.push_back(std::move(fi));
@@ -5268,7 +5268,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("しゃがみ時の高さ");
-						fi.offset_ = offsetof(CharacterController, crouchHeight_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.crouchHeight_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.001f;
 						fi.clampMax_ = 100.0f;
@@ -5290,7 +5290,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("サイズ");
-						fi.offset_ = offsetof(BoxCollider, size_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.size_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Vector3;
 						fi.revision_ = true;
 						outInfo.push_back(std::move(fi));
@@ -5298,7 +5298,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("中心オフセット");
-						fi.offset_ = offsetof(BoxCollider, center_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.center_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Vector3;
 						fi.revision_ = true;
 						outInfo.push_back(std::move(fi));
@@ -5306,7 +5306,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("トリガー");
-						fi.offset_ = offsetof(BoxCollider, isTrigger_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.isTrigger_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Bool;
 						fi.revision_ = true;
 						outInfo.push_back(std::move(fi));
@@ -5326,7 +5326,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("円柱の高さ");
-						fi.offset_ = offsetof(CapsuleCollider, height_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.height_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.001f;
 						fi.clampMax_ = 100.0f;
@@ -5336,7 +5336,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("半径");
-						fi.offset_ = offsetof(CapsuleCollider, radius_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.radius_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.001f;
 						fi.clampMax_ = 100.0f;
@@ -5346,7 +5346,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("トリガー");
-						fi.offset_ = offsetof(CapsuleCollider, isTrigger_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.isTrigger_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Bool;
 						fi.revision_ = true;
 						outInfo.push_back(std::move(fi));
@@ -5366,7 +5366,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("半径");
-						fi.offset_ = offsetof(CircleCollider, radius_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.radius_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 1.0f;
 						fi.clampMax_ = 10000.0f;
@@ -5376,7 +5376,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("中心オフセット");
-						fi.offset_ = offsetof(CircleCollider, center_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.center_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Vector2;
 						fi.revision_ = true;
 						outInfo.push_back(std::move(fi));
@@ -5384,7 +5384,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("トリガー");
-						fi.offset_ = offsetof(CircleCollider, isTrigger_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.isTrigger_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Bool;
 						fi.revision_ = true;
 						outInfo.push_back(std::move(fi));
@@ -5404,7 +5404,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("高さ");
-						fi.offset_ = offsetof(CylinderCollider, height_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.height_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.001f;
 						fi.clampMax_ = 100.0f;
@@ -5414,7 +5414,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("半径");
-						fi.offset_ = offsetof(CylinderCollider, radius_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.radius_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.001f;
 						fi.clampMax_ = 100.0f;
@@ -5424,7 +5424,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("トリガー");
-						fi.offset_ = offsetof(CylinderCollider, isTrigger_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.isTrigger_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Bool;
 						fi.revision_ = true;
 						outInfo.push_back(std::move(fi));
@@ -5444,7 +5444,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("凸包にする");
-						fi.offset_ = offsetof(MeshCollider, convex_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.convex_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Bool;
 						fi.revision_ = true;
 						outInfo.push_back(std::move(fi));
@@ -5452,7 +5452,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("トリガー");
-						fi.offset_ = offsetof(MeshCollider, isTrigger_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.isTrigger_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Bool;
 						fi.revision_ = true;
 						outInfo.push_back(std::move(fi));
@@ -5472,7 +5472,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("サイズ");
-						fi.offset_ = offsetof(RectCollider, size_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.size_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Vector2;
 						fi.revision_ = true;
 						outInfo.push_back(std::move(fi));
@@ -5480,7 +5480,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("中心オフセット");
-						fi.offset_ = offsetof(RectCollider, center_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.center_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Vector2;
 						fi.revision_ = true;
 						outInfo.push_back(std::move(fi));
@@ -5488,7 +5488,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("トリガー");
-						fi.offset_ = offsetof(RectCollider, isTrigger_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.isTrigger_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Bool;
 						fi.revision_ = true;
 						outInfo.push_back(std::move(fi));
@@ -5508,7 +5508,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("半径");
-						fi.offset_ = offsetof(SphereCollider, radius_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.radius_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.001f;
 						fi.clampMax_ = 100.0f;
@@ -5518,7 +5518,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("トリガー");
-						fi.offset_ = offsetof(SphereCollider, isTrigger_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.isTrigger_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Bool;
 						fi.revision_ = true;
 						outInfo.push_back(std::move(fi));
@@ -5535,7 +5535,7 @@ namespace SeedCore
 			{
 				ReflectionRegistry::Register(String("FixedJoint"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					FixedJoint& obj = *static_cast<FixedJoint*>(ptr);
-					outInfo.push_back({ String("有効"), offsetof(FixedJoint, enabled_), AttributeType::Bool });
+					outInfo.push_back({ String("有効"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.enabled_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Bool });
 				});
 			}
 		};
@@ -5548,14 +5548,14 @@ namespace SeedCore
 			{
 				ReflectionRegistry::Register(String("HingeJoint"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					HingeJoint& obj = *static_cast<HingeJoint*>(ptr);
-					outInfo.push_back({ String("有効"), offsetof(HingeJoint, enabled_), AttributeType::Bool });
-					outInfo.push_back({ String("アンカー(ローカル)"), offsetof(HingeJoint, anchor_), AttributeType::Vector3 });
-					outInfo.push_back({ String("ヒンジ軸(ローカル)"), offsetof(HingeJoint, axis_), AttributeType::Vector3 });
-					outInfo.push_back({ String("角度制限を使う"), offsetof(HingeJoint, useLimits_), AttributeType::Bool });
+					outInfo.push_back({ String("有効"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.enabled_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Bool });
+					outInfo.push_back({ String("アンカー(ローカル)"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.anchor_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Vector3 });
+					outInfo.push_back({ String("ヒンジ軸(ローカル)"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.axis_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Vector3 });
+					outInfo.push_back({ String("角度制限を使う"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.useLimits_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Bool });
 					{
 						FieldInfo fi;
 						fi.name_ = String("最小角(度)");
-						fi.offset_ = offsetof(HingeJoint, minAngle_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.minAngle_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<HingeJoint*>(p); return o.useLimits_; };
 						fi.clampMin_ = -180.0f;
@@ -5565,7 +5565,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("最大角(度)");
-						fi.offset_ = offsetof(HingeJoint, maxAngle_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.maxAngle_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<HingeJoint*>(p); return o.useLimits_; };
 						fi.clampMin_ = 0.0f;
@@ -5584,13 +5584,13 @@ namespace SeedCore
 			{
 				ReflectionRegistry::Register(String("SliderJoint"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					SliderJoint& obj = *static_cast<SliderJoint*>(ptr);
-					outInfo.push_back({ String("有効"), offsetof(SliderJoint, enabled_), AttributeType::Bool });
-					outInfo.push_back({ String("スライド軸(ローカル)"), offsetof(SliderJoint, axis_), AttributeType::Vector3 });
-					outInfo.push_back({ String("可動範囲制限を使う"), offsetof(SliderJoint, useLimits_), AttributeType::Bool });
+					outInfo.push_back({ String("有効"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.enabled_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Bool });
+					outInfo.push_back({ String("スライド軸(ローカル)"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.axis_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Vector3 });
+					outInfo.push_back({ String("可動範囲制限を使う"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.useLimits_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Bool });
 					{
 						FieldInfo fi;
 						fi.name_ = String("最小距離");
-						fi.offset_ = offsetof(SliderJoint, minDistance_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.minDistance_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<SliderJoint*>(p); return o.useLimits_; };
 						fi.clampMin_ = -1000.0f;
@@ -5600,7 +5600,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("最大距離");
-						fi.offset_ = offsetof(SliderJoint, maxDistance_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.maxDistance_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<SliderJoint*>(p); return o.useLimits_; };
 						fi.clampMin_ = 0.0f;
@@ -5619,12 +5619,12 @@ namespace SeedCore
 			{
 				ReflectionRegistry::Register(String("SpringJoint"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					SpringJoint& obj = *static_cast<SpringJoint*>(ptr);
-					outInfo.push_back({ String("有効"), offsetof(SpringJoint, enabled_), AttributeType::Bool });
-					outInfo.push_back({ String("アンカー(ローカル)"), offsetof(SpringJoint, anchor_), AttributeType::Vector3 });
+					outInfo.push_back({ String("有効"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.enabled_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Bool });
+					outInfo.push_back({ String("アンカー(ローカル)"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.anchor_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Vector3 });
 					{
 						FieldInfo fi;
 						fi.name_ = String("最小距離");
-						fi.offset_ = offsetof(SpringJoint, minDistance_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.minDistance_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 1000.0f;
@@ -5633,7 +5633,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("最大距離");
-						fi.offset_ = offsetof(SpringJoint, maxDistance_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.maxDistance_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 1000.0f;
@@ -5642,7 +5642,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("剛性(Hz)");
-						fi.offset_ = offsetof(SpringJoint, frequency_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.frequency_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 30.0f;
@@ -5651,7 +5651,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("減衰");
-						fi.offset_ = offsetof(SpringJoint, damping_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.damping_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 1.0f;
@@ -5672,7 +5672,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("動作モード");
-						fi.offset_ = offsetof(Rigidbody, bodyType_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.bodyType_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Enum;
 						fi.enum_.typeName_ = String("Rigidbody::BodyType");
 						fi.revision_ = true;
@@ -5681,7 +5681,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("連続衝突判定");
-						fi.offset_ = offsetof(Rigidbody, continuousCollision_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.continuousCollision_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Bool;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<Rigidbody*>(p); return o.bodyType_ == Rigidbody::BodyType::Dynamic; };
 						fi.revision_ = true;
@@ -5690,7 +5690,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("質量");
-						fi.offset_ = offsetof(Rigidbody, mass_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.mass_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.001f;
 						fi.clampMax_ = 100.0f;
@@ -5700,7 +5700,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("空気抵抗");
-						fi.offset_ = offsetof(Rigidbody, linearDrag_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.linearDrag_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 10.0f;
@@ -5710,7 +5710,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("角抵抗");
-						fi.offset_ = offsetof(Rigidbody, angularDrag_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.angularDrag_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 10.0f;
@@ -5720,7 +5720,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("摩擦係数");
-						fi.offset_ = offsetof(Rigidbody, friction_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.friction_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 1.0f;
@@ -5730,7 +5730,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("反発係数");
-						fi.offset_ = offsetof(Rigidbody, restitution_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.restitution_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 1.0f;
@@ -5740,7 +5740,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("重力");
-						fi.offset_ = offsetof(Rigidbody, useGravity_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.useGravity_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Bool;
 						fi.revision_ = true;
 						outInfo.push_back(std::move(fi));
@@ -5748,7 +5748,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("重力倍率");
-						fi.offset_ = offsetof(Rigidbody, gravityScale_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.gravityScale_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<Rigidbody*>(p); return o.useGravity_; };
 						fi.revision_ = true;
@@ -5757,7 +5757,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("足場追従");
-						fi.offset_ = offsetof(Rigidbody, followFoothold_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.followFoothold_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Bool;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<Rigidbody*>(p); return o.bodyType_ == Rigidbody::BodyType::Dynamic && !o.isTrigger_; };
 						outInfo.push_back(std::move(fi));
@@ -5765,7 +5765,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("足場の最大斜面角度");
-						fi.offset_ = offsetof(Rigidbody, footholdSlopeAngle_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.footholdSlopeAngle_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<Rigidbody*>(p); return o.followFoothold_; };
 						fi.clampMin_ = 0.0f;
@@ -5775,7 +5775,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("位置X軸固定");
-						fi.offset_ = offsetof(Rigidbody, freezePositionX_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.freezePositionX_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Bool;
 						fi.revision_ = true;
 						outInfo.push_back(std::move(fi));
@@ -5783,7 +5783,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("位置Y軸固定");
-						fi.offset_ = offsetof(Rigidbody, freezePositionY_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.freezePositionY_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Bool;
 						fi.revision_ = true;
 						outInfo.push_back(std::move(fi));
@@ -5791,7 +5791,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("位置Z軸固定");
-						fi.offset_ = offsetof(Rigidbody, freezePositionZ_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.freezePositionZ_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Bool;
 						fi.revision_ = true;
 						outInfo.push_back(std::move(fi));
@@ -5799,7 +5799,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("回転X軸固定");
-						fi.offset_ = offsetof(Rigidbody, freezeRotationX_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.freezeRotationX_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Bool;
 						fi.revision_ = true;
 						outInfo.push_back(std::move(fi));
@@ -5807,7 +5807,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("回転Y軸固定");
-						fi.offset_ = offsetof(Rigidbody, freezeRotationY_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.freezeRotationY_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Bool;
 						fi.revision_ = true;
 						outInfo.push_back(std::move(fi));
@@ -5815,7 +5815,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("回転Z軸固定");
-						fi.offset_ = offsetof(Rigidbody, freezeRotationZ_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.freezeRotationZ_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Bool;
 						fi.revision_ = true;
 						outInfo.push_back(std::move(fi));
@@ -5823,7 +5823,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("トリガー");
-						fi.offset_ = offsetof(Rigidbody, isTrigger_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.isTrigger_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Bool;
 						fi.revision_ = true;
 						outInfo.push_back(std::move(fi));
@@ -5843,7 +5843,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("質量");
-						fi.offset_ = offsetof(Softbody, mass_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.mass_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.001f;
 						fi.clampMax_ = 100.0f;
@@ -5853,7 +5853,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("面積弾性力");
-						fi.offset_ = offsetof(Softbody, areaStiffness_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.areaStiffness_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 1.0f;
@@ -5863,7 +5863,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("体積弾性力");
-						fi.offset_ = offsetof(Softbody, volumeStiffness_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.volumeStiffness_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 1.0f;
@@ -5873,7 +5873,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("抵抗力");
-						fi.offset_ = offsetof(Softbody, damping_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.damping_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 1.0f;
@@ -5883,7 +5883,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("ポアソン比");
-						fi.offset_ = offsetof(Softbody, poissonRatio_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.poissonRatio_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 0.5f;
@@ -5893,7 +5893,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("最大許容距離");
-						fi.offset_ = offsetof(Softbody, maxDistance_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.maxDistance_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 10.0f;
@@ -5903,7 +5903,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("辺補強係数");
-						fi.offset_ = offsetof(Softbody, edgeStiffness_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.edgeStiffness_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 1.0f;
@@ -5913,7 +5913,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("曲耐性");
-						fi.offset_ = offsetof(Softbody, bendStiffness_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.bendStiffness_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 1.0f;
@@ -5923,7 +5923,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("内部圧力");
-						fi.offset_ = offsetof(Softbody, pressure_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.pressure_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = -10.0f;
 						fi.clampMax_ = 10.0f;
@@ -5933,7 +5933,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("摩擦係数");
-						fi.offset_ = offsetof(Softbody, friction_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.friction_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 1.0f;
@@ -5943,7 +5943,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("反発係数");
-						fi.offset_ = offsetof(Softbody, restitution_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.restitution_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 1.0f;
@@ -5953,7 +5953,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("重力");
-						fi.offset_ = offsetof(Softbody, useGravity_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.useGravity_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Bool;
 						fi.revision_ = true;
 						outInfo.push_back(std::move(fi));
@@ -5961,7 +5961,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("重力倍率");
-						fi.offset_ = offsetof(Softbody, gravityScale_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.gravityScale_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<Softbody*>(p); return o.useGravity_; };
 						fi.revision_ = true;
@@ -5970,7 +5970,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("サブステップ数");
-						fi.offset_ = offsetof(Softbody, subSteps_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.subSteps_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Int;
 						fi.clampMin_ = 1;
 						fi.clampMax_ = 20;
@@ -5980,7 +5980,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("反復回数");
-						fi.offset_ = offsetof(Softbody, iterationCount_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.iterationCount_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Int;
 						fi.clampMin_ = 1;
 						fi.clampMax_ = 10;

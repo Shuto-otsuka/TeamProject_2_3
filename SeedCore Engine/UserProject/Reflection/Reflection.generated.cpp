@@ -71,8 +71,8 @@ namespace SeedCore
 			{
 				ReflectionRegistry::Register(String("AnnounceController"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					AnnounceController& obj = *static_cast<AnnounceController*>(ptr);
-					outInfo.push_back({ String("announceTime"), offsetof(AnnounceController, announceTime), AttributeType::Float });
-					outInfo.push_back({ String("fadeTime"), offsetof(AnnounceController, fadeTime), AttributeType::Float });
+					outInfo.push_back({ String("announceTime"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.announceTime) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("fadeTime"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.fadeTime) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
 				});
 			}
 		};
@@ -85,9 +85,9 @@ namespace SeedCore
 			{
 				ReflectionRegistry::Register(String("BallController"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					BallController& obj = *static_cast<BallController*>(ptr);
-					outInfo.push_back({ String("respawnHeight"), offsetof(BallController, respawnHeight), AttributeType::Float });
-					outInfo.push_back({ String("stopAirResistance"), offsetof(BallController, stopAirResistance), AttributeType::Float });
-					outInfo.push_back({ String("stopAngularResistance"), offsetof(BallController, stopAngularResistance), AttributeType::Float });
+					outInfo.push_back({ String("respawnHeight"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.respawnHeight) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("stopAirResistance"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.stopAirResistance) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("stopAngularResistance"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.stopAngularResistance) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
 				});
 			}
 		};
@@ -100,7 +100,7 @@ namespace SeedCore
 			{
 				ReflectionRegistry::Register(String("BallReseterController"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					BallReseterController& obj = *static_cast<BallReseterController*>(ptr);
-					outInfo.push_back({ String("turnSpeed"), offsetof(BallReseterController, turnSpeed), AttributeType::Float });
+					outInfo.push_back({ String("turnSpeed"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.turnSpeed) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
 				});
 			}
 		};
@@ -116,7 +116,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("フェード時間");
-						fi.offset_ = offsetof(BlueAreaController, fadeTime_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.fadeTime_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 10000.0f;
@@ -125,7 +125,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("切り替わり時間");
-						fi.offset_ = offsetof(BlueAreaController, switchTime_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.switchTime_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 10000.0f;
@@ -143,14 +143,14 @@ namespace SeedCore
 			{
 				ReflectionRegistry::Register(String("BombController"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					BombController& obj = *static_cast<BombController*>(ptr);
-					outInfo.push_back({ String("moveX"), offsetof(BombController, moveX), AttributeType::Float });
-					outInfo.push_back({ String("moveZ"), offsetof(BombController, moveZ), AttributeType::Float });
-					outInfo.push_back({ String("moveSpeed"), offsetof(BombController, moveSpeed), AttributeType::Float });
-					outInfo.push_back({ String("turnSpeed"), offsetof(BombController, turnSpeed), AttributeType::Float });
-					outInfo.push_back({ String("explosionInterval"), offsetof(BombController, explosionInterval), AttributeType::Float });
-					outInfo.push_back({ String("explosionRadius"), offsetof(BombController, explosionRadius), AttributeType::Float });
-					outInfo.push_back({ String("startX"), offsetof(BombController, startX), AttributeType::Bool });
-					outInfo.push_back({ String("timerOffset"), offsetof(BombController, timerOffset), AttributeType::Vector3 });
+					outInfo.push_back({ String("moveX"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.moveX) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("moveZ"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.moveZ) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("moveSpeed"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.moveSpeed) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("turnSpeed"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.turnSpeed) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("explosionInterval"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.explosionInterval) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("explosionRadius"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.explosionRadius) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("startX"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.startX) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Bool });
+					outInfo.push_back({ String("timerOffset"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.timerOffset) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Vector3 });
 				});
 			}
 		};
@@ -163,9 +163,9 @@ namespace SeedCore
 			{
 				ReflectionRegistry::Register(String("BombExplosionController"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					BombExplosionController& obj = *static_cast<BombExplosionController*>(ptr);
-					outInfo.push_back({ String("scaleUpTime"), offsetof(BombExplosionController, scaleUpTime), AttributeType::Float });
-					outInfo.push_back({ String("scaleDownTime"), offsetof(BombExplosionController, scaleDownTime), AttributeType::Float });
-					outInfo.push_back({ String("waitTime"), offsetof(BombExplosionController, waitTime), AttributeType::Float });
+					outInfo.push_back({ String("scaleUpTime"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.scaleUpTime) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("scaleDownTime"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.scaleDownTime) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("waitTime"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.waitTime) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
 				});
 			}
 		};
@@ -178,15 +178,15 @@ namespace SeedCore
 			{
 				ReflectionRegistry::Register(String("BulletController"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					BulletController& obj = *static_cast<BulletController*>(ptr);
-					outInfo.push_back({ String("minSize"), offsetof(BulletController, minSize), AttributeType::Float });
-					outInfo.push_back({ String("maxSize"), offsetof(BulletController, maxSize), AttributeType::Float });
-					outInfo.push_back({ String("minSpeed"), offsetof(BulletController, minSpeed), AttributeType::Float });
-					outInfo.push_back({ String("maxSpeed"), offsetof(BulletController, maxSpeed), AttributeType::Float });
-					outInfo.push_back({ String("minAliveTime"), offsetof(BulletController, minAliveTime), AttributeType::Float });
-					outInfo.push_back({ String("maxAliveTime"), offsetof(BulletController, maxAliveTime), AttributeType::Float });
-					outInfo.push_back({ String("turnSpeed"), offsetof(BulletController, turnSpeed), AttributeType::Float });
-					outInfo.push_back({ String("turnAxis"), offsetof(BulletController, turnAxis), AttributeType::Vector3 });
-					outInfo.push_back({ String("stopTimerOffset"), offsetof(BulletController, stopTimerOffset), AttributeType::Vector3 });
+					outInfo.push_back({ String("minSize"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.minSize) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("maxSize"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.maxSize) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("minSpeed"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.minSpeed) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("maxSpeed"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.maxSpeed) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("minAliveTime"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.minAliveTime) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("maxAliveTime"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.maxAliveTime) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("turnSpeed"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.turnSpeed) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("turnAxis"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.turnAxis) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Vector3 });
+					outInfo.push_back({ String("stopTimerOffset"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.stopTimerOffset) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Vector3 });
 				});
 			}
 		};
@@ -199,8 +199,8 @@ namespace SeedCore
 			{
 				ReflectionRegistry::Register(String("BulletNaviController"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					BulletNaviController& obj = *static_cast<BulletNaviController*>(ptr);
-					outInfo.push_back({ String("interval"), offsetof(BulletNaviController, interval), AttributeType::Float });
-					outInfo.push_back({ String("scrollSpeed"), offsetof(BulletNaviController, scrollSpeed), AttributeType::Float });
+					outInfo.push_back({ String("interval"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.interval) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("scrollSpeed"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.scrollSpeed) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
 				});
 			}
 		};
@@ -213,16 +213,16 @@ namespace SeedCore
 			{
 				ReflectionRegistry::Register(String("CameraController"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					CameraController& obj = *static_cast<CameraController*>(ptr);
-					outInfo.push_back({ String("smoothFocusSpeed"), offsetof(CameraController, smoothFocusSpeed), AttributeType::Float });
-					outInfo.push_back({ String("lookPlayerHeight"), offsetof(CameraController, lookPlayerHeight), AttributeType::Float });
-					outInfo.push_back({ String("distance"), offsetof(CameraController, distance), AttributeType::Float });
-					outInfo.push_back({ String("minDistance"), offsetof(CameraController, minDistance), AttributeType::Float });
-					outInfo.push_back({ String("maxDistance"), offsetof(CameraController, maxDistance), AttributeType::Float });
-					outInfo.push_back({ String("zoomSpeed"), offsetof(CameraController, zoomSpeed), AttributeType::Float });
-					outInfo.push_back({ String("horizontalSensitivity"), offsetof(CameraController, horizontalSensitivity), AttributeType::Float });
-					outInfo.push_back({ String("verticalSensitivity"), offsetof(CameraController, verticalSensitivity), AttributeType::Float });
-					outInfo.push_back({ String("pitchMin"), offsetof(CameraController, pitchMin), AttributeType::Float });
-					outInfo.push_back({ String("pitchMax"), offsetof(CameraController, pitchMax), AttributeType::Float });
+					outInfo.push_back({ String("smoothFocusSpeed"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.smoothFocusSpeed) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("lookPlayerHeight"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.lookPlayerHeight) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("distance"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.distance) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("minDistance"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.minDistance) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("maxDistance"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.maxDistance) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("zoomSpeed"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.zoomSpeed) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("horizontalSensitivity"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.horizontalSensitivity) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("verticalSensitivity"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.verticalSensitivity) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("pitchMin"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.pitchMin) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("pitchMax"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.pitchMax) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
 				});
 			}
 		};
@@ -235,10 +235,10 @@ namespace SeedCore
 			{
 				ReflectionRegistry::Register(String("ChargeGaugeController"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					ChargeGaugeController& obj = *static_cast<ChargeGaugeController*>(ptr);
-					outInfo.push_back({ String("posXMin"), offsetof(ChargeGaugeController, posXMin), AttributeType::Float });
-					outInfo.push_back({ String("posXMax"), offsetof(ChargeGaugeController, posXMax), AttributeType::Float });
-					outInfo.push_back({ String("sizeXMin"), offsetof(ChargeGaugeController, sizeXMin), AttributeType::Float });
-					outInfo.push_back({ String("sizeXMax"), offsetof(ChargeGaugeController, sizeXMax), AttributeType::Float });
+					outInfo.push_back({ String("posXMin"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.posXMin) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("posXMax"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.posXMax) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("sizeXMin"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.sizeXMin) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("sizeXMax"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.sizeXMax) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
 				});
 			}
 		};
@@ -251,8 +251,8 @@ namespace SeedCore
 			{
 				ReflectionRegistry::Register(String("CheckPointAreaController"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					CheckPointAreaController& obj = *static_cast<CheckPointAreaController*>(ptr);
-					outInfo.push_back({ String("何個目のチェックポイントか"), offsetof(CheckPointAreaController, step), AttributeType::Int });
-					outInfo.push_back({ String("firstPerson"), offsetof(CheckPointAreaController, firstPerson), AttributeType::Bool });
+					outInfo.push_back({ String("何個目のチェックポイントか"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.step) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Int });
+					outInfo.push_back({ String("firstPerson"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.firstPerson) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Bool });
 				});
 			}
 		};
@@ -268,7 +268,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("論理");
-						fi.offset_ = offsetof(CircuitSystem, logic_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.logic_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Enum;
 						fi.enum_.typeName_ = String("CircuitSystem::Logic");
 						outInfo.push_back(std::move(fi));
@@ -276,14 +276,14 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("起動最低数");
-						fi.offset_ = offsetof(CircuitSystem, guaranteeCount_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.guaranteeCount_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Int;
 						fi.clampMin_ = 0;
 						fi.clampMax_ = 100000;
 						outInfo.push_back(std::move(fi));
 					}
-					outInfo.push_back({ String("結果を反転"), offsetof(CircuitSystem, flipResult_), AttributeType::Bool });
-					outInfo.push_back({ String("結果を保持"), offsetof(CircuitSystem, keepResult_), AttributeType::Bool });
+					outInfo.push_back({ String("結果を反転"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.flipResult_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Bool });
+					outInfo.push_back({ String("結果を保持"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.keepResult_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Bool });
 				});
 			}
 		};
@@ -296,11 +296,11 @@ namespace SeedCore
 			{
 				ReflectionRegistry::Register(String("CostGaugeController"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					CostGaugeController& obj = *static_cast<CostGaugeController*>(ptr);
-					outInfo.push_back({ String("posXMin"), offsetof(CostGaugeController, posXMin), AttributeType::Float });
-					outInfo.push_back({ String("posXMax"), offsetof(CostGaugeController, posXMax), AttributeType::Float });
-					outInfo.push_back({ String("sizeXMin"), offsetof(CostGaugeController, sizeXMin), AttributeType::Float });
-					outInfo.push_back({ String("sizeXMax"), offsetof(CostGaugeController, sizeXMax), AttributeType::Float });
-					outInfo.push_back({ String("gaugeMoveSpeed"), offsetof(CostGaugeController, gaugeMoveSpeed), AttributeType::Float });
+					outInfo.push_back({ String("posXMin"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.posXMin) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("posXMax"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.posXMax) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("sizeXMin"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.sizeXMin) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("sizeXMax"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.sizeXMax) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("gaugeMoveSpeed"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.gaugeMoveSpeed) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
 				});
 			}
 		};
@@ -316,7 +316,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("沈む距離");
-						fi.offset_ = offsetof(DoorSystem, sinkDistance_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.sinkDistance_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 10000.0f;
@@ -325,7 +325,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("開くまでの時間");
-						fi.offset_ = offsetof(DoorSystem, openTime_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.openTime_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 10000.0f;
@@ -334,13 +334,13 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("閉まるまでの時間");
-						fi.offset_ = offsetof(DoorSystem, closeTime_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.closeTime_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 10000.0f;
 						outInfo.push_back(std::move(fi));
 					}
-					outInfo.push_back({ String("開いたときアナウンスするかどうか"), offsetof(DoorSystem, openAnnounce), AttributeType::Bool });
+					outInfo.push_back({ String("開いたときアナウンスするかどうか"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.openAnnounce) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Bool });
 				});
 			}
 		};
@@ -353,7 +353,7 @@ namespace SeedCore
 			{
 				ReflectionRegistry::Register(String("FirstPersonCameraController"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					FirstPersonCameraController& obj = *static_cast<FirstPersonCameraController*>(ptr);
-					outInfo.push_back({ String("offset"), offsetof(FirstPersonCameraController, offset), AttributeType::Vector3 });
+					outInfo.push_back({ String("offset"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.offset) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Vector3 });
 				});
 			}
 		};
@@ -369,7 +369,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("動き方");
-						fi.offset_ = offsetof(FloorMoveSystem, moveType_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.moveType_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Enum;
 						fi.enum_.typeName_ = String("FloorMoveSystem::MoveType");
 						outInfo.push_back(std::move(fi));
@@ -392,15 +392,15 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("速度");
-						fi.offset_ = offsetof(FloorMoveSystem, scalarSpeed_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.scalarSpeed_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 10000.0f;
 						outInfo.push_back(std::move(fi));
 					}
-					outInfo.push_back({ String("端での待ち時間"), offsetof(FloorMoveSystem, waitTime_), AttributeType::Float });
-					outInfo.push_back({ String("電力を用いるか"), offsetof(FloorMoveSystem, isCanCircuit_), AttributeType::Bool });
-					outInfo.push_back({ String("デバッグアローを描画するか"), offsetof(FloorMoveSystem, isDebugArrowDraw_), AttributeType::Bool });
+					outInfo.push_back({ String("端での待ち時間"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.waitTime_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("電力を用いるか"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.isCanCircuit_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Bool });
+					outInfo.push_back({ String("デバッグアローを描画するか"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.isDebugArrowDraw_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Bool });
 				});
 			}
 		};
@@ -416,7 +416,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("範囲");
-						fi.offset_ = offsetof(GoalSystem, range_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.range_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 10000.0f;
@@ -434,9 +434,9 @@ namespace SeedCore
 			{
 				ReflectionRegistry::Register(String("HintSystem"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					HintSystem& obj = *static_cast<HintSystem*>(ptr);
-					outInfo.push_back({ String("回転速度"), offsetof(HintSystem, rotateSpeed_), AttributeType::Float });
-					outInfo.push_back({ String("表示維持時間"), offsetof(HintSystem, maintainTime_), AttributeType::Float });
-					outInfo.push_back({ String("フェード時間"), offsetof(HintSystem, fadeTime_), AttributeType::Float });
+					outInfo.push_back({ String("回転速度"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.rotateSpeed_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("表示維持時間"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.maintainTime_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("フェード時間"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.fadeTime_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
 				});
 			}
 		};
@@ -449,10 +449,10 @@ namespace SeedCore
 			{
 				ReflectionRegistry::Register(String("LaserController"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					LaserController& obj = *static_cast<LaserController*>(ptr);
-					outInfo.push_back({ String("centerOffset"), offsetof(LaserController, centerOffset), AttributeType::Vector3 });
-					outInfo.push_back({ String("deltaOffset"), offsetof(LaserController, deltaOffset), AttributeType::Vector3 });
-					outInfo.push_back({ String("length"), offsetof(LaserController, length), AttributeType::Float });
-					outInfo.push_back({ String("tickness"), offsetof(LaserController, tickness), AttributeType::Float });
+					outInfo.push_back({ String("centerOffset"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.centerOffset) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Vector3 });
+					outInfo.push_back({ String("deltaOffset"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.deltaOffset) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Vector3 });
+					outInfo.push_back({ String("length"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.length) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("tickness"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.tickness) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
 				});
 			}
 		};
@@ -465,9 +465,9 @@ namespace SeedCore
 			{
 				ReflectionRegistry::Register(String("LightSwitchSystem"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					LightSwitchSystem& obj = *static_cast<LightSwitchSystem*>(ptr);
-					outInfo.push_back({ String("回転速度"), offsetof(LightSwitchSystem, rotateSpeed_), AttributeType::Float });
-					outInfo.push_back({ String("反応距離"), offsetof(LightSwitchSystem, detectDistance_), AttributeType::Float });
-					outInfo.push_back({ String("点灯を保持"), offsetof(LightSwitchSystem, keepResult_), AttributeType::Bool });
+					outInfo.push_back({ String("回転速度"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.rotateSpeed_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("反応距離"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.detectDistance_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("点灯を保持"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.keepResult_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Bool });
 				});
 			}
 		};
@@ -483,7 +483,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("フェード時間");
-						fi.offset_ = offsetof(OrangeAreaController, fadeTime_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.fadeTime_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 10000.0f;
@@ -492,7 +492,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("切り替わり時間");
-						fi.offset_ = offsetof(OrangeAreaController, switchTime_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.switchTime_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 10000.0f;
@@ -510,8 +510,8 @@ namespace SeedCore
 			{
 				ReflectionRegistry::Register(String("PendulumController"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					PendulumController& obj = *static_cast<PendulumController*>(ptr);
-					outInfo.push_back({ String("rotateSpeed"), offsetof(PendulumController, rotateSpeed), AttributeType::Float });
-					outInfo.push_back({ String("targetAngle"), offsetof(PendulumController, targetAngle), AttributeType::Float });
+					outInfo.push_back({ String("rotateSpeed"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.rotateSpeed) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("targetAngle"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.targetAngle) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
 				});
 			}
 		};
@@ -524,31 +524,31 @@ namespace SeedCore
 			{
 				ReflectionRegistry::Register(String("PlayerController"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					PlayerController& obj = *static_cast<PlayerController*>(ptr);
-					outInfo.push_back({ String("acceleration"), offsetof(PlayerController, acceleration), AttributeType::Float });
-					outInfo.push_back({ String("airAcceleration"), offsetof(PlayerController, airAcceleration), AttributeType::Float });
-					outInfo.push_back({ String("turnSpeed"), offsetof(PlayerController, turnSpeed), AttributeType::Float });
-					outInfo.push_back({ String("jumpEnableTime"), offsetof(PlayerController, jumpEnableTime), AttributeType::Float });
-					outInfo.push_back({ String("jumpInputBufferTime"), offsetof(PlayerController, jumpInputBufferTime), AttributeType::Float });
-					outInfo.push_back({ String("maxJumpInputTime"), offsetof(PlayerController, maxJumpInputTime), AttributeType::Float });
-					outInfo.push_back({ String("jumpGravityScaler"), offsetof(PlayerController, jumpGravityScaler), AttributeType::Float });
-					outInfo.push_back({ String("coyoteTime"), offsetof(PlayerController, coyoteTime), AttributeType::Float });
-					outInfo.push_back({ String("maxShotChargeTime"), offsetof(PlayerController, maxShotChargeTime), AttributeType::Float });
-					outInfo.push_back({ String("bulletOffsetY"), offsetof(PlayerController, bulletOffsetY), AttributeType::Float });
-					outInfo.push_back({ String("minBulletOffsetZ"), offsetof(PlayerController, minBulletOffsetZ), AttributeType::Float });
-					outInfo.push_back({ String("maxBulletOffsetZ"), offsetof(PlayerController, maxBulletOffsetZ), AttributeType::Float });
-					outInfo.push_back({ String("bulletRemoveDistance"), offsetof(PlayerController, bulletRemoveDistance), AttributeType::Float });
-					outInfo.push_back({ String("deadPosY"), offsetof(PlayerController, deadPosY), AttributeType::Float });
-					outInfo.push_back({ String("firstPersonSensitivity"), offsetof(PlayerController, firstPersonSensitivity), AttributeType::Float });
-					outInfo.push_back({ String("firstPersonMinPitch"), offsetof(PlayerController, firstPersonMinPitch), AttributeType::Float });
-					outInfo.push_back({ String("firstPersonMaxPitch"), offsetof(PlayerController, firstPersonMaxPitch), AttributeType::Float });
-					outInfo.push_back({ String("resetInputTime"), offsetof(PlayerController, resetInputTime), AttributeType::Float });
-					outInfo.push_back({ String("bulletMinSize"), offsetof(PlayerController, bulletMinSize), AttributeType::Float });
-					outInfo.push_back({ String("bulletMaxSize"), offsetof(PlayerController, bulletMaxSize), AttributeType::Float });
-					outInfo.push_back({ String("thirdPersonFov"), offsetof(PlayerController, thirdPersonFov), AttributeType::Float });
-					outInfo.push_back({ String("firstPersonFov"), offsetof(PlayerController, firstPersonFov), AttributeType::Float });
-					outInfo.push_back({ String("maxCostGauge"), offsetof(PlayerController, maxCostGauge), AttributeType::Int });
-					outInfo.push_back({ String("minAddCostGauge"), offsetof(PlayerController, minAddCostGauge), AttributeType::Int });
-					outInfo.push_back({ String("maxAddCostGauge"), offsetof(PlayerController, maxAddCostGauge), AttributeType::Int });
+					outInfo.push_back({ String("acceleration"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.acceleration) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("airAcceleration"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.airAcceleration) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("turnSpeed"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.turnSpeed) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("jumpEnableTime"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.jumpEnableTime) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("jumpInputBufferTime"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.jumpInputBufferTime) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("maxJumpInputTime"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.maxJumpInputTime) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("jumpGravityScaler"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.jumpGravityScaler) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("coyoteTime"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.coyoteTime) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("maxShotChargeTime"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.maxShotChargeTime) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("bulletOffsetY"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.bulletOffsetY) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("minBulletOffsetZ"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.minBulletOffsetZ) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("maxBulletOffsetZ"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.maxBulletOffsetZ) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("bulletRemoveDistance"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.bulletRemoveDistance) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("deadPosY"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.deadPosY) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("firstPersonSensitivity"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.firstPersonSensitivity) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("firstPersonMinPitch"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.firstPersonMinPitch) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("firstPersonMaxPitch"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.firstPersonMaxPitch) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("resetInputTime"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.resetInputTime) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("bulletMinSize"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.bulletMinSize) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("bulletMaxSize"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.bulletMaxSize) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("thirdPersonFov"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.thirdPersonFov) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("firstPersonFov"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.firstPersonFov) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("maxCostGauge"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.maxCostGauge) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Int });
+					outInfo.push_back({ String("minAddCostGauge"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.minAddCostGauge) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Int });
+					outInfo.push_back({ String("maxAddCostGauge"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.maxAddCostGauge) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Int });
 				});
 			}
 		};
@@ -561,14 +561,14 @@ namespace SeedCore
 			{
 				ReflectionRegistry::Register(String("StageSelectButtonController"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					StageSelectButtonController& obj = *static_cast<StageSelectButtonController*>(ptr);
-					outInfo.push_back({ String("stageNumber"), offsetof(StageSelectButtonController, stageNumber), AttributeType::Int });
-					outInfo.push_back({ String("onCursorColor"), offsetof(StageSelectButtonController, onCursorColor), AttributeType::Color });
-					outInfo.push_back({ String("clickedColor"), offsetof(StageSelectButtonController, clickedColor), AttributeType::Color });
-					outInfo.push_back({ String("colorChangeSpeed"), offsetof(StageSelectButtonController, colorChangeSpeed), AttributeType::Float });
-					outInfo.push_back({ String("clickedSize"), offsetof(StageSelectButtonController, clickedSize), AttributeType::Float });
-					outInfo.push_back({ String("onCursorSize"), offsetof(StageSelectButtonController, onCursorSize), AttributeType::Float });
-					outInfo.push_back({ String("sizeChangeSpeed"), offsetof(StageSelectButtonController, sizeChangeSpeed), AttributeType::Float });
-					outInfo.push_back({ String("sceneChangeWaitTime"), offsetof(StageSelectButtonController, sceneChangeWaitTime), AttributeType::Float });
+					outInfo.push_back({ String("stageNumber"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.stageNumber) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Int });
+					outInfo.push_back({ String("onCursorColor"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.onCursorColor) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Color });
+					outInfo.push_back({ String("clickedColor"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.clickedColor) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Color });
+					outInfo.push_back({ String("colorChangeSpeed"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.colorChangeSpeed) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("clickedSize"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.clickedSize) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("onCursorSize"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.onCursorSize) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("sizeChangeSpeed"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.sizeChangeSpeed) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("sceneChangeWaitTime"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.sceneChangeWaitTime) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
 				});
 			}
 		};
@@ -581,7 +581,7 @@ namespace SeedCore
 			{
 				ReflectionRegistry::Register(String("StopController"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					StopController& obj = *static_cast<StopController*>(ptr);
-					outInfo.push_back({ String("stopTimerOffset"), offsetof(StopController, stopTimerOffset), AttributeType::Vector3 });
+					outInfo.push_back({ String("stopTimerOffset"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.stopTimerOffset) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Vector3 });
 				});
 			}
 		};
@@ -597,7 +597,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("動作");
-						fi.offset_ = offsetof(SwitchSystem, mode_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.mode_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Enum;
 						fi.enum_.typeName_ = String("SwitchSystem::Mode");
 						outInfo.push_back(std::move(fi));
@@ -605,13 +605,13 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("判定の形");
-						fi.offset_ = offsetof(SwitchSystem, shape_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.shape_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Enum;
 						fi.enum_.typeName_ = String("SwitchSystem::Shape");
 						outInfo.push_back(std::move(fi));
 					}
-					outInfo.push_back({ String("判定サイズ"), offsetof(SwitchSystem, detectSize_), AttributeType::Vector3 });
-					outInfo.push_back({ String("判定オフセット"), offsetof(SwitchSystem, detectOffset_), AttributeType::Vector3 });
+					outInfo.push_back({ String("判定サイズ"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.detectSize_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Vector3 });
+					outInfo.push_back({ String("判定オフセット"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.detectOffset_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Vector3 });
 					{
 						auto& arr = obj.targetTags_;
 						FieldInfo header;
@@ -630,14 +630,14 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("クールタイム");
-						fi.offset_ = offsetof(SwitchSystem, cooltime_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.cooltime_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Float;
 						fi.clampMin_ = 0.0f;
 						fi.clampMax_ = 10000.0f;
 						outInfo.push_back(std::move(fi));
 					}
-					outInfo.push_back({ String("オンになるための最低押下時間"), offsetof(SwitchSystem, minPushTime_), AttributeType::Float });
-					outInfo.push_back({ String("判定範囲を描画するか"), offsetof(SwitchSystem, isDebugAreaDraw_), AttributeType::Bool });
+					outInfo.push_back({ String("オンになるための最低押下時間"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.minPushTime_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("判定範囲を描画するか"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.isDebugAreaDraw_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Bool });
 				});
 			}
 		};
@@ -650,7 +650,7 @@ namespace SeedCore
 			{
 				ReflectionRegistry::Register(String("SynchroMarkerController"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					SynchroMarkerController& obj = *static_cast<SynchroMarkerController*>(ptr);
-					outInfo.push_back({ String("回転を追従させるかどうか"), offsetof(SynchroMarkerController, rotateFollow), AttributeType::Bool });
+					outInfo.push_back({ String("回転を追従させるかどうか"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.rotateFollow) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Bool });
 				});
 			}
 		};
@@ -663,11 +663,11 @@ namespace SeedCore
 			{
 				ReflectionRegistry::Register(String("TitleChapterChangeSystem"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					TitleChapterChangeSystem& obj = *static_cast<TitleChapterChangeSystem*>(ptr);
-					outInfo.push_back({ String("最大チャプター数"), offsetof(TitleChapterChangeSystem, maxChapterNum), AttributeType::Int });
-					outInfo.push_back({ String("チャプタースクロール速度"), offsetof(TitleChapterChangeSystem, chapterScrollSpeed), AttributeType::Float });
-					outInfo.push_back({ String("左右ボタン最大サイズ"), offsetof(TitleChapterChangeSystem, maxButtonSize), AttributeType::Float });
-					outInfo.push_back({ String("左右ボタン最小サイズ"), offsetof(TitleChapterChangeSystem, minButtonSize), AttributeType::Float });
-					outInfo.push_back({ String("左右ボタンサイズ変更速度"), offsetof(TitleChapterChangeSystem, sizeChangeSpeed), AttributeType::Float });
+					outInfo.push_back({ String("最大チャプター数"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.maxChapterNum) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Int });
+					outInfo.push_back({ String("チャプタースクロール速度"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.chapterScrollSpeed) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("左右ボタン最大サイズ"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.maxButtonSize) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("左右ボタン最小サイズ"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.minButtonSize) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("左右ボタンサイズ変更速度"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.sizeChangeSpeed) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
 				});
 			}
 		};
@@ -680,9 +680,9 @@ namespace SeedCore
 			{
 				ReflectionRegistry::Register(String("TitleLogoController"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					TitleLogoController& obj = *static_cast<TitleLogoController*>(ptr);
-					outInfo.push_back({ String("moveTime"), offsetof(TitleLogoController, moveTime), AttributeType::Float });
-					outInfo.push_back({ String("minPosY"), offsetof(TitleLogoController, minPosY), AttributeType::Float });
-					outInfo.push_back({ String("maxPosY"), offsetof(TitleLogoController, maxPosY), AttributeType::Float });
+					outInfo.push_back({ String("moveTime"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.moveTime) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("minPosY"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.minPosY) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("maxPosY"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.maxPosY) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
 				});
 			}
 		};

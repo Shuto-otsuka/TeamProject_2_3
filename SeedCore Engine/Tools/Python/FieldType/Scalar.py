@@ -48,6 +48,12 @@ ATTRIBUTE_TYPE_MAP = {
 }
 
 
+def offset_expression(field, element=None):
+    """obj の先頭からフィールド（element があればその要素）までのバイト数を返す C++ の式。"""
+    member = f'obj.{field.name_}' if element is None else f'obj.{field.name_}[{element}]'
+    return f'static_cast<Size>(reinterpret_cast<const Byte*>(&{member}) - reinterpret_cast<const Byte*>(&obj))'
+
+
 def matches(field, context):
     """配列でも enum でも既知の構造体でもないフィールド。"""
     return field.array_type_ is None and field.enum_type_ is None and field.type_ not in context.known_structs_
@@ -68,7 +74,7 @@ def emit_inline(field, context, attribute_type, lines):
     lines.append(
         f'\t\t\t\t\toutInfo.push_back({{ '
         f'String("{field.display_name_}"), '
-        f'offsetof({context.struct_name_}, {field.name_}), '
+        f'{offset_expression(field)}, '
         f'{attribute_type}{asset_type} '
         f'}});'
     )
@@ -78,7 +84,7 @@ def emit_detailed(field, context, attribute_type, lines):
     lines.append(f'\t\t\t\t\t{{')
     lines.append(f'\t\t\t\t\t\tFieldInfo fi;')
     lines.append(f'\t\t\t\t\t\tfi.name_ = String("{field.display_name_}");')
-    lines.append(f'\t\t\t\t\t\tfi.offset_ = offsetof({context.struct_name_}, {field.name_});')
+    lines.append(f'\t\t\t\t\t\tfi.offset_ = {offset_expression(field)};')
     lines.append(f'\t\t\t\t\t\tfi.type_ = {attribute_type};')
     if field.asset_type_:
         lines.append(f'\t\t\t\t\t\tfi.assetType_ = PayloadType::{field.asset_type_};')

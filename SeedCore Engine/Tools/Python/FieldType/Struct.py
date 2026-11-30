@@ -1,3 +1,5 @@
+from FieldType.Scalar import offset_expression
+
 def matches(field, context):
     """配列ではなく、型がリフレクション対象の struct/class (known_structs_) のフィールド。"""
     return field.array_type_ is None and field.enum_type_ is None and field.type_ in context.known_structs_
@@ -8,7 +10,7 @@ def emit(field, context, lines):
     lines.append(f'\t\t\t\t\t{{')
     lines.append(f'\t\t\t\t\t\tFieldInfo fi;')
     lines.append(f'\t\t\t\t\t\tfi.name_ = String("{field.display_name_}");')
-    lines.append(f'\t\t\t\t\t\tfi.offset_ = offsetof({context.struct_name_}, {field.name_});')
+    lines.append(f'\t\t\t\t\t\tfi.offset_ = {offset_expression(field)};')
     lines.append(f'\t\t\t\t\t\tfi.type_ = AttributeType::Struct;')
     lines.append(f'\t\t\t\t\t\tfi.nestedTypeName_ = String("{field.type_}");')
     if field.serialize_only_:
