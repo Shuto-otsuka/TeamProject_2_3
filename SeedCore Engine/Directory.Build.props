@@ -15,4 +15,7 @@
 		<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
 		<AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
 	</PropertyGroup>
+	<PropertyGroup Condition="'$(MSBuildProjectExtension)' == '.vcxproj' And '$(Configuration)|$(Platform)' == 'Release|x64'">
+		<UseMultiToolTask>true</UseMultiToolTask>
+	</PropertyGroup>
 </Project>
