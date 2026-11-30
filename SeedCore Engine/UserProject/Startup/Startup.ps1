@@ -41,6 +41,55 @@ if (-not $ProjectRoot)
 	$ProjectRoot = (Resolve-Path (Join-Path $scriptDirectory '..\..')).Path
 }
 Write-Host "プロジェクト: $ProjectRoot"
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+$platformDirectory = Join-Path $ProjectRoot 'Platform'
+$archiveDirectory = Join-Path $platformDirectory 'Archive'
+$archives = Get-ChildItem -Path $archiveDirectory -File | Where-Object { $_.Name -match '\.zip(\.001)?$' }
+foreach ($archive in $archives)
+{
+	$name = $archive.Name -replace '\.zip(\.001)?$', ''
+	$parts = @($archive)
+	if ($archive.Name -like '*.001')
+	{
+		$pattern = '^' + [Regex]::Escape($name) + '\.zip\.\d{3}$'
+		$parts = @(Get-ChildItem -Path $archiveDirectory -File | Where-Object { $_.Name -match $pattern } | Sort-Object Name)
+	}
+
+	$destination = Join-Path $platformDirectory $name
+	$stamp = Join-Path $destination 'archive.sha256'
+	$hash = ($parts | ForEach-Object { (Get-FileHash -Path $_.FullName -Algorithm SHA256).Hash }) -join ''
+	if ((Test-Path $stamp) -and ((Get-Content -Path $stamp -Raw).Trim() -eq $hash) -and (@(Get-ChildItem -Path $destination -Force).Count -gt 1))
+	{
+		continue
+	}
+
+	$zip = $archive.FullName
+	if ($parts.Count -gt 1)
+	{
+		$zip = Join-Path ([IO.Path]::GetTempPath()) "$name.zip"
+		$writer = [IO.File]::Create($zip)
+		foreach ($part in $parts)
+		{
+			$reader = [IO.File]::OpenRead($part.FullName)
+			$reader.CopyTo($writer)
+			$reader.Dispose()
+		}
+		$writer.Dispose()
+	}
+
+	if (Test-Path $destination)
+	{
+		Remove-Item -Path $destination -Recurse -Force
+	}
+	[IO.Compression.ZipFile]::ExtractToDirectory($zip, $platformDirectory)
+	Set-Content -Path $stamp -Value $hash
+	if ($zip -ne $archive.FullName)
+	{
+		Remove-Item -Path $zip
+	}
+	Write-Host "展開しました: $name"
+}
+
 $dotnetDirectory = Join-Path $ProjectRoot 'Platform\DotNET\SDK'
 if ([Environment]::GetEnvironmentVariable('DOTNET_MSBUILD_SDK_RESOLVER_CLI_DIR', 'User') -ne $dotnetDirectory)
 {

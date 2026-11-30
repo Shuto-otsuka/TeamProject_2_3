@@ -1,4 +1,15 @@
 <Project>
+	<PropertyGroup Condition="'$(MSBuildProjectExtension)' == '.vcxproj' And '$(Configuration)|$(Platform)' == 'Release|x64'">
+		<CLToolExe>clang-cl.exe</CLToolExe>
+		<CLToolPath>$(MSBuildThisFileDirectory)Platform\LLVM\bin\</CLToolPath>
+		<LinkToolExe>lld-link.exe</LinkToolExe>
+		<LinkToolPath>$(MSBuildThisFileDirectory)Platform\LLVM\bin\</LinkToolPath>
+		<LibToolExe>llvm-lib.exe</LibToolExe>
+		<LibToolPath>$(MSBuildThisFileDirectory)Platform\LLVM\bin\</LibToolPath>
+	</PropertyGroup>
+	<Target Name="SeedCoreCheckPlatform" BeforeTargets="PrepareForBuild" Condition="'$(MSBuildProjectExtension)' == '.vcxproj'">
+		<Error Condition="!Exists('$(MSBuildThisFileDirectory)Platform\Python\python.exe') Or !Exists('$(MSBuildThisFileDirectory)Platform\DotNET\Runtime\coreclr.dll') Or ('$(Configuration)|$(Platform)' == 'Release|x64' And !Exists('$(MSBuildThisFileDirectory)Platform\LLVM\bin\clang-cl.exe'))" Text="Platform が展開されていません。UserProject/Startup/Startup.bat を実行してください。" />
+	</Target>
 	<Target Name="SeedCoreCheckOutputType" BeforeTargets="Build" Condition="'$(MSBuildProjectExtension)' == '.csproj' And '$(OutputType)' != 'Library'">
 		<Error Text="$(MSBuildProjectName) の出力の種類が $(OutputType) になっています。エンジンの C# プロジェクトはクラス ライブラリにしてください（csproj の OutputType を削除）。" />
 	</Target>
