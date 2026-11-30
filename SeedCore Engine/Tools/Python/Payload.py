@@ -36,7 +36,7 @@ REGISTRY_END_MARKER = '// [PAYLOAD_AUTO_END]'
 
 REGISTRY_HEADER = 'PayloadRegistry.h'
 
-SKIP_DIRECTORIES = {'External', 'Package', 'CompiledShaderObject', 'Build', 'Intermediate', '.git', '.vs'}
+SKIP_DIRECTORIES = {'External', 'Package', 'CompiledShaderObject', 'Build', 'Intermediate', '.git', '.vs', 'Platform'}
 
 MSBUILD_NAMESPACE = 'http://schemas.microsoft.com/developer/msbuild/2003'
 
