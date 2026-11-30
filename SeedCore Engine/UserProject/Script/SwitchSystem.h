@@ -73,7 +73,7 @@ private:
 
 	SeedCore::Uint32 onMaterialID_ = 0;
 
-	SeedCore::AudioSource* pushAudio;
-	SeedCore::AudioSource* releaseAudio;
+	SeedCore::AudioSource* pushAudio_ = nullptr;
+	SeedCore::AudioSource* releaseAudio_ = nullptr;
 };
 REGISTER_COMPONENT(SwitchSystem);

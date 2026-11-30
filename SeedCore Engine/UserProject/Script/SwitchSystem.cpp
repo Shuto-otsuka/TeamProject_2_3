@@ -19,9 +19,9 @@ void SwitchSystem::OnStart()
 	onMaterialID_ = Scene::AssetID("button1_M_E.material");
 
 	SeedCore::Actor pushAudioActor = GetWorld().GetActor("AudioButtonPress");
-	if (pushAudioActor)pushAudio = pushAudioActor.GetComponent<SeedCore::AudioSource>();
+	if (pushAudioActor)pushAudio_ = pushAudioActor.GetComponent<SeedCore::AudioSource>();
 	SeedCore::Actor releaseAudioActor = GetWorld().GetActor("AudioButtonRelease");
-	if (releaseAudioActor)releaseAudio = releaseAudioActor.GetComponent<SeedCore::AudioSource>();
+	if (releaseAudioActor)releaseAudio_ = releaseAudioActor.GetComponent<SeedCore::AudioSource>();
 
 	//起動待機ゲージ生成
 	waitGauge_ = Prefab::Spawn("SwitchWaitGauge.prefab");
@@ -185,12 +185,12 @@ void SwitchSystem::OnTick(float elapsedTime)
 	if (!wasInside_ && inside)
 	{
 		//押された瞬間
-		if (pushAudio)pushAudio->Play();
+		if (pushAudio_)pushAudio_->Play();
 	}
 	else if(wasInside_ && !inside)
 	{
 		//離れた瞬間
-		if (releaseAudio)releaseAudio->Play();
+		if (releaseAudio_)releaseAudio_->Play();
 	}
 
 	wasInside_ = inside;
