@@ -26,6 +26,7 @@ void PlayerController::OnStart()
     announceActor = world.GetActor("Announce");
     crossHair = world.GetActor("CrossHair");
     chargeEffectActor = world.GetActor("ChargeEffect");
+    shotEffectActor = world.GetActor("ShotEffect");
 
     position = GetActor().GetComponent<SeedCore::Position>();
     rotation = GetActor().GetComponent<SeedCore::Rotation>();
@@ -178,6 +179,12 @@ void PlayerController::OnTriggerEnter(SeedCore::Actor other)
         //当たったのが重力エリアならフラグをON
         isGravityArea = true;
     }
+
+    if (hitActor.HasTag("NoScaffoldArea"))
+    {
+        //当たったのが足場にできないエリアならフラグをON
+        isNoScaffoldArea = true;
+    }
 }
 
 void PlayerController::OnTriggerExit(SeedCore::Actor other)
@@ -188,6 +195,12 @@ void PlayerController::OnTriggerExit(SeedCore::Actor other)
     {
         //離れたのが重力エリアならフラグをOFF
         isGravityArea = false;
+    }
+
+    if (hitActor.HasTag("NoScaffoldArea"))
+    {
+        //当たったのが足場にできないエリアならフラグをOFF
+        isNoScaffoldArea = false;
     }
 }
 
@@ -740,6 +753,13 @@ void PlayerController::Shot()
 
     //音再生
     if (shotAudio)shotAudio->Play();
+
+    //エフェクト再生
+    if (shotEffectActor)
+    {
+        SeedCore::Effect* shotEffect = shotEffectActor.GetComponent<SeedCore::Effect>();
+        shotEffect->Play();
+    }
 }
 
 void PlayerController::UpdateFallJudge(float elapsedTime)

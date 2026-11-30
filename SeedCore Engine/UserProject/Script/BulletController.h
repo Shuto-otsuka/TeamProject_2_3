@@ -90,6 +90,7 @@ private:
 	SeedCore::Actor hintAudioActor;
 	SeedCore::Actor firstPersonCameraActor;
 	SeedCore::Actor thirdPersonCameraActor;
+	SeedCore::Actor announce;
 
 	PlayerController* playerController = nullptr;
 	StopController* nowStick = nullptr;

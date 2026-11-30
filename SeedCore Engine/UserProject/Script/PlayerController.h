@@ -29,6 +29,8 @@ public:
 	bool IsFirstPerson() const { return isFirstPerson; }
 	bool HasGun() const { return hasGun; }
 	bool IsGoal() const { return isGoal; }
+	bool IsGravityArea() const { return isGravityArea; }
+	bool IsNoScaffoldArea() const { return isNoScaffoldArea; }
 	const SeedCore::Vector3& GetBulletPosition() const { return bulletPosition; }
 	const SeedCore::Vector3& GetBulletTargetPosition() const { return bulletTargetPosition; }
 	void Reset();
@@ -128,6 +130,7 @@ private:
 	bool hasGun = false;
 	bool isGunFinishWait = false;
 	bool isGoal = false;
+	bool isNoScaffoldArea = false;
 
 	float defaultGravity = 0.0f;
 	float jumpInputBufferTimer = 0.0f;
@@ -165,6 +168,7 @@ private:
 	SeedCore::Actor announceActor;
 	SeedCore::Actor crossHair;
 	SeedCore::Actor chargeEffectActor;
+	SeedCore::Actor shotEffectActor;
 	SeedCore::Position* position = nullptr;
 	SeedCore::Rotation* rotation = nullptr;
 	SeedCore::Rotation* firstPersonCameraBrainRotate;
