@@ -58,7 +58,7 @@ foreach ($archive in $archives)
 	$destination = Join-Path $platformDirectory $name
 	$stamp = Join-Path $destination 'archive.sha256'
 	$hash = ($parts | ForEach-Object { (Get-FileHash -Path $_.FullName -Algorithm SHA256).Hash }) -join ''
-	if ((Test-Path $stamp) -and ((Get-Content -Path $stamp -Raw).Trim() -eq $hash))
+	if ((Test-Path $stamp) -and ((Get-Content -Path $stamp -Raw).Trim() -eq $hash) -and (@(Get-ChildItem -Path $destination -Force).Count -gt 1))
 	{
 		continue
 	}
