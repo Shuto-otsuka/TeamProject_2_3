@@ -538,9 +538,14 @@ namespace SeedCore
 #else
 		const Wchar* configuration = L"Release";
 #endif
+		std::filesystem::path dotnet = FileLocator::EngineRoot() / "Platform" / "DotNET" / "SDK" / "dotnet.exe";
+		if (!std::filesystem::exists(dotnet))
+		{
+			SC_LOG_WARNING("ホットリロード: dotnet.exe が見つかりません。C# の自動ビルドは無効になります。");
+			return;
+		}
 
-		std::wstring commandLine = std::format(L"dotnet build \"{}\" --no-dependencies -c {} -nologo -v:q", CsprojPath().wstring(), configuration);
-
+		std::wstring commandLine = std::format(L"\"{}\" build \"{}\" --no-dependencies -c {} -nologo -v:q", dotnet.wstring(), CsprojPath().wstring(), configuration);
 		Launch(csharpBuild_, commandLine, "UserProject (C#)");
 	}
 

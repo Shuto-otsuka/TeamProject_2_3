@@ -41,6 +41,14 @@ if (-not $ProjectRoot)
 	$ProjectRoot = (Resolve-Path (Join-Path $scriptDirectory '..\..')).Path
 }
 Write-Host "プロジェクト: $ProjectRoot"
+$dotnetDirectory = Join-Path $ProjectRoot 'Platform\DotNET\SDK'
+if ([Environment]::GetEnvironmentVariable('DOTNET_MSBUILD_SDK_RESOLVER_CLI_DIR', 'User') -ne $dotnetDirectory)
+{
+	[Environment]::SetEnvironmentVariable('DOTNET_MSBUILD_SDK_RESOLVER_CLI_DIR', $dotnetDirectory, 'User')
+	Write-Host ''
+	Write-Host ".NET SDK の場所を設定しました: $dotnetDirectory"
+	Write-Host '	Visual Studio を開いている場合は、開きなおしてください。'
+}
 
 # --- shared assets ------------------------------------------------------
 # .asset は隠しフォルダなので、作成と属性付けはどちらの道でも通る形でここに置く。
