@@ -15,6 +15,23 @@
 	<Target Name="SeedCoreCheckPlatform" BeforeTargets="PrepareForBuild" Condition="'$(MSBuildProjectExtension)' == '.vcxproj'">
 		<Error Condition="!Exists('$(MSBuildThisFileDirectory)Platform\Python\python.exe') Or !Exists('$(MSBuildThisFileDirectory)Platform\DotNET\Runtime\coreclr.dll') Or ('$(Configuration)|$(Platform)' == 'Release|x64' And !Exists('$(MSBuildThisFileDirectory)Platform\LLVM\bin\clang-cl.exe'))" Text="Platform が展開されていません。UserProject/Startup/Startup.bat を実行してください。" />
 	</Target>
+	<Target Name="SeedCoreCopyRuntime" AfterTargets="Build" Condition="'$(MSBuildProjectExtension)' == '.vcxproj' And ('$(MSBuildProjectName)' == 'Runtime' Or '$(MSBuildProjectName)' == 'Editor' Or '$(MSBuildProjectName)' == 'Launcher')">
+		<PropertyGroup>
+			<SeedCoreDllVariant>Release</SeedCoreDllVariant>
+			<SeedCoreDllVariant Condition="'$(Configuration)' == 'Debug'">Debug</SeedCoreDllVariant>
+		</PropertyGroup>
+		<ItemGroup>
+			<SeedCoreDll Include="$(MSBuildThisFileDirectory)External\SDL3\Dll\SDL3.dll" />
+			<SeedCoreDll Include="$(MSBuildThisFileDirectory)External\CRI\Dll\cri_ware_pcx64_le.dll" />
+			<SeedCoreDll Include="$(MSBuildThisFileDirectory)External\NsightAftermath\Dll\GFSDK_Aftermath_Lib.x64.dll" />
+			<SeedCoreDll Include="$(MSBuildThisFileDirectory)External\FBXSDK\Dll\$(SeedCoreDllVariant)\libfbxsdk.dll" />
+			<SeedCoreDll Include="$(MSBuildThisFileDirectory)External\DLSS\Dll\$(SeedCoreDllVariant)\*.dll" />
+			<SeedCoreDll Include="$(MSBuildThisFileDirectory)External\DLSS\Dll\Debug\WinPixEventRuntime.dll" Condition="'$(SeedCoreDllVariant)' == 'Release'" />
+			<SeedCoreDotNET Include="$(MSBuildThisFileDirectory)Platform\DotNET\Runtime\**\*" />
+		</ItemGroup>
+		<Copy SourceFiles="@(SeedCoreDll)" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" />
+		<Copy SourceFiles="@(SeedCoreDotNET)" DestinationFolder="$(OutDir)..\DotNET\%(RecursiveDir)" SkipUnchangedFiles="true" />
+	</Target>
 	<Target Name="SeedCoreCheckOutputType" BeforeTargets="Build" Condition="'$(MSBuildProjectExtension)' == '.csproj' And '$(OutputType)' != 'Library'">
 		<Error Text="$(MSBuildProjectName) の出力の種類が $(OutputType) になっています。エンジンの C# プロジェクトはクラス ライブラリにしてください（csproj の OutputType を削除）。" />
 	</Target>

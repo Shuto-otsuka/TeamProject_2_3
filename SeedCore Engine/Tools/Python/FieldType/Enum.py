@@ -1,3 +1,5 @@
+from FieldType.Scalar import offset_expression
+
 def matches(field, context):
     """配列ではなく、型が enum class のフィールド。"""
     return field.array_type_ is None and field.enum_type_ is not None
@@ -8,7 +10,7 @@ def emit(field, context, lines):
     lines.append(f'\t\t\t\t\t{{')
     lines.append(f'\t\t\t\t\t\tFieldInfo fi;')
     lines.append(f'\t\t\t\t\t\tfi.name_ = String("{field.display_name_}");')
-    lines.append(f'\t\t\t\t\t\tfi.offset_ = offsetof({context.struct_name_}, {field.name_});')
+    lines.append(f'\t\t\t\t\t\tfi.offset_ = {offset_expression(field)};')
     lines.append(f'\t\t\t\t\t\tfi.type_ = AttributeType::Enum;')
     lines.append(f'\t\t\t\t\t\tfi.enum_.typeName_ = String("{field.enum_type_}");')
     if field.serialize_only_:

@@ -31,17 +31,17 @@ namespace SeedCore
 			{
 				PayloadRegistry::Register(String("AnnounceController"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					AnnounceController& obj = *static_cast<AnnounceController*>(ptr);
-					outInfo.push_back({ String("firstPersonImage"), offsetof(AnnounceController, firstPersonImage), AttributeType::Int, PayloadType::Texture });
-					outInfo.push_back({ String("thirdPersonImage"), offsetof(AnnounceController, thirdPersonImage), AttributeType::Int, PayloadType::Texture });
-					outInfo.push_back({ String("costResetImage"), offsetof(AnnounceController, costResetImage), AttributeType::Int, PayloadType::Texture });
-					outInfo.push_back({ String("costOverImage"), offsetof(AnnounceController, costOverImage), AttributeType::Int, PayloadType::Texture });
-					outInfo.push_back({ String("ballResetImage"), offsetof(AnnounceController, ballResetImage), AttributeType::Int, PayloadType::Texture });
-					outInfo.push_back({ String("checkPointImage"), offsetof(AnnounceController, checkPointImage), AttributeType::Int, PayloadType::Texture });
-					outInfo.push_back({ String("deathImage"), offsetof(AnnounceController, deathImage), AttributeType::Int, PayloadType::Texture });
-					outInfo.push_back({ String("openGateImage"), offsetof(AnnounceController, openGateImage), AttributeType::Int, PayloadType::Texture });
-					outInfo.push_back({ String("breakeWallImage"), offsetof(AnnounceController, breakeWallImage), AttributeType::Int, PayloadType::Texture });
-					outInfo.push_back({ String("switchOnImage"), offsetof(AnnounceController, switchOnImage), AttributeType::Int, PayloadType::Texture });
-					outInfo.push_back({ String("noScaffoldImage"), offsetof(AnnounceController, noScaffoldImage), AttributeType::Int, PayloadType::Texture });
+					outInfo.push_back({ String("firstPersonImage"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.firstPersonImage) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Int, PayloadType::Texture });
+					outInfo.push_back({ String("thirdPersonImage"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.thirdPersonImage) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Int, PayloadType::Texture });
+					outInfo.push_back({ String("costResetImage"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.costResetImage) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Int, PayloadType::Texture });
+					outInfo.push_back({ String("costOverImage"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.costOverImage) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Int, PayloadType::Texture });
+					outInfo.push_back({ String("ballResetImage"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.ballResetImage) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Int, PayloadType::Texture });
+					outInfo.push_back({ String("checkPointImage"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.checkPointImage) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Int, PayloadType::Texture });
+					outInfo.push_back({ String("deathImage"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.deathImage) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Int, PayloadType::Texture });
+					outInfo.push_back({ String("openGateImage"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.openGateImage) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Int, PayloadType::Texture });
+					outInfo.push_back({ String("breakeWallImage"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.breakeWallImage) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Int, PayloadType::Texture });
+					outInfo.push_back({ String("switchOnImage"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.switchOnImage) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Int, PayloadType::Texture });
+					outInfo.push_back({ String("noScaffoldImage"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.noScaffoldImage) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Int, PayloadType::Texture });
 				});
 			}
 		};
@@ -54,7 +54,7 @@ namespace SeedCore
 			{
 				PayloadRegistry::Register(String("BallReseterController"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					BallReseterController& obj = *static_cast<BallReseterController*>(ptr);
-					outInfo.push_back({ String("対象ボール"), offsetof(BallReseterController, ballActorID), AttributeType::Int, PayloadType::Actor });
+					outInfo.push_back({ String("対象ボール"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.ballActorID) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Int, PayloadType::Actor });
 				});
 			}
 		};
@@ -96,8 +96,8 @@ namespace SeedCore
 			{
 				PayloadRegistry::Register(String("CostGaugeController"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					CostGaugeController& obj = *static_cast<CostGaugeController*>(ptr);
-					outInfo.push_back({ String("costGaugeAddSprite"), offsetof(CostGaugeController, costGaugeAddSprite), AttributeType::Int, PayloadType::Texture });
-					outInfo.push_back({ String("costGaugeOverSprite"), offsetof(CostGaugeController, costGaugeOverSprite), AttributeType::Int, PayloadType::Texture });
+					outInfo.push_back({ String("costGaugeAddSprite"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.costGaugeAddSprite) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Int, PayloadType::Texture });
+					outInfo.push_back({ String("costGaugeOverSprite"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.costGaugeOverSprite) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Int, PayloadType::Texture });
 				});
 			}
 		};
@@ -110,7 +110,7 @@ namespace SeedCore
 			{
 				PayloadRegistry::Register(String("DoorSystem"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					DoorSystem& obj = *static_cast<DoorSystem*>(ptr);
-					outInfo.push_back({ String("起動元回路"), offsetof(DoorSystem, circuitActorID_), AttributeType::Int, PayloadType::Actor });
+					outInfo.push_back({ String("起動元回路"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.circuitActorID_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Int, PayloadType::Actor });
 				});
 			}
 		};
@@ -126,7 +126,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("起動元回路");
-						fi.offset_ = offsetof(FloorMoveSystem, circuitActorID_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.circuitActorID_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Int;
 						fi.assetType_ = PayloadType::Actor;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<FloorMoveSystem*>(p); return o.isCanCircuit_; };
@@ -144,9 +144,9 @@ namespace SeedCore
 			{
 				PayloadRegistry::Register(String("GoalSystem"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					GoalSystem& obj = *static_cast<GoalSystem*>(ptr);
-					outInfo.push_back({ String("遷移先シーン"), offsetof(GoalSystem, nextSceneID_), AttributeType::Int, PayloadType::Scene });
-					outInfo.push_back({ String("タイトルシーン"), offsetof(GoalSystem, titleSceneID_), AttributeType::Int, PayloadType::Scene });
-					outInfo.push_back({ String("リトライ先シーン"), offsetof(GoalSystem, retrySceneID_), AttributeType::Int, PayloadType::Scene });
+					outInfo.push_back({ String("遷移先シーン"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.nextSceneID_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Int, PayloadType::Scene });
+					outInfo.push_back({ String("タイトルシーン"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.titleSceneID_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Int, PayloadType::Scene });
+					outInfo.push_back({ String("リトライ先シーン"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.retrySceneID_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Int, PayloadType::Scene });
 				});
 			}
 		};
@@ -188,7 +188,7 @@ namespace SeedCore
 			{
 				PayloadRegistry::Register(String("SynchroMarkerController"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					SynchroMarkerController& obj = *static_cast<SynchroMarkerController*>(ptr);
-					outInfo.push_back({ String("追従アクター"), offsetof(SynchroMarkerController, followActorID), AttributeType::Int, PayloadType::Actor });
+					outInfo.push_back({ String("追従アクター"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.followActorID) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Int, PayloadType::Actor });
 				});
 			}
 		};

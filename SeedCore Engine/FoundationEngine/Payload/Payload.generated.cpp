@@ -79,7 +79,7 @@ namespace SeedCore
 			{
 				PayloadRegistry::Register(String("AudioSource"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					AudioSource& obj = *static_cast<AudioSource*>(ptr);
-					outInfo.push_back({ String("サウンド"), offsetof(AudioSource, soundID_), AttributeType::Int, PayloadType::Audio });
+					outInfo.push_back({ String("サウンド"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.soundID_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Int, PayloadType::Audio });
 				});
 			}
 		};
@@ -92,7 +92,7 @@ namespace SeedCore
 			{
 				PayloadRegistry::Register(String("Spawner"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					Spawner& obj = *static_cast<Spawner*>(ptr);
-					outInfo.push_back({ String("プレハブID"), offsetof(Spawner, prefabID_), AttributeType::Int, PayloadType::Prefab });
+					outInfo.push_back({ String("プレハブID"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.prefabID_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Int, PayloadType::Prefab });
 				});
 			}
 		};
@@ -108,7 +108,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("メインターゲット");
-						fi.offset_ = offsetof(CameraBrain, mainTarget_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.mainTarget_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Int;
 						fi.assetType_ = PayloadType::Actor;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<CameraBrain*>(p); return o.mode_ != CameraBrainMode::Free && o.mode_ != CameraBrainMode::Cinematic; };
@@ -117,7 +117,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("サブターゲット");
-						fi.offset_ = offsetof(CameraBrain, subTarget_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.subTarget_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Int;
 						fi.assetType_ = PayloadType::Actor;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<CameraBrain*>(p); return o.mode_ == CameraBrainMode::Lockon; };
@@ -135,7 +135,7 @@ namespace SeedCore
 			{
 				PayloadRegistry::Register(String("AttachmentConstraint"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					AttachmentConstraint& obj = *static_cast<AttachmentConstraint*>(ptr);
-					outInfo.push_back({ String("ターゲット"), offsetof(AttachmentConstraint, target_), AttributeType::Int, PayloadType::Actor });
+					outInfo.push_back({ String("ターゲット"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.target_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Int, PayloadType::Actor });
 				});
 			}
 		};
@@ -148,8 +148,8 @@ namespace SeedCore
 			{
 				PayloadRegistry::Register(String("Effector"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					Effector& obj = *static_cast<Effector*>(ptr);
-					outInfo.push_back({ String("ターゲット"), offsetof(Effector, target_), AttributeType::Int, PayloadType::Actor });
-					outInfo.push_back({ String("ポール"), offsetof(Effector, pole_), AttributeType::Int, PayloadType::Actor });
+					outInfo.push_back({ String("ターゲット"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.target_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Int, PayloadType::Actor });
+					outInfo.push_back({ String("ポール"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.pole_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Int, PayloadType::Actor });
 				});
 			}
 		};
@@ -162,7 +162,7 @@ namespace SeedCore
 			{
 				PayloadRegistry::Register(String("LookAtConstraint"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					LookAtConstraint& obj = *static_cast<LookAtConstraint*>(ptr);
-					outInfo.push_back({ String("ターゲット"), offsetof(LookAtConstraint, target_), AttributeType::Int, PayloadType::Actor });
+					outInfo.push_back({ String("ターゲット"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.target_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Int, PayloadType::Actor });
 				});
 			}
 		};
@@ -175,7 +175,7 @@ namespace SeedCore
 			{
 				PayloadRegistry::Register(String("ParentConstraint"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					ParentConstraint& obj = *static_cast<ParentConstraint*>(ptr);
-					outInfo.push_back({ String("ターゲット"), offsetof(ParentConstraint, target_), AttributeType::Int, PayloadType::Actor });
+					outInfo.push_back({ String("ターゲット"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.target_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Int, PayloadType::Actor });
 				});
 			}
 		};
@@ -188,7 +188,7 @@ namespace SeedCore
 			{
 				PayloadRegistry::Register(String("PositionConstraint"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					PositionConstraint& obj = *static_cast<PositionConstraint*>(ptr);
-					outInfo.push_back({ String("ターゲット"), offsetof(PositionConstraint, target_), AttributeType::Int, PayloadType::Actor });
+					outInfo.push_back({ String("ターゲット"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.target_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Int, PayloadType::Actor });
 				});
 			}
 		};
@@ -201,7 +201,7 @@ namespace SeedCore
 			{
 				PayloadRegistry::Register(String("RotationConstraint"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					RotationConstraint& obj = *static_cast<RotationConstraint*>(ptr);
-					outInfo.push_back({ String("ターゲット"), offsetof(RotationConstraint, target_), AttributeType::Int, PayloadType::Actor });
+					outInfo.push_back({ String("ターゲット"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.target_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Int, PayloadType::Actor });
 				});
 			}
 		};
@@ -214,7 +214,7 @@ namespace SeedCore
 			{
 				PayloadRegistry::Register(String("Effect"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					Effect& obj = *static_cast<Effect*>(ptr);
-					outInfo.push_back({ String("エフェクト"), offsetof(Effect, effectID_), AttributeType::Int, PayloadType::Effect });
+					outInfo.push_back({ String("エフェクト"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.effectID_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Int, PayloadType::Effect });
 				});
 			}
 		};
@@ -227,7 +227,7 @@ namespace SeedCore
 			{
 				PayloadRegistry::Register(String("Text"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					Text& obj = *static_cast<Text*>(ptr);
-					outInfo.push_back({ String("フォントID"), offsetof(Text, fontID_), AttributeType::Int, PayloadType::Font });
+					outInfo.push_back({ String("フォントID"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.fontID_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Int, PayloadType::Font });
 				});
 			}
 		};
@@ -243,7 +243,7 @@ namespace SeedCore
 					{
 						FieldInfo fi;
 						fi.name_ = String("スカイマップID");
-						fi.offset_ = offsetof(SkyLight, skymapID_);
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.skymapID_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Int;
 						fi.assetType_ = PayloadType::Sky;
 						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<SkyLight*>(p); return o.useSkymap_; };
@@ -261,7 +261,7 @@ namespace SeedCore
 			{
 				PayloadRegistry::Register(String("Mesh"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					Mesh& obj = *static_cast<Mesh*>(ptr);
-					outInfo.push_back({ String("メッシュID"), offsetof(Mesh, meshID_), AttributeType::Int, PayloadType::Model });
+					outInfo.push_back({ String("メッシュID"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.meshID_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Int, PayloadType::Model });
 				});
 			}
 		};
@@ -332,7 +332,7 @@ namespace SeedCore
 			{
 				PayloadRegistry::Register(String("Skeleton"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					Skeleton& obj = *static_cast<Skeleton*>(ptr);
-					outInfo.push_back({ String("スケルトン"), offsetof(Skeleton, skeletonID_), AttributeType::Int, PayloadType::Skeleton });
+					outInfo.push_back({ String("スケルトン"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.skeletonID_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Int, PayloadType::Skeleton });
 				});
 			}
 		};
@@ -345,7 +345,7 @@ namespace SeedCore
 			{
 				PayloadRegistry::Register(String("Movie"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					Movie& obj = *static_cast<Movie*>(ptr);
-					outInfo.push_back({ String("動画ID"), offsetof(Movie, movieID_), AttributeType::Int, PayloadType::Movie });
+					outInfo.push_back({ String("動画ID"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.movieID_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Int, PayloadType::Movie });
 				});
 			}
 		};
@@ -358,7 +358,7 @@ namespace SeedCore
 			{
 				PayloadRegistry::Register(String("BoxShape"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					BoxShape& obj = *static_cast<BoxShape*>(ptr);
-					outInfo.push_back({ String("テクスチャID"), offsetof(BoxShape, textureID_), AttributeType::Int, PayloadType::Texture });
+					outInfo.push_back({ String("テクスチャID"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.textureID_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Int, PayloadType::Texture });
 				});
 			}
 		};
@@ -371,7 +371,7 @@ namespace SeedCore
 			{
 				PayloadRegistry::Register(String("CapsuleShape"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					CapsuleShape& obj = *static_cast<CapsuleShape*>(ptr);
-					outInfo.push_back({ String("テクスチャID"), offsetof(CapsuleShape, textureID_), AttributeType::Int, PayloadType::Texture });
+					outInfo.push_back({ String("テクスチャID"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.textureID_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Int, PayloadType::Texture });
 				});
 			}
 		};
@@ -384,7 +384,7 @@ namespace SeedCore
 			{
 				PayloadRegistry::Register(String("ConeShape"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					ConeShape& obj = *static_cast<ConeShape*>(ptr);
-					outInfo.push_back({ String("テクスチャID"), offsetof(ConeShape, textureID_), AttributeType::Int, PayloadType::Texture });
+					outInfo.push_back({ String("テクスチャID"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.textureID_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Int, PayloadType::Texture });
 				});
 			}
 		};
@@ -397,7 +397,7 @@ namespace SeedCore
 			{
 				PayloadRegistry::Register(String("CylinderShape"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					CylinderShape& obj = *static_cast<CylinderShape*>(ptr);
-					outInfo.push_back({ String("テクスチャID"), offsetof(CylinderShape, textureID_), AttributeType::Int, PayloadType::Texture });
+					outInfo.push_back({ String("テクスチャID"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.textureID_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Int, PayloadType::Texture });
 				});
 			}
 		};
@@ -410,7 +410,7 @@ namespace SeedCore
 			{
 				PayloadRegistry::Register(String("DiscShape"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					DiscShape& obj = *static_cast<DiscShape*>(ptr);
-					outInfo.push_back({ String("テクスチャID"), offsetof(DiscShape, textureID_), AttributeType::Int, PayloadType::Texture });
+					outInfo.push_back({ String("テクスチャID"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.textureID_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Int, PayloadType::Texture });
 				});
 			}
 		};
@@ -423,7 +423,7 @@ namespace SeedCore
 			{
 				PayloadRegistry::Register(String("PlaneShape"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					PlaneShape& obj = *static_cast<PlaneShape*>(ptr);
-					outInfo.push_back({ String("テクスチャID"), offsetof(PlaneShape, textureID_), AttributeType::Int, PayloadType::Texture });
+					outInfo.push_back({ String("テクスチャID"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.textureID_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Int, PayloadType::Texture });
 				});
 			}
 		};
@@ -436,7 +436,7 @@ namespace SeedCore
 			{
 				PayloadRegistry::Register(String("RampShape"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					RampShape& obj = *static_cast<RampShape*>(ptr);
-					outInfo.push_back({ String("テクスチャID"), offsetof(RampShape, textureID_), AttributeType::Int, PayloadType::Texture });
+					outInfo.push_back({ String("テクスチャID"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.textureID_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Int, PayloadType::Texture });
 				});
 			}
 		};
@@ -449,7 +449,7 @@ namespace SeedCore
 			{
 				PayloadRegistry::Register(String("SegmentShape"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					SegmentShape& obj = *static_cast<SegmentShape*>(ptr);
-					outInfo.push_back({ String("テクスチャID"), offsetof(SegmentShape, textureID_), AttributeType::Int, PayloadType::Texture });
+					outInfo.push_back({ String("テクスチャID"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.textureID_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Int, PayloadType::Texture });
 				});
 			}
 		};
@@ -462,7 +462,7 @@ namespace SeedCore
 			{
 				PayloadRegistry::Register(String("SphereShape"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					SphereShape& obj = *static_cast<SphereShape*>(ptr);
-					outInfo.push_back({ String("テクスチャID"), offsetof(SphereShape, textureID_), AttributeType::Int, PayloadType::Texture });
+					outInfo.push_back({ String("テクスチャID"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.textureID_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Int, PayloadType::Texture });
 				});
 			}
 		};
@@ -475,7 +475,7 @@ namespace SeedCore
 			{
 				PayloadRegistry::Register(String("TorusShape"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					TorusShape& obj = *static_cast<TorusShape*>(ptr);
-					outInfo.push_back({ String("テクスチャID"), offsetof(TorusShape, textureID_), AttributeType::Int, PayloadType::Texture });
+					outInfo.push_back({ String("テクスチャID"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.textureID_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Int, PayloadType::Texture });
 				});
 			}
 		};
@@ -488,7 +488,7 @@ namespace SeedCore
 			{
 				PayloadRegistry::Register(String("Image"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					Image& obj = *static_cast<Image*>(ptr);
-					outInfo.push_back({ String("テクスチャID"), offsetof(Image, textureID_), AttributeType::Int, PayloadType::Texture });
+					outInfo.push_back({ String("テクスチャID"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.textureID_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Int, PayloadType::Texture });
 				});
 			}
 		};
@@ -501,7 +501,7 @@ namespace SeedCore
 			{
 				PayloadRegistry::Register(String("MeshCollider"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					MeshCollider& obj = *static_cast<MeshCollider*>(ptr);
-					outInfo.push_back({ String("コリジョンメッシュ"), offsetof(MeshCollider, meshID_), AttributeType::Int, PayloadType::MeshCollision });
+					outInfo.push_back({ String("コリジョンメッシュ"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.meshID_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Int, PayloadType::MeshCollision });
 				});
 			}
 		};
@@ -514,7 +514,7 @@ namespace SeedCore
 			{
 				PayloadRegistry::Register(String("FixedJoint"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					FixedJoint& obj = *static_cast<FixedJoint*>(ptr);
-					outInfo.push_back({ String("接続先アクター"), offsetof(FixedJoint, connectedActor_), AttributeType::Int, PayloadType::Actor });
+					outInfo.push_back({ String("接続先アクター"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.connectedActor_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Int, PayloadType::Actor });
 				});
 			}
 		};
@@ -527,7 +527,7 @@ namespace SeedCore
 			{
 				PayloadRegistry::Register(String("HingeJoint"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					HingeJoint& obj = *static_cast<HingeJoint*>(ptr);
-					outInfo.push_back({ String("接続先アクター"), offsetof(HingeJoint, connectedActor_), AttributeType::Int, PayloadType::Actor });
+					outInfo.push_back({ String("接続先アクター"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.connectedActor_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Int, PayloadType::Actor });
 				});
 			}
 		};
@@ -540,7 +540,7 @@ namespace SeedCore
 			{
 				PayloadRegistry::Register(String("SliderJoint"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					SliderJoint& obj = *static_cast<SliderJoint*>(ptr);
-					outInfo.push_back({ String("接続先アクター"), offsetof(SliderJoint, connectedActor_), AttributeType::Int, PayloadType::Actor });
+					outInfo.push_back({ String("接続先アクター"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.connectedActor_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Int, PayloadType::Actor });
 				});
 			}
 		};
@@ -553,7 +553,7 @@ namespace SeedCore
 			{
 				PayloadRegistry::Register(String("SpringJoint"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
 					SpringJoint& obj = *static_cast<SpringJoint*>(ptr);
-					outInfo.push_back({ String("接続先アクター"), offsetof(SpringJoint, connectedActor_), AttributeType::Int, PayloadType::Actor });
+					outInfo.push_back({ String("接続先アクター"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.connectedActor_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Int, PayloadType::Actor });
 				});
 			}
 		};

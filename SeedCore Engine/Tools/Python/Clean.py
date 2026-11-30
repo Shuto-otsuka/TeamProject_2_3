@@ -93,10 +93,27 @@ def reset_generated_file(relative_path, registry_include, namespace):
     print(f'生成コードクリア: {relative_path}')
 
 
+def confirm(question):
+    """
+    y/N で聞く。y と答えたときだけ True。
+    """
+    answer = input(f'{question} [y/N]: ')
+    return answer.strip().lower() == 'y'
+
+
 def main():
+    # 消すかどうかは、最初にまとめて聞く。
+    clean_asset = confirm('アセット (UserProject/Assets) を消しますか？')
+    clean_script = confirm('スクリプト (UserProject/Script) を消しますか？')
+    clean_build = confirm('ビルド生成物 (Runtime/Build, Runtime/Intermediate) を消しますか？')
+    clean_package = confirm('パッケージ (Package) を消しますか？')
+    clean_log = confirm('ログ (Logs) を消しますか？')
+
     # --- ユーザーが作ったもの ---
-    clean_folder_contents(os.path.join('UserProject', 'Script'))
-    clean_child_folders(os.path.join('UserProject', 'Assets'))
+    if clean_script:
+        clean_folder_contents(os.path.join('UserProject', 'Script'))
+    if clean_asset:
+        clean_child_folders(os.path.join('UserProject', 'Assets'))
 
     # 決まった名前のフォルダは、消えていたら作り直す。
     # Editor 側がこの構成を前提に読み書きするため。
@@ -112,15 +129,24 @@ def main():
 
     # --- ビルドと実行で出たもの ---
     clean_child_folders('CompiledShaderObject')
-    clean_folder_contents('Package')
-    clean_folder_contents('Logs')
+    if clean_package:
+        clean_folder_contents('Package')
+    if clean_log:
+        clean_folder_contents('Logs')
 
-    # exe だけを消す。lib や pdb まで消すとリンクからやり直しになるため。
+    # 全部消すと次のビルドがすべてコンパイルし直しになる。
+    # 消さないときは exe だけを消す。
     runtime_build = os.path.join(PROJECT_ROOT, 'Runtime', 'Build')
-    for root, _, files in os.walk(runtime_build):
-        for name in files:
-            if name.endswith('.exe'):
-                remove(os.path.join(root, name))
+    runtime_intermediate = os.path.join(PROJECT_ROOT, 'Runtime', 'Intermediate')
+    if clean_build:
+        for folder in (runtime_build, runtime_intermediate):
+            if os.path.exists(folder):
+                remove(folder)
+    else:
+        for root, _, files in os.walk(runtime_build):
+            for name in files:
+                if name.endswith('.exe'):
+                    remove(os.path.join(root, name))
 
     # Visual Studio の作業用フォルダ。開いたまま流すと掴まれていて消せない。
     solution_cache = os.path.join(PROJECT_ROOT, '.vs')
