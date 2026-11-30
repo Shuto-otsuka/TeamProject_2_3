@@ -47,7 +47,7 @@ namespace SeedCore
 			/// No Code
 		}
 
-		template<std::contiguous_iterator Iterator, std::sized_sentinel_for<Iterator> End> 
+		template<std::contiguous_iterator Iterator, std::sized_sentinel_for<Iterator> End>
 			requires std::same_as<std::iter_value_t<Iterator>, T> && (!std::convertible_to<End, Size>)
 		constexpr BasicStringView(Iterator first, End last) :data_(std::to_address(first)), size_(static_cast<Size>(last - first))
 		{
@@ -213,6 +213,108 @@ namespace SeedCore
 		NODISCARD SEEDCORE_API Bool contains(const T* other)const;
 
 	public:
+		NODISCARD SEEDCORE_API Size find(BasicStringView other, Size position = 0)const noexcept;
+
+		NODISCARD SEEDCORE_API Size find(T character, Size position = 0)const noexcept;
+
+		NODISCARD SEEDCORE_API Size find(const T* other, Size position, Size count)const;
+
+		NODISCARD SEEDCORE_API Size find(const T* other, Size position = 0)const;
+
+		NODISCARD SEEDCORE_API Size rfind(BasicStringView other, Size position = npos)const noexcept;
+
+		NODISCARD SEEDCORE_API Size rfind(T character, Size position = npos)const noexcept;
+
+		NODISCARD SEEDCORE_API Size rfind(const T* other, Size position, Size count)const;
+
+		NODISCARD SEEDCORE_API Size rfind(const T* other, Size position = npos)const;
+
+		NODISCARD SEEDCORE_API Size find_first_of(BasicStringView other, Size position = 0)const noexcept;
+
+		NODISCARD SEEDCORE_API Size find_first_of(T character, Size position = 0)const noexcept;
+
+		NODISCARD SEEDCORE_API Size find_first_of(const T* other, Size position, Size count)const;
+
+		NODISCARD SEEDCORE_API Size find_first_of(const T* other, Size position = 0)const;
+
+		NODISCARD SEEDCORE_API Size find_last_of(BasicStringView other, Size position = npos)const noexcept;
+
+		NODISCARD SEEDCORE_API Size find_last_of(T character, Size position = npos)const noexcept;
+
+		NODISCARD SEEDCORE_API Size find_last_of(const T* other, Size position, Size count)const;
+
+		NODISCARD SEEDCORE_API Size find_last_of(const T* other, Size position = npos)const;
+
+		NODISCARD SEEDCORE_API Size find_first_not_of(BasicStringView other, Size position = 0)const noexcept;
+
+		NODISCARD SEEDCORE_API Size find_first_not_of(T character, Size position = 0)const noexcept;
+
+		NODISCARD SEEDCORE_API Size find_first_not_of(const T* other, Size position, Size count)const;
+
+		NODISCARD SEEDCORE_API Size find_first_not_of(const T* other, Size position = 0)const;
+
+		NODISCARD SEEDCORE_API Size find_last_not_of(BasicStringView other, Size position = npos)const noexcept;
+
+		NODISCARD SEEDCORE_API Size find_last_not_of(T character, Size position = npos)const noexcept;
+
+		NODISCARD SEEDCORE_API Size find_last_not_of(const T* other, Size position, Size count)const;
+
+		NODISCARD SEEDCORE_API Size find_last_not_of(const T* other, Size position = npos)const;
+
+	public:
+		NODISCARD SEEDCORE_API Uint32 hash()const noexcept;
+
+		NODISCARD SEEDCORE_API Bool is_ascii()const noexcept;
+
+		NODISCARD SEEDCORE_API Bool is_utf8()const noexcept requires(sizeof(T) == 1);
+
+		NODISCARD SEEDCORE_API Size count()const noexcept;
+
+		NODISCARD SEEDCORE_API Bool equal_fold(BasicStringView other)const noexcept;
+
+		NODISCARD SEEDCORE_API Int compare_fold(BasicStringView other)const noexcept;
+
+	public:
+		NODISCARD SEEDCORE_API BasicStringView trim()const noexcept;
+
+		NODISCARD SEEDCORE_API BasicStringView trim(BasicStringView set)const noexcept;
+
+		NODISCARD SEEDCORE_API BasicStringView trim_front()const noexcept;
+
+		NODISCARD SEEDCORE_API BasicStringView trim_front(BasicStringView set)const noexcept;
+		
+		NODISCARD SEEDCORE_API BasicStringView trim_back()const noexcept;
+
+		NODISCARD SEEDCORE_API BasicStringView trim_back(BasicStringView set)const noexcept;
+
+	public:
+		NODISCARD constexpr auto split(T separator)const
+		{
+			return std::views::split(*this, separator) | std::views::transform([](std::ranges::subrange<const T*> part) { return BasicStringView(part.begin(), part.end()); });
+		}
+
+		NODISCARD constexpr auto split(BasicStringView separator)const
+		{
+			return std::views::split(*this, separator) | std::views::transform([](std::ranges::subrange<const T*> part) { return BasicStringView(part.begin(), part.end()); });
+		}
+
+	public:
+		template<typename Number>
+			requires (sizeof(T) == 1 && (std::integral<Number> || std::floating_point<Number>) && !std::same_as<Number, Bool>)
+		NODISCARD std::optional<Number> parse()const noexcept
+		{
+			Number value = Number();
+			const Char* first = reinterpret_cast<const Char*>(data_);
+			const Char* last = first + size_;
+			std::from_chars_result result = std::from_chars(first, last, value);
+			if (result.ec != std::errc() || result.ptr != last)
+			{
+				return std::nullopt;
+			}
+			return value;
+		}
+
+	public:
 		NODISCARD friend constexpr Bool operator==(BasicStringView left, BasicStringView right)noexcept
 		{
 			return left.size_ == right.size_ && traits_type::compare(left.data_, right.data_, left.size_) == 0;
@@ -258,4 +360,25 @@ namespace SeedCore
 	using StringView = BasicStringView<Char>;
 
 	using WideStringView = BasicStringView<Wchar>;
+}
+
+namespace std
+{
+	template<typename T>
+	struct hash<SeedCore::BasicStringView<T>>
+	{
+		NODISCARD SeedCore::Size operator()(SeedCore::BasicStringView<T> view)const noexcept
+		{
+			return view.hash();
+		}
+	};
+
+	namespace ranges
+	{
+		template<typename T>
+		inline constexpr bool enable_borrowed_range<SeedCore::BasicStringView<T>> = true;
+
+		template<typename T>
+		inline constexpr bool enable_view<SeedCore::BasicStringView<T>> = true;
+	}
 }
