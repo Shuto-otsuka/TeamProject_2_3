@@ -6,6 +6,7 @@
 		<LinkToolPath>$(MSBuildThisFileDirectory)Platform\LLVM\bin\</LinkToolPath>
 		<LibToolExe>llvm-lib.exe</LibToolExe>
 		<LibToolPath>$(MSBuildThisFileDirectory)Platform\LLVM\bin\</LibToolPath>
+		<UseMultiToolTask>true</UseMultiToolTask>
 	</PropertyGroup>
 	<Target Name="SeedCoreCheckPlatform" BeforeTargets="PrepareForBuild" Condition="'$(MSBuildProjectExtension)' == '.vcxproj'">
 		<Error Condition="!Exists('$(MSBuildThisFileDirectory)Platform\Python\python.exe') Or !Exists('$(MSBuildThisFileDirectory)Platform\DotNET\Runtime\coreclr.dll') Or ('$(Configuration)|$(Platform)' == 'Release|x64' And !Exists('$(MSBuildThisFileDirectory)Platform\LLVM\bin\clang-cl.exe'))" Text="Platform が展開されていません。UserProject/Startup/Startup.bat を実行してください。" />

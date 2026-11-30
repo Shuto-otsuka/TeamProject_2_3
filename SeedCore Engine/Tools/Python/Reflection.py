@@ -72,7 +72,7 @@ REGISTRY_END_MARKER = '// [REFLECTION_AUTO_END]'
 
 REGISTRY_HEADER = 'ReflectionRegistry.h'
 
-SKIP_DIRECTORIES = {'External', 'Package', 'CompiledShaderObject', 'Build', 'Intermediate', '.git', '.vs'}
+SKIP_DIRECTORIES = {'External', 'Package', 'CompiledShaderObject', 'Build', 'Intermediate', '.git', '.vs', 'Platform'}
 
 MSBUILD_NAMESPACE = 'http://schemas.microsoft.com/developer/msbuild/2003'
 
