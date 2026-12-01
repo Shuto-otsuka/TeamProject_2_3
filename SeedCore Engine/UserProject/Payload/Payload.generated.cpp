@@ -147,6 +147,7 @@ namespace SeedCore
 					outInfo.push_back({ String("遷移先シーン"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.nextSceneID_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Int, PayloadType::Scene });
 					outInfo.push_back({ String("タイトルシーン"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.titleSceneID_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Int, PayloadType::Scene });
 					outInfo.push_back({ String("リトライ先シーン"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.retrySceneID_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Int, PayloadType::Scene });
+					outInfo.push_back({ String("ローディングシーン"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.loadingSceneID_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Int, PayloadType::Scene });
 				});
 			}
 		};

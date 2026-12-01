@@ -155,7 +155,16 @@ void GoalSystem::OnTick(float elapsedTime)
 			world.GetService<GameTimer>()->TimeScale(1.0f);
 
 			// シーンを遷移する
-			Scene::Change(targetScene);
+			//Scene::Change(targetScene);
+			//Close(targetScene);
+			if (loadingSceneID_ != 0)
+			{
+				Scene::Change(targetScene, loadingSceneID_, 0.6f, 0.6f);
+			}
+			else
+			{
+				SC_LOG_ERROR("ロードシーンがないよぅ泣");
+			}
 		}
 	}
 }

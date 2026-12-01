@@ -34,7 +34,6 @@
 #include <PhysicsEngine/Joint/HingeJoint.h>
 #include <PhysicsEngine/Joint/SliderJoint.h>
 #include <PhysicsEngine/Joint/SpringJoint.h>
-#include <Runtime/enc_temp_folder/368e5fcc9a16b1d2f192e6497476f7e/DoorSystem.h>
 
 extern "C" int _force_payload_AudioSource = 0;
 extern "C" int _force_payload_Spawner = 0;
@@ -70,7 +69,6 @@ extern "C" int _force_payload_FixedJoint = 0;
 extern "C" int _force_payload_HingeJoint = 0;
 extern "C" int _force_payload_SliderJoint = 0;
 extern "C" int _force_payload_SpringJoint = 0;
-extern "C" int _force_payload_DoorSystem = 0;
 
 namespace SeedCore
 {
@@ -593,19 +591,6 @@ namespace SeedCore
 			}
 		};
 		static Register_SpringJoint global_SpringJoint_register;
-
-		// ---- Runtime/enc_temp_folder/368e5fcc9a16b1d2f192e6497476f7e/DoorSystem.h ----
-		struct Register_DoorSystem
-		{
-			Register_DoorSystem()
-			{
-				PayloadRegistry::Register(String("DoorSystem"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
-					DoorSystem& obj = *static_cast<DoorSystem*>(ptr);
-					outInfo.push_back({ String("起動元回路"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.circuitActorID_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Int, PayloadType::Actor });
-				});
-			}
-		};
-		static Register_DoorSystem global_DoorSystem_register;
 
 	}
 }

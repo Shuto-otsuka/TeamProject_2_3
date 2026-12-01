@@ -56,6 +56,7 @@
     <ClCompile Include="Script\AreaUIController.cpp" />
     <ClCompile Include="Script\SynchroMarkerController.cpp" />
     <ClCompile Include="Script\TitleChapterChangeSystem.cpp" />
+    <ClCompile Include="Script\WiperController.cpp" />
     <ClCompile Include="Tutorial\ScTutorial.cpp" />
     <ClCompile Include="Script\AnnounceController.cpp" />
     <ClCompile Include="Script\BallController.cpp" />
@@ -94,6 +95,7 @@
     <ClInclude Include="Script\AreaUIController.h" />
     <ClInclude Include="Script\SynchroMarkerController.h" />
     <ClInclude Include="Script\TitleChapterChangeSystem.h" />
+    <ClInclude Include="Script\WiperController.h" />
     <ClInclude Include="Tutorial\ScTutorial.h" />
     <ClInclude Include="Script\AnnounceController.h" />
     <ClInclude Include="Script\BallController.h" />

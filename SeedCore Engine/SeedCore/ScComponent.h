@@ -34,6 +34,8 @@
 #include <GraphicsEngine/Model/Mesh.h>
 #include <GraphicsEngine/Movie/Movie.h>
 #include <GraphicsEngine/PostProcess/PostProcess.h>
+#include <GraphicsEngine/PostProcess/Outline/Outline.h>
+#include <GraphicsEngine/PostProcess/Wiper/Wiper.h>
 #include <GraphicsEngine/Texture/Image.h>
 
 #include <PhysicsEngine/CharacterController/CharacterController.h>
