@@ -84,49 +84,60 @@ void DoorSystem::OnTick(float elapsedTime)
 	}
 
 	SeedCore::Vector3 cameraToBullet = SeedCore::Transform::Vector(*myPosition) - SeedCore::Transform::Vector(*cameraPosition);
-	cameraToBullet.Normalize();
-	if (cameraFront.Dot(cameraToBullet) < 0.0f)
+	const float maxDistance = 50.0f;
+	if (cameraToBullet.Length() > maxDistance)
 	{
-		//カメラが爆弾と真反対の方向向いてたらテキストを表示しない
 		switchCountTextActive->active_ = false;
 	}
 	else
 	{
-		switchCountTextActive->active_ = true;
-
-		//テキストを表示したいワールド位置を算出
-		Vector3 position, scale;
-		Quaternion rotation;
-		Matrix worldMatrix = GetActor().WorldMatrix();
-		worldMatrix.Decompose(position, rotation, scale);
-		float worldPosY = position.y + ((3.0f * scale.y) / 2);
-		SeedCore::Vector3 textWorldPos = SeedCore::Vector3(position.x, worldPosY, position.z);
-
-		//スクリーン座標に変換
-		SeedCore::Vector2 textScreenPos = SeedCore::ScreenSpace::WorldToScreen(textWorldPos);
-		SeedCore::Position* switchCountTextPosition = switchCountTextActor_.GetComponent<SeedCore::Position>();
-		switchCountTextPosition->x_ = textScreenPos.x;
-		switchCountTextPosition->y_ = textScreenPos.y;
-
-		//必要なスイッチの数と今起動しているスイッチの数を取得
-		int needCount = circuitSystem->GetNeedCount();
-		//通電している場合起動しているスイッチの数を強制的に必要なスイッチの数とする
-		int onCount = circuitSystem->IsPowered() ? circuitSystem->GetNeedCount() : circuitSystem->GetOnCount();
-
-		//テキストをセット
-		SeedCore::Text* switchCountText = switchCountTextActor_.GetComponent<SeedCore::Text>();
-		if (switchCountText)
+		cameraToBullet.Normalize();
+		if (cameraFront.Dot(cameraToBullet) < 0.0f || !textDisplay)
 		{
-			std::string text = std::to_string(onCount) + "/" + std::to_string(needCount);
-			switchCountText->text_ = SeedCore::String(text);
-			//必要数に達していたら色を変更
-			if (onCount >= needCount)
+			//カメラが爆弾と真反対の方向向いてたらテキストを表示しない
+			switchCountTextActive->active_ = false;
+		}
+		else
+		{
+			switchCountTextActive->active_ = true;
+
+			//テキストを表示したいワールド位置を算出
+			Vector3 position, scale;
+			Quaternion rotation;
+			Matrix worldMatrix = GetActor().WorldMatrix();
+			worldMatrix.Decompose(position, rotation, scale);
+			float worldPosY = position.y + ((3.0f * scale.y) / 2);
+			SeedCore::Vector3 textWorldPos = SeedCore::Vector3(position.x, worldPosY, position.z);
+
+			//スクリーン座標に変換
+			SeedCore::Vector2 textScreenPos = SeedCore::ScreenSpace::WorldToScreen(textWorldPos);
+			SeedCore::Position* switchCountTextPosition = switchCountTextActor_.GetComponent<SeedCore::Position>();
+			switchCountTextPosition->x_ = textScreenPos.x;
+			switchCountTextPosition->y_ = textScreenPos.y;
+
+			//必要なスイッチの数と今起動しているスイッチの数を取得
+			int needCount = circuitSystem->GetNeedCount();
+			//通電している場合起動しているスイッチの数を強制的に必要なスイッチの数とする
+			int onCount = circuitSystem->IsPowered() ? circuitSystem->GetNeedCount() : circuitSystem->GetOnCount();
+
+			//テキストをセット
+			SeedCore::Text* switchCountText = switchCountTextActor_.GetComponent<SeedCore::Text>();
+			if (switchCountText)
 			{
-				switchCountText->color_ = SeedCore::Color(1.0f, 1.0f, 0.0f, 1.0f);
-			}
-			else
-			{
-				switchCountText->color_ = SeedCore::Color(0.0f, 0.0f, 0.0f, 1.0f);
+				std::string text = std::to_string(onCount) + "/" + std::to_string(needCount);
+				switchCountText->text_ = SeedCore::String(text);
+				//必要数に達していたら色を変更
+				if (onCount >= needCount)
+				{
+					switchCountText->color_ = SeedCore::Color(1.0f, 1.0f, 0.0f, 1.0f);
+					clearTimer += elapsedTime;
+					if (clearTimer >= textDeleteClearTime)
+						textDisplay = false;
+				}
+				else
+				{
+					switchCountText->color_ = SeedCore::Color(0.0f, 0.0f, 0.0f, 1.0f);
+				}
 			}
 		}
 	}

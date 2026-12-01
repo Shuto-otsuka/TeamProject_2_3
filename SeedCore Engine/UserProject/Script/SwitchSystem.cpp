@@ -18,6 +18,8 @@ void SwitchSystem::OnStart()
 	offMaterialID_ = Scene::AssetID("button1_M.material");
 	onMaterialID_ = Scene::AssetID("button1_M_E.material");
 
+	player_ = GetWorld().GetActor("Player");
+
 	SeedCore::Actor pushAudioActor = GetWorld().GetActor("AudioButtonPress");
 	if (pushAudioActor)pushAudio_ = pushAudioActor.GetComponent<SeedCore::AudioSource>();
 	SeedCore::Actor releaseAudioActor = GetWorld().GetActor("AudioButtonRelease");
@@ -128,7 +130,12 @@ void SwitchSystem::OnTick(float elapsedTime)
 				if (pushTimer_ <= minPushTime_)
 				{
 					//ゲージを表示
-					WaitGaugeSetActive(true);
+
+					SeedCore::Vector3 playerPosition = player_.WorldMatrix().Translation();
+					SeedCore::Vector3 toPlayer = playerPosition - position;
+					float maxDistance = 50.0f;
+					bool display = toPlayer.Length() <= maxDistance;
+					WaitGaugeSetActive(display);
 					SeedCore::Vector2 gaugeScreenPos = SeedCore::ScreenSpace::WorldToScreen(position);
 					SeedCore::Position* waitGaugePosition = waitGauge_.GetComponent<SeedCore::Position>();
 					waitGaugePosition->x_ = gaugeScreenPos.x;

@@ -36,6 +36,7 @@ private:
 	int endNum = 1;
 
 	float moveRate = 0.0f;
+	float nextStartMoveRate = 0.0f;
 	float explosionTimer = 0.0f;
 	float bombCountAudioPlayTime = 2.7f;
 

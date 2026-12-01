@@ -42,8 +42,11 @@ private:
 	SeedCore::Quaternion cacheRotation_ = SeedCore::Quaternion::Identity;
 
 	float progress_ = 0.0f;
+	float clearTimer = 0.0f;
+	float textDeleteClearTime = 5.0f;
 
 	bool wasPowerd = false;
+	bool textDisplay = true;
 
 	SeedCore::AudioSource* openAudio;
 	SeedCore::AudioSource* closeAudio;

@@ -68,6 +68,7 @@ private:
 	float waitGaugeSizeXMax_ = 142.0f;
 
 	SeedCore::Actor waitGauge_;
+	SeedCore::Actor player_;
 
 	SeedCore::Uint32 offMaterialID_ = 0;
 

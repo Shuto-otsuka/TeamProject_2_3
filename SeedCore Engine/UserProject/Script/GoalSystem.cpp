@@ -128,6 +128,7 @@ void GoalSystem::OnTick(float elapsedTime)
 		// それぞれで倍率を常に掛けるためにループを回す
 		for (Actor actor : {toNextSceneActor_, toTitleSceneActor_, toRetrySceneActor_})
 		{
+			if (!actor)continue;
 			Scale* buttonScale = actor.GetComponent<Scale>();
 			float target = (actor == hoveredButton) ? 1.1f : 1.0f;
 			float scale = buttonScale->x_ + (target - buttonScale->x_) * Min(1.0f, deltaTime * 15.0f);
