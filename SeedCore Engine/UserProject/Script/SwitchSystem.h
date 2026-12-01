@@ -68,12 +68,13 @@ private:
 	float waitGaugeSizeXMax_ = 142.0f;
 
 	SeedCore::Actor waitGauge_;
+	SeedCore::Actor player_;
 
 	SeedCore::Uint32 offMaterialID_ = 0;
 
 	SeedCore::Uint32 onMaterialID_ = 0;
 
-	SeedCore::AudioSource* pushAudio;
-	SeedCore::AudioSource* releaseAudio;
+	SeedCore::AudioSource* pushAudio_ = nullptr;
+	SeedCore::AudioSource* releaseAudio_ = nullptr;
 };
 REGISTER_COMPONENT(SwitchSystem);

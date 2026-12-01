@@ -82,6 +82,7 @@ void BombController::OnTick(float elapsedTime)
             {
                 //1を超えたら方向転換フラグをON
                 change = true;
+                nextStartMoveRate = moveRate - 1.0f;
                 moveRate = 1.0f;
             }
         }
@@ -133,7 +134,8 @@ void BombController::OnTick(float elapsedTime)
         if (change)
         {
             //方向転換
-            moveRate = 0.0f;
+            moveRate = nextStartMoveRate;
+            nextStartMoveRate = 0.0f;
 
             while (true)
             {
@@ -211,7 +213,7 @@ void BombController::OnTick(float elapsedTime)
             isBombCountAudioPlayed = false;
         }
         
-        //カメラが爆弾と真反対の方向向いてたらテキストを表示しない
+        //カメラが爆弾と真反対の方向向いてるもしくは距離が遠すぎたらテキストを表示しない
         SeedCore::Active* bombCountTimerActive = bombTimer.GetComponent<SeedCore::Active>();
         PlayerController* playerController = player.GetComponent<PlayerController>();
         SeedCore::Position* cameraPosition = nullptr;
@@ -227,28 +229,35 @@ void BombController::OnTick(float elapsedTime)
             cameraFront = thirdPersonCameraActor.WorldMatrix().Forward();
         }
         SeedCore::Vector3 cameraToBomb = position - SeedCore::Transform::Vector(*cameraPosition);
-        cameraToBomb.Normalize();
-        if (cameraFront.Dot(cameraToBomb) < 0.0f)
+        const float maxDistance = 50.0f;
+        if (cameraToBomb.Length() > maxDistance)
         {
             bombCountTimerActive->active_ = false;
         }
         else
         {
-            bombCountTimerActive->active_ = true;
+            cameraToBomb.Normalize();
+            if (cameraFront.Dot(cameraToBomb) < 0.0f)
+            {
+                bombCountTimerActive->active_ = false;
+            }
+            else
+            {
+                bombCountTimerActive->active_ = true;
 
-            //爆発までの残り時間
-            float timer = explosionInterval - explosionTimer;
-            //テキスト反映
-            std::string timerStr = std::format("{:.1f}", timer); //小数点第一以下を切り捨て
-            bombTimerText->text_ = SeedCore::String(timerStr);
+                //爆発までの残り時間
+                float timer = explosionInterval - explosionTimer;
+                //テキスト反映
+                std::string timerStr = std::format("{:.1f}", timer); //小数点第一以下を切り捨て
+                bombTimerText->text_ = SeedCore::String(timerStr);
 
-            //タイマーのスクリーン座標を算出し、セット
-            SeedCore::Vector3 timerWorldPosition = GetActor().WorldMatrix().Translation() + timerOffset;
-            SeedCore::Vector2 timerScreenPosition = SeedCore::ScreenSpace::WorldToScreen(timerWorldPosition);
-            bombTimerPosition->x_ = timerScreenPosition.x;
-            bombTimerPosition->y_ = timerScreenPosition.y;
+                //タイマーのスクリーン座標を算出し、セット
+                SeedCore::Vector3 timerWorldPosition = GetActor().WorldMatrix().Translation() + timerOffset;
+                SeedCore::Vector2 timerScreenPosition = SeedCore::ScreenSpace::WorldToScreen(timerWorldPosition);
+                bombTimerPosition->x_ = timerScreenPosition.x;
+                bombTimerPosition->y_ = timerScreenPosition.y;
+            }
         }
-
         //爆発範囲のデバッグ描画
         GetActor().GetService<SeedCore::DebugDraw>()->Sphere(GetActor().WorldMatrix().Translation(), explosionRadius, SeedCore::Color(1.0f, 0.0f, 0.0f, 0.5f));
     }
