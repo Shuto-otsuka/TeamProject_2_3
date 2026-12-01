@@ -1,5 +1,6 @@
 #pragma once
 #include <GraphicsEngine/Shape/HUD/HUDFeature.h>
+#include <GraphicsEngine/PostProcess/Wiper/WiperFeature.h>
 
 namespace SeedCore
 {
@@ -31,6 +32,7 @@ namespace SeedCore
 		{
 			RenderAccess::Read(Display),
 			RenderAccess::Read(Overlay),
+			RenderAccess::Read(WiperFeature::Cover),
 			RenderAccess::Constant(Constants),
 			RenderAccess::Target(Output)
 		};

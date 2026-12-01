@@ -17,6 +17,7 @@
 #include <GraphicsEngine/Model/Mesh.h>
 #include <GraphicsEngine/Model/Skeleton/Skeleton.h>
 #include <GraphicsEngine/Movie/Movie.h>
+#include <GraphicsEngine/PostProcess/Wiper/Wiper.h>
 #include <GraphicsEngine/Shape/Primitive/BoxShape.h>
 #include <GraphicsEngine/Shape/Primitive/CapsuleShape.h>
 #include <GraphicsEngine/Shape/Primitive/ConeShape.h>
@@ -51,6 +52,7 @@ extern "C" int _force_payload_Animator = 0;
 extern "C" int _force_payload_Material = 0;
 extern "C" int _force_payload_Skeleton = 0;
 extern "C" int _force_payload_Movie = 0;
+extern "C" int _force_payload_Wiper = 0;
 extern "C" int _force_payload_BoxShape = 0;
 extern "C" int _force_payload_CapsuleShape = 0;
 extern "C" int _force_payload_ConeShape = 0;
@@ -350,6 +352,37 @@ namespace SeedCore
 			}
 		};
 		static Register_Movie global_Movie_register;
+
+		// ---- GraphicsEngine/PostProcess/Wiper/Wiper.h ----
+		struct Register_Wiper
+		{
+			Register_Wiper()
+			{
+				PayloadRegistry::Register(String("Wiper"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
+					Wiper& obj = *static_cast<Wiper*>(ptr);
+					{
+						FieldInfo fi;
+						fi.name_ = String("ルールテクスチャ");
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.ruleTextureID_) - reinterpret_cast<const Byte*>(&obj));
+						fi.type_ = AttributeType::Int;
+						fi.assetType_ = PayloadType::Texture;
+						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<Wiper*>(p); return o.rule_ == WiperRule::Texture; };
+						outInfo.push_back(std::move(fi));
+					}
+					{
+						FieldInfo fi;
+						fi.name_ = String("形状テクスチャ");
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.patternTextureID_) - reinterpret_cast<const Byte*>(&obj));
+						fi.type_ = AttributeType::Int;
+						fi.assetType_ = PayloadType::Texture;
+						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<Wiper*>(p); return o.cell_ > 0.0f && o.pattern_ == WiperPattern::Texture; };
+						outInfo.push_back(std::move(fi));
+					}
+					outInfo.push_back({ String("カバーテクスチャ"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.coverTextureID_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Int, PayloadType::Texture });
+				});
+			}
+		};
+		static Register_Wiper global_Wiper_register;
 
 		// ---- GraphicsEngine/Shape/Primitive/BoxShape.h ----
 		struct Register_BoxShape

@@ -233,15 +233,17 @@ def parse_structs(content):
         used_conditions = set()
         for position, field_type_text, field_name, display_name, asset_type in fields:
             condition = None
-            for condition_end, condition_text in conditions.items():
-                if condition_end in used_conditions:
+            nearest = None
+            for condition_end in conditions:
+                if condition_end in used_conditions or condition_end > position:
                     continue
-                if condition_end <= position and position - condition_end < 200:
-                    between = body[condition_end:position].strip()
-                    if between == '' or between.startswith('SC_'):
-                        condition = condition_text
-                        used_conditions.add(condition_end)
-                        break
+                if ';' in body[condition_end:position]:
+                    continue
+                if nearest is None or condition_end > nearest:
+                    nearest = condition_end
+            if nearest is not None:
+                condition = conditions[nearest]
+                used_conditions.add(nearest)
             field_type = parse_type_name(field_type_text)
             element_type = parse_array_type(field_type)
             array_type = (element_type, None, True) if element_type is not None else None

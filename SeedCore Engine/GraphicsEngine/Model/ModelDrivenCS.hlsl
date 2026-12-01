@@ -395,7 +395,6 @@ void Expand(uint3 id : SV_DispatchThreadID)
 [numthreads(64, 1, 1)]
 void Deform(uint3 id : SV_DispatchThreadID)
 {
-    return;
 	StructuredBuffer<ModelDeformStructuredBuffer> deforms = ResourceDescriptorHeap[deform_bindings.model_deforms_];
 	ModelDeformStructuredBuffer deform = deforms[id.y];
 	if (id.x >= deform.vertex_count_)
