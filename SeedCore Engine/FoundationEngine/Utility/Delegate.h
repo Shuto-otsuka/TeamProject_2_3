@@ -264,7 +264,7 @@ namespace SeedCore
 		*/
 		Ret ExecuteIfBound(Args... args)
 		{
-			if (!function_)
+			if (!Bound())
 			{
 				return Ret();
 			}
