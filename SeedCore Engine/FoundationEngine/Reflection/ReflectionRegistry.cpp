@@ -86,6 +86,7 @@
 #pragma comment(linker, "/include:_force_reflection_FilmGrainSettings")
 #pragma comment(linker, "/include:_force_reflection_PostProcess")
 #pragma comment(linker, "/include:_force_reflection_Outline")
+#pragma comment(linker, "/include:_force_reflection_Wiper")
 #pragma comment(linker, "/include:_force_reflection_BoxShape")
 #pragma comment(linker, "/include:_force_reflection_CapsuleShape")
 #pragma comment(linker, "/include:_force_reflection_ConeShape")

@@ -328,6 +328,9 @@
     <Filter Include="Effect\Houdini">
       <UniqueIdentifier>{bcbd7ed7-8f6b-4b7f-8ddf-046afd3964fa}</UniqueIdentifier>
     </Filter>
+    <Filter Include="PostProcess\Wiper">
+      <UniqueIdentifier>{e9e1bb7a-23bc-4dc7-b3b3-301157bd8b79}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="D3D12\Context\D3D12Adapter.h">
@@ -1482,6 +1485,18 @@
     <ClInclude Include="Effect\Effekseer\EffekseerCacheLoader.h">
       <Filter>Effect\Effekseer</Filter>
     </ClInclude>
+    <ClInclude Include="PostProcess\Wiper\Wiper.h">
+      <Filter>PostProcess\Wiper</Filter>
+    </ClInclude>
+    <ClInclude Include="PostProcess\Wiper\WiperShader.h">
+      <Filter>PostProcess\Wiper</Filter>
+    </ClInclude>
+    <ClInclude Include="PostProcess\Wiper\WiperFeature.h">
+      <Filter>PostProcess\Wiper</Filter>
+    </ClInclude>
+    <ClInclude Include="PostProcess\Wiper\WiperStage.h">
+      <Filter>PostProcess\Wiper</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="D3D12\Context\D3D12Adapter.cpp">
@@ -2274,6 +2289,12 @@
     <ClCompile Include="Effect\Effect.cpp">
       <Filter>Effect</Filter>
     </ClCompile>
+    <ClCompile Include="PostProcess\Wiper\WiperFeature.cpp">
+      <Filter>PostProcess\Wiper</Filter>
+    </ClCompile>
+    <ClCompile Include="PostProcess\Wiper\WiperStage.cpp">
+      <Filter>PostProcess\Wiper</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <None Include="Shader\Sampler.hlsli">
@@ -2778,6 +2799,9 @@
     </Text>
     <Text Include="Effect\Zephyr\Quad\ParticleQuadVS.hlsl">
       <Filter>Effect\Zephyr\Quad</Filter>
+    </Text>
+    <Text Include="PostProcess\Wiper\WiperCS.hlsl">
+      <Filter>PostProcess\Wiper</Filter>
     </Text>
   </ItemGroup>
 </Project>

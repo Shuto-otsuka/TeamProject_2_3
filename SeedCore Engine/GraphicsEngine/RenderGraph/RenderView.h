@@ -137,6 +137,7 @@ namespace SeedCore
 		AutoExposure = 1ull << 28,
 		Sharpness = 1ull << 29,
 		Outline = 1ull << 30,
+		Wiper = 1ull << 31,
 		All = ~0ull,
 	};
 

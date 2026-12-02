@@ -103,7 +103,7 @@ def confirm(question):
 
 def main():
     # 消すかどうかは、最初にまとめて聞く。
-    clean_asset = confirm('アセット (UserProject/Assets) を消しますか？')
+    clean_asset = confirm('アセット (UserProject/Assets, Editor/Config/EditorConfig.sc) を消しますか？')
     clean_script = confirm('スクリプト (UserProject/Script) を消しますか？')
     clean_build = confirm('ビルド生成物 (Runtime/Build, Runtime/Intermediate) を消しますか？')
     clean_package = confirm('パッケージ (Package) を消しますか？')
@@ -114,6 +114,9 @@ def main():
         clean_folder_contents(os.path.join('UserProject', 'Script'))
     if clean_asset:
         clean_child_folders(os.path.join('UserProject', 'Assets'))
+        editor_config = os.path.join(PROJECT_ROOT, 'Editor', 'Config', 'EditorConfig.sc')
+        if os.path.exists(editor_config):
+            remove(editor_config)
 
     # 決まった名前のフォルダは、消えていたら作り直す。
     # Editor 側がこの構成を前提に読み書きするため。

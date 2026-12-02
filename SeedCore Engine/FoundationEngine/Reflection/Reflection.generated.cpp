@@ -41,6 +41,7 @@
 #include <GraphicsEngine/Movie/Movie.h>
 #include <GraphicsEngine/PostProcess/Outline/Outline.h>
 #include <GraphicsEngine/PostProcess/PostProcess.h>
+#include <GraphicsEngine/PostProcess/Wiper/Wiper.h>
 #include <GraphicsEngine/Shape/Primitive/BoxShape.h>
 #include <GraphicsEngine/Shape/Primitive/CapsuleShape.h>
 #include <GraphicsEngine/Shape/Primitive/ConeShape.h>
@@ -152,6 +153,7 @@ extern "C" int _force_reflection_SharpnessSettings = 0;
 extern "C" int _force_reflection_FilmGrainSettings = 0;
 extern "C" int _force_reflection_PostProcess = 0;
 extern "C" int _force_reflection_Outline = 0;
+extern "C" int _force_reflection_Wiper = 0;
 extern "C" int _force_reflection_BoxShape = 0;
 extern "C" int _force_reflection_CapsuleShape = 0;
 extern "C" int _force_reflection_ConeShape = 0;
@@ -4619,6 +4621,82 @@ namespace SeedCore
 		};
 		static Register_Outline global_Outline_register;
 
+		// ---- GraphicsEngine/PostProcess/Wiper/Wiper.h ----
+		struct Register_Wiper
+		{
+			Register_Wiper()
+			{
+				ReflectionRegistry::Register(String("Wiper"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
+					Wiper& obj = *static_cast<Wiper*>(ptr);
+					{
+						FieldInfo fi;
+						fi.name_ = String("進行度");
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.progress_) - reinterpret_cast<const Byte*>(&obj));
+						fi.type_ = AttributeType::Float;
+						fi.clampMin_ = 0.0f;
+						fi.clampMax_ = 1.0f;
+						outInfo.push_back(std::move(fi));
+					}
+					{
+						FieldInfo fi;
+						fi.name_ = String("ぼかし幅");
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.softness_) - reinterpret_cast<const Byte*>(&obj));
+						fi.type_ = AttributeType::Float;
+						fi.clampMin_ = 0.01f;
+						fi.clampMax_ = 1.0f;
+						outInfo.push_back(std::move(fi));
+					}
+					outInfo.push_back({ String("反転"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.invert_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Bool });
+					{
+						FieldInfo fi;
+						fi.name_ = String("方式");
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.rule_) - reinterpret_cast<const Byte*>(&obj));
+						fi.type_ = AttributeType::Enum;
+						fi.enum_.typeName_ = String("WiperRule");
+						outInfo.push_back(std::move(fi));
+					}
+					{
+						FieldInfo fi;
+						fi.name_ = String("角度");
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.angle_) - reinterpret_cast<const Byte*>(&obj));
+						fi.type_ = AttributeType::Float;
+						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<Wiper*>(p); return o.rule_ == WiperRule::Linear; };
+						fi.clampMin_ = -180.0f;
+						fi.clampMax_ = 180.0f;
+						outInfo.push_back(std::move(fi));
+					}
+					{
+						FieldInfo fi;
+						fi.name_ = String("中心");
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.center_) - reinterpret_cast<const Byte*>(&obj));
+						fi.type_ = AttributeType::Vector2;
+						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<Wiper*>(p); return o.rule_ == WiperRule::Radial || o.rule_ == WiperRule::Angle; };
+						outInfo.push_back(std::move(fi));
+					}
+					{
+						FieldInfo fi;
+						fi.name_ = String("セルサイズ");
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.cell_) - reinterpret_cast<const Byte*>(&obj));
+						fi.type_ = AttributeType::Float;
+						fi.clampMin_ = 0.0f;
+						fi.clampMax_ = 512.0f;
+						outInfo.push_back(std::move(fi));
+					}
+					{
+						FieldInfo fi;
+						fi.name_ = String("セル形状");
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.pattern_) - reinterpret_cast<const Byte*>(&obj));
+						fi.type_ = AttributeType::Enum;
+						fi.enum_.typeName_ = String("WiperPattern");
+						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<Wiper*>(p); return o.cell_ > 0.0f; };
+						outInfo.push_back(std::move(fi));
+					}
+					outInfo.push_back({ String("色"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.color_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Color });
+				});
+			}
+		};
+		static Register_Wiper global_Wiper_register;
+
 		// ---- GraphicsEngine/Shape/Primitive/BoxShape.h ----
 		struct Register_BoxShape
 		{
@@ -6268,6 +6346,36 @@ namespace SeedCore
 			}
 		};
 		static RegisterEnum_WeatherType global_WeatherType_enum_register;
+
+		struct RegisterEnum_WiperPattern
+		{
+			RegisterEnum_WiperPattern()
+			{
+				EnumRegistry::Register(String("WiperPattern"), {
+					{ static_cast<Int>(WiperPattern::None), String("None") },
+					{ static_cast<Int>(WiperPattern::Circle), String("Circle") },
+					{ static_cast<Int>(WiperPattern::Diamond), String("Diamond") },
+					{ static_cast<Int>(WiperPattern::Square), String("Square") },
+					{ static_cast<Int>(WiperPattern::Texture), String("Texture") },
+				});
+			}
+		};
+		static RegisterEnum_WiperPattern global_WiperPattern_enum_register;
+
+		struct RegisterEnum_WiperRule
+		{
+			RegisterEnum_WiperRule()
+			{
+				EnumRegistry::Register(String("WiperRule"), {
+					{ static_cast<Int>(WiperRule::Linear), String("Linear") },
+					{ static_cast<Int>(WiperRule::Radial), String("Radial") },
+					{ static_cast<Int>(WiperRule::Angle), String("Angle") },
+					{ static_cast<Int>(WiperRule::Noise), String("Noise") },
+					{ static_cast<Int>(WiperRule::Texture), String("Texture") },
+				});
+			}
+		};
+		static RegisterEnum_WiperRule global_WiperRule_enum_register;
 
 	}
 }

@@ -5,7 +5,7 @@
 #include <FoundationEngine/World/ECS/Archetype/ArchetypeRegistry.h>
 #include <FoundationEngine/JobSystem/JobExecutor.h>
 #include <FoundationEngine/JobSystem/JobTaskflow.h>
-#include <FoundationEngine/Log/Assert.h>
+#include <FoundationEngine/Log/Error.h>
 
 namespace SeedCore
 {
@@ -52,7 +52,10 @@ namespace SeedCore
 				{
 					for (Chunk* chunk : archetypes_.Chunks(match.archetype_))
 					{
-						VisitChunk(match, chunk, function, archetypeVersion, sparseVersion);
+						if (!VisitChunk(match, chunk, function, archetypeVersion, sparseVersion))
+						{
+							return;
+						}
 					}
 				}
 			}
@@ -61,7 +64,10 @@ namespace SeedCore
 				SparseSet* set = sparseSets_.Set(Driver());
 				if (set)
 				{
-					VisitSet(*set, 0, set->EntityCount(), function, archetypeVersion, sparseVersion);
+					if (!VisitSet(*set, 0, set->EntityCount(), function, archetypeVersion, sparseVersion))
+					{
+						return;
+					}
 				}
 			}
 		}
@@ -83,7 +89,10 @@ namespace SeedCore
 					{
 						taskflow.emplace([this, match, chunk, &function, archetypeVersion, sparseVersion]()
 							{
-								VisitChunk(match, chunk, function, archetypeVersion, sparseVersion);
+								if (!VisitChunk(match, chunk, function, archetypeVersion, sparseVersion))
+								{
+									return;
+								}
 							});
 					}
 				}
@@ -99,7 +108,10 @@ namespace SeedCore
 						Uint32 last = Min(first + 1024, count);
 						taskflow.emplace([this, set, first, last, &function, archetypeVersion, sparseVersion]()
 							{
-								VisitSet(*set, first, last, function, archetypeVersion, sparseVersion);
+								if (!VisitSet(*set, 0, set->EntityCount(), function, archetypeVersion, sparseVersion))
+								{
+									return;
+								}
 							});
 					}
 				}
@@ -263,7 +275,7 @@ namespace SeedCore
 		}
 
 		template<typename F>
-		void VisitChunk(const Match& match, Chunk* chunk, F& function, Uint32 archetypeVersion, Uint32 sparseVersion)
+		NODISCARD Bool VisitChunk(const Match& match, Chunk* chunk, F& function, Uint32 archetypeVersion, Uint32 sparseVersion)
 		{
 			std::tuple<Resolved<StripAccessType<Ts>>...> resolved;
 			Size position = 0;
@@ -302,12 +314,18 @@ namespace SeedCore
 					function(Fetch<StripAccessType<Ts>>(std::get<Resolved<StripAccessType<Ts>>>(resolved), row)...);
 				}
 
-				SC_ASSERT(archetypes_.Version() == archetypeVersion && sparseSets_.Version() == sparseVersion, "Query の走査中にコンポーネントの追加/削除が発生しました。走査の後へ遅延させるか、コマンドバッファ経由にしてください。");
+				if (archetypes_.Version() != archetypeVersion || sparseSets_.Version() != sparseVersion)
+				{
+					SC_LOG_ERROR("Query の走査中にコンポーネントの追加/削除が発生したため、走査を打ち切りました。走査の後へ遅延させるか、コマンドバッファ経由にしてください。");
+					return false;
+				}
 			}
+
+			return true;
 		}
 
 		template<typename F>
-		void VisitSet(SparseSet& set, Uint32 first, Uint32 last, F& function, Uint32 archetypeVersion, Uint32 sparseVersion)
+		NODISCARD Bool VisitSet(SparseSet& set, Uint32 first, Uint32 last, F& function, Uint32 archetypeVersion, Uint32 sparseVersion)
 		{
 			std::tuple<Resolved<StripAccessType<Ts>>...> resolved;
 			(Resolve<StripAccessType<Ts>>(0, nullptr, std::get<Resolved<StripAccessType<Ts>>>(resolved)), ...);
@@ -338,8 +356,14 @@ namespace SeedCore
 					function(Fetch<StripAccessType<Ts>>(std::get<Resolved<StripAccessType<Ts>>>(resolved), row)...);
 				}
 
-				SC_ASSERT(archetypes_.Version() == archetypeVersion && sparseSets_.Version() == sparseVersion, "Query の走査中にコンポーネントの追加/削除が発生しました。走査の後へ遅延させるか、コマンドバッファ経由にしてください。");
+				if (archetypes_.Version() != archetypeVersion || sparseSets_.Version() != sparseVersion)
+				{
+					SC_LOG_ERROR("Query の走査中にコンポーネントの追加/削除が発生したため、走査を打ち切りました。走査の後へ遅延させるか、コマンドバッファ経由にしてください。");
+					return false;
+				}
 			}
+
+			return true;
 		}
 
 		template<typename T, ComponentStorage Storage = ComponentTraits<T>::storage>

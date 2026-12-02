@@ -157,6 +157,9 @@
     <ClCompile Include="Script\AreaUIController.cpp">
       <Filter>Script</Filter>
     </ClCompile>
+    <ClCompile Include="Script\WiperController.cpp">
+      <Filter>Script</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Tutorial\ScTutorial.h">
@@ -268,6 +271,9 @@
       <Filter>Script</Filter>
     </ClInclude>
     <ClInclude Include="Script\AreaUIController.h">
+      <Filter>Script</Filter>
+    </ClInclude>
+    <ClInclude Include="Script\WiperController.h">
       <Filter>Script</Filter>
     </ClInclude>
   </ItemGroup>

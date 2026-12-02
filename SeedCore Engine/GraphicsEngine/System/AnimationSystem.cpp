@@ -23,6 +23,8 @@ namespace SeedCore
 {
 	void AnimationSystem::Execute(World& world, AnimationResource& animationResource, ModelResource& modelResource)
 	{
+		DynamicArray<EntityID> missing;
+
 		Query<Read<Active>, Read<Mesh>> query(world);
 		query.ForEach([&](EntityID entityID, const Active& active, const Mesh& mesh)
 			{
@@ -58,10 +60,7 @@ namespace SeedCore
 				Skeleton* skeleton = actor.GetComponent<Skeleton>();
 				if (!skeleton)
 				{
-					skeleton = actor.AddComponent<Skeleton>();
-				}
-				if (!skeleton)
-				{
+					missing.push_back(entityID);
 					return;
 				}
 
@@ -357,5 +356,14 @@ namespace SeedCore
 
 				skeleton->valid_ = true;
 			});
+
+		for (EntityID entityID : missing)
+		{
+			Actor actor = WorldAccessor::Make(world, entityID);
+			if (actor && !actor.GetComponent<Skeleton>())
+			{
+				actor.AddComponent<Skeleton>();
+			}
+		}
 	}
 }

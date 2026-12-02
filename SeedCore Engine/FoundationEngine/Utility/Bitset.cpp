@@ -1,9 +1,6 @@
 #include <FoundationEngine/Utility/Bitset.h>
 #include <FoundationEngine/Math/Algorithm.h>
 
-#include <algorithm>
-#include <bit>
-
 namespace SeedCore
 {
 	Bitset::Bitset(Size bitCount)

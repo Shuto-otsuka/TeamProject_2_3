@@ -1,6 +1,7 @@
 #pragma once
 #include <SeedCore/ScScript.h>
 #include <SeedCore/ScComponent.h>
+#include <SeedCore/ScCoroutine.h>
 
 class GoalSystem :public SeedCore::SeedScript
 {
@@ -13,6 +14,9 @@ public:
 
 	SC_PAYLOAD_FIELD_EX("リトライ先シーン", Scene)
 	SeedCore::Uint32 retrySceneID_ = 0;
+
+	SC_PAYLOAD_FIELD_EX("ローディングシーン", Scene)
+	SeedCore::Uint32 loadingSceneID_ = 0;
 
 	SC_REFLECTION_CLAMPED_EX("範囲", 0.0f, 10000.0f)
 	float range_ = 1.0f;

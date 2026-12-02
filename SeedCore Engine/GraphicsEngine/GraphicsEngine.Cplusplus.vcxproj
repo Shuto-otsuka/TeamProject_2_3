@@ -303,6 +303,10 @@
     <ClInclude Include="PostProcess\Vignette\VignetteFeature.h" />
     <ClInclude Include="PostProcess\Vignette\VignetteShader.h" />
     <ClInclude Include="PostProcess\Vignette\VignetteStage.h" />
+    <ClInclude Include="PostProcess\Wiper\Wiper.h" />
+    <ClInclude Include="PostProcess\Wiper\WiperFeature.h" />
+    <ClInclude Include="PostProcess\Wiper\WiperShader.h" />
+    <ClInclude Include="PostProcess\Wiper\WiperStage.h" />
     <ClInclude Include="Preview\PreviewFeature.h" />
     <ClInclude Include="Preview\PreviewRequest.h" />
     <ClInclude Include="Preview\PreviewShader.h" />
@@ -581,6 +585,8 @@
     <ClCompile Include="PostProcess\Upscale\UpscaleStage.cpp" />
     <ClCompile Include="PostProcess\Vignette\VignetteFeature.cpp" />
     <ClCompile Include="PostProcess\Vignette\VignetteStage.cpp" />
+    <ClCompile Include="PostProcess\Wiper\WiperFeature.cpp" />
+    <ClCompile Include="PostProcess\Wiper\WiperStage.cpp" />
     <ClCompile Include="Prelude.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Develop|x64'">Create</PrecompiledHeader>
@@ -1503,6 +1509,23 @@
       <FileType>Document</FileType>
     </Text>
     <Text Include="Effect\Zephyr\Quad\ParticleQuadVS.hlsl">
+      <FileType>Document</FileType>
+    </Text>
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="PostProcess\Wiper\WiperCS.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Develop|x64'">Compute</ShaderType>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Develop|x64'">4.0</ShaderModel>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Develop|Win32'">Compute</ShaderType>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Develop|Win32'">4.0</ShaderModel>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Compute</ShaderType>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">4.0</ShaderModel>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Compute</ShaderType>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">4.0</ShaderModel>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Compute</ShaderType>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">4.0</ShaderModel>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Compute</ShaderType>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Release|x64'">4.0</ShaderModel>
       <FileType>Document</FileType>
     </Text>
   </ItemGroup>
