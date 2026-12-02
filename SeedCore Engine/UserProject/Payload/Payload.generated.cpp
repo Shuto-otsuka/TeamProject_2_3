@@ -7,6 +7,7 @@
 #include <UserProject/Script/DoorSystem.h>
 #include <UserProject/Script/FloorMoveSystem.h>
 #include <UserProject/Script/GoalSystem.h>
+#include <UserProject/Script/InfoController.h>
 #include <UserProject/Script/StopController.h>
 #include <UserProject/Script/SynchroMarkerController.h>
 
@@ -17,6 +18,7 @@ extern "C" int _force_payload_CostGaugeController = 0;
 extern "C" int _force_payload_DoorSystem = 0;
 extern "C" int _force_payload_FloorMoveSystem = 0;
 extern "C" int _force_payload_GoalSystem = 0;
+extern "C" int _force_payload_InfoController = 0;
 extern "C" int _force_payload_StopController = 0;
 extern "C" int _force_payload_SynchroMarkerController = 0;
 
@@ -152,6 +154,19 @@ namespace SeedCore
 			}
 		};
 		static Register_GoalSystem global_GoalSystem_register;
+
+		// ---- UserProject/Script/InfoController.h ----
+		struct Register_InfoController
+		{
+			Register_InfoController()
+			{
+				PayloadRegistry::Register(String("InfoController"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
+					InfoController& obj = *static_cast<InfoController*>(ptr);
+					outInfo.push_back({ String("一枚絵"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.picture) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Int, PayloadType::Texture });
+				});
+			}
+		};
+		static Register_InfoController global_InfoController_register;
 
 		// ---- UserProject/Script/StopController.h ----
 		struct Register_StopController

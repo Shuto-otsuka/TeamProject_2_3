@@ -44,7 +44,7 @@ private:
 
 	SeedCore::Vector3 smoothFocusPoint;
 
-	bool isCursorLock = true;
+	bool isCursorLock = false;
 
 	float pitch = 50.0f;
 	float yaw = 180.0f;

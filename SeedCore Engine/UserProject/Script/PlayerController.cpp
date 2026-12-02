@@ -634,13 +634,13 @@ void PlayerController::TurnFromDirection(float elapsedTime,const SeedCore::Vecto
 
 void PlayerController::UpdateInputShot(float elapsedTime)
 {
+    if (elapsedTime <= 0.0f)return;
+
     if (SeedCore::Input::MouseState(SeedCore::Input::MouseButton::Left, SeedCore::Input::OnPressed))
     {
         //発射キー押された瞬間にタイマーリセット
         shotReady = true;
         shotInputTimer = 0.0f;
-        //銃持ってるフラグをオンにする
-        hasGun = true;
         //チャージ音再生
         if(chargeAudio)chargeAudio->Play();
 
@@ -679,6 +679,18 @@ void PlayerController::UpdateInputShot(float elapsedTime)
         bulletOffset.z = SeedCore::Lerp(minBulletOffsetZ, maxBulletOffsetZ, shotChargeRate);//埋まり防止のため弾のサイズがでかいほどオフセットを空ける
         //プレイヤー姿勢、弾のローカルオフセットから弾のワールド位置を計算
         bulletPosition = SeedCore::Vector3::TransformPosition(bulletOffset, GetActor().WorldMatrix());
+
+        hasGun = true;
+        gunFinishTimer = 0.0f;
+    }
+    else
+    {
+        //銃を消すの待機
+        gunFinishTimer += elapsedTime;
+        if (gunFinishTimer >= gunFinishTime)
+        {
+            hasGun = false;
+        }
     }
 
     if (SeedCore::Input::MouseState(SeedCore::Input::MouseButton::Left, SeedCore::Input::OnReleased) && shotReady)
@@ -705,17 +717,6 @@ void PlayerController::UpdateInputShot(float elapsedTime)
 
     //アニメーションフラグ切り替え
     myAnimator->SetBool("IsCharge", shotReady);
-
-    if (isGunFinishWait)
-    {
-        //銃を消すの待機
-        gunFinishTimer += elapsedTime;
-        if (gunFinishTimer >= gunFinishTime)
-        {
-            hasGun = false;
-            isGunFinishWait = false;
-        }
-    }
 
     /*
     //弾のナビがなければ以下の処理を行わない
