@@ -61,6 +61,8 @@ private:
 
 	float waitTimer_ = 0.0f;
 
+	float nextStartProgress_ = 0.0f;
+
 	bool isMoveLock_ = false;
 
 	SeedCore::Actor circuitActor_;

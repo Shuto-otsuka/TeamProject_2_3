@@ -88,7 +88,7 @@ void StopController::OnInspectorGUI()
     ImGui::InputFloat("StopTime", &stopTime);
 }
 
-void StopController::Stop(float stopTime)
+void StopController::Stop(float stopTime,bool syncro)
 {
     if (!isStop)
     {
@@ -111,6 +111,8 @@ void StopController::Stop(float stopTime)
     //今当たった弾の方が長く残るのであれば止まる時間を更新
     this->stopTime = std::max(this->stopTime, stopTime);
 
+    if (!syncro)return;
+
     //連動するアクターも止める
     for (UINT32 linkActorID : linkActorIDs_)
     {
@@ -118,8 +120,7 @@ void StopController::Stop(float stopTime)
         if (!linkActor)continue;
         StopController* stopController = linkActor.GetComponent<StopController>();
         if (!stopController)continue;
-        if (stopController->IsStop())continue;
-        stopController->Stop(stopTime);
+        stopController->Stop(stopTime,false);
     }
 }
 
@@ -139,13 +140,14 @@ void StopController::Move()
     isStop = false;
     stopTime = 0.0f;
 
+    /*
     for (UINT32 linkActorID : linkActorIDs_)
     {
         SeedCore::Actor linkActor = GetWorld().GetActor(linkActorID);
         if (!linkActor)continue;
         StopController* stopController = linkActor.GetComponent<StopController>();
         if (!stopController)continue;
-        if (!stopController->IsStop())continue;
         stopController->Move();
     }
+    */
 }

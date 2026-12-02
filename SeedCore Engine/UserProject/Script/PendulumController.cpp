@@ -46,7 +46,7 @@ void PendulumController::OnFixedTick(float elapsedTime)
         rotateRate += rotateSpeed * elapsedTime;
         if (rotateRate >= 1.0f)
         {
-            rotateRate = 1.0f;
+            rotateRate -= rotateRate - 1.0f;
             isFowardRotate = false;
         }
     }
@@ -55,7 +55,7 @@ void PendulumController::OnFixedTick(float elapsedTime)
         rotateRate -= rotateSpeed * elapsedTime;
         if (rotateRate <= 0.0f)
         {
-            rotateRate = 0.0f;
+            rotateRate += 0.0f - rotateRate;
             isFowardRotate = true;
         }
     }
