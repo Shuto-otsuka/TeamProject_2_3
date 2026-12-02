@@ -107,6 +107,7 @@
     <ClCompile Include="String\StringKernel.cpp" />
     <ClCompile Include="String\StringView.cpp" />
     <ClCompile Include="Time\TimerView.cpp" />
+    <ClCompile Include="Utility\String.cpp" />
     <ClCompile Include="Utility\Widgets.cpp" />
     <ClCompile Include="World\Actor\Actor.cpp" />
     <ClCompile Include="World\Actor\ActorAccessor.cpp" />
@@ -218,8 +219,6 @@
     <ClCompile Include="Utility\Bitset.cpp">
     </ClCompile>
     <ClCompile Include="Utility\Delegate.cpp" />
-    <ClCompile Include="Utility\String.cpp">
-    </ClCompile>
     <ClCompile Include="Reflection\Reflection.generated.cpp" />
     <ClCompile Include="Payload\Payload.generated.cpp" />
     <ClInclude Include="Math\Vector\Color.h" />
@@ -263,11 +262,13 @@
     <ClInclude Include="Resource\Sharing\SharedScene.h" />
     <ClInclude Include="Resource\Sharing\SharingWorker.h" />
     <ClInclude Include="String\StringKernel.h" />
+    <ClInclude Include="String\StringLayout.h" />
     <ClInclude Include="String\StringView.h" />
     <ClInclude Include="Time\FrameTimer.h" />
     <ClInclude Include="Time\TimerView.h" />
     <ClInclude Include="Time\TotalTimer.h" />
     <ClInclude Include="Utility\Keyword.h" />
+    <ClInclude Include="Utility\String.h" />
     <ClInclude Include="Utility\Widgets.h" />
     <ClInclude Include="World\Actor\Actor.h" />
     <ClInclude Include="World\Actor\ActorAccessor.h" />
@@ -396,7 +397,6 @@
     <ClInclude Include="Utility\ResourcePtr.h" />
     <ClInclude Include="Utility\ResourceRef.h" />
     <ClInclude Include="Utility\StaticArray.h" />
-    <ClInclude Include="Utility\String.h" />
     <ClInclude Include="Utility\Types.h" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
