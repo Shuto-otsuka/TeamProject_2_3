@@ -10,6 +10,7 @@ class BombController :public SeedCore::SeedScript
 public:
 	void OnStart();
 	void OnTick(float elapsedTime);
+	void OnFixedTick(float elapsedTime);
 	void OnEditorTick(float elapsedTime);
 	void UpdateMoveTarget();
 

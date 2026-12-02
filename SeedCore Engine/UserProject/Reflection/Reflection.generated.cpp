@@ -18,6 +18,7 @@
 #include <UserProject/Script/FloorMoveSystem.h>
 #include <UserProject/Script/GoalSystem.h>
 #include <UserProject/Script/HintSystem.h>
+#include <UserProject/Script/InfoController.h>
 #include <UserProject/Script/LaserController.h>
 #include <UserProject/Script/LightSwitchSystem.h>
 #include <UserProject/Script/OrangeAreaController.h>
@@ -48,6 +49,7 @@ extern "C" int _force_reflection_FirstPersonCameraController = 0;
 extern "C" int _force_reflection_FloorMoveSystem = 0;
 extern "C" int _force_reflection_GoalSystem = 0;
 extern "C" int _force_reflection_HintSystem = 0;
+extern "C" int _force_reflection_InfoController = 0;
 extern "C" int _force_reflection_LaserController = 0;
 extern "C" int _force_reflection_LightSwitchSystem = 0;
 extern "C" int _force_reflection_OrangeAreaController = 0;
@@ -441,6 +443,23 @@ namespace SeedCore
 			}
 		};
 		static Register_HintSystem global_HintSystem_register;
+
+		// ---- UserProject/Script/InfoController.h ----
+		struct Register_InfoController
+		{
+			Register_InfoController()
+			{
+				ReflectionRegistry::Register(String("InfoController"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
+					InfoController& obj = *static_cast<InfoController*>(ptr);
+					outInfo.push_back({ String("枚数"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.pictureCount) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Int });
+					outInfo.push_back({ String("左右ボタンの動く速さ"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.buttonMoveSpeed) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("左右ボタンの動く振れ幅"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.buttonMoveLength) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("スタートボタンホバー時のサイズ"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.startButtonHoverSize) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("スタートボタンサイズ変更スピード"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.startButtonSizeChangeSpeed) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+				});
+			}
+		};
+		static Register_InfoController global_InfoController_register;
 
 		// ---- UserProject/Script/LaserController.h ----
 		struct Register_LaserController

@@ -163,7 +163,7 @@ void GoalSystem::OnTick(float elapsedTime)
 			}
 			else
 			{
-				SC_LOG_ERROR("ロードシーンがないよぅ泣");
+				SC_LOG_ERROR("ロードシーンがないよぅ!(^^)!泣");
 			}
 		}
 	}

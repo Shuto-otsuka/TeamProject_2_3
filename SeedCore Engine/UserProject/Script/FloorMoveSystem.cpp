@@ -159,6 +159,7 @@ void FloorMoveSystem::OnFixedTick(float elapsedTime)
 		progress_ += scalarSpeed_ * elapsedTime / sectionLength;
 		if (progress_ >= 1.0f)
 		{
+			nextStartProgress_ = progress_ - 1.0f;
 			progress_ = 1.0f;
 		}
 	}
@@ -174,7 +175,7 @@ void FloorMoveSystem::OnFixedTick(float elapsedTime)
 	{
 		// 現在位置のIndexを、到着予定位置のIndexだったものに変える
 		startIndex_ = arrivalIndex;
-		progress_ = 0.0f;
+		progress_ = nextStartProgress_;
 		switch (moveType_)
 		{
 		case MoveType::PingPong:

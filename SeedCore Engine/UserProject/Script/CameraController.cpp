@@ -17,9 +17,6 @@ void CameraController::OnStart()
     //回転初期化
     Rotate();
     isCursorLock = false;
-
-    //カーソル不可視化
-    SeedCore::Input::HideCursor();
 }
 
 void CameraController::OnTick(float elapsedTime)

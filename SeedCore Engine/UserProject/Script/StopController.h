@@ -15,7 +15,7 @@ public:
 	//このオブジェクトが今止まっているかを取得できる関数
 	bool IsStop() const { return isStop; }
 
-	void Stop(float stopTime);
+	void Stop(float stopTime,bool syncro = true);
 	void Move();
 
 	SC_REFLECTION_FIELD()

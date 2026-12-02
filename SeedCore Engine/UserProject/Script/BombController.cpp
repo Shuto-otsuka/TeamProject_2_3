@@ -110,7 +110,7 @@ void BombController::OnTick(float elapsedTime)
         {
             isBlocked = false;
         }
-       
+
 
         //障害物が前になければ回転
         if (!isBlocked)
@@ -130,7 +130,7 @@ void BombController::OnTick(float elapsedTime)
                 myRigid->MoveTo(targetPosition, quaternion, 0.01f);
             }
         }
-        
+
         if (change)
         {
             //方向転換
@@ -161,7 +161,7 @@ void BombController::OnTick(float elapsedTime)
 
         if (explosionTimer >= explosionInterval)
         {
-            explosionTimer = 0.0f;
+            explosionTimer = explosionTimer - explosionInterval;
 
             //爆発
             SeedCore::Physics* physics = GetActor().GetService<SeedCore::Physics>();
@@ -212,7 +212,7 @@ void BombController::OnTick(float elapsedTime)
 
             isBombCountAudioPlayed = false;
         }
-        
+
         //カメラが爆弾と真反対の方向向いてるもしくは距離が遠すぎたらテキストを表示しない
         SeedCore::Active* bombCountTimerActive = bombTimer.GetComponent<SeedCore::Active>();
         PlayerController* playerController = player.GetComponent<PlayerController>();
@@ -261,6 +261,11 @@ void BombController::OnTick(float elapsedTime)
         //爆発範囲のデバッグ描画
         GetActor().GetService<SeedCore::DebugDraw>()->Sphere(GetActor().WorldMatrix().Translation(), explosionRadius, SeedCore::Color(1.0f, 0.0f, 0.0f, 0.5f));
     }
+}
+
+void BombController::OnFixedTick(float elapsedTime)
+{
+    
 }
 
 void BombController::OnEditorTick(float elapsedTime)

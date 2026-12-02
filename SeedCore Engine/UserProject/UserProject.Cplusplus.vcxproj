@@ -54,6 +54,7 @@
     </ClCompile>
     <ClCompile Include="Reflection\Reflection.generated.cpp" />
     <ClCompile Include="Script\AreaUIController.cpp" />
+    <ClCompile Include="Script\InfoController.cpp" />
     <ClCompile Include="Script\SynchroMarkerController.cpp" />
     <ClCompile Include="Script\TitleChapterChangeSystem.cpp" />
     <ClCompile Include="Script\WiperController.cpp" />
@@ -93,6 +94,7 @@
   <ItemGroup>
     <ClInclude Include="EntryPoint\EntryGame.h" />
     <ClInclude Include="Script\AreaUIController.h" />
+    <ClInclude Include="Script\InfoController.h" />
     <ClInclude Include="Script\SynchroMarkerController.h" />
     <ClInclude Include="Script\TitleChapterChangeSystem.h" />
     <ClInclude Include="Script\WiperController.h" />
