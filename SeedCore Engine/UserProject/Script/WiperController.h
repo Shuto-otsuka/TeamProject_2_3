@@ -8,7 +8,13 @@ class WiperController :public SeedCore::SeedScript
 public:
 	void OnStart();
 
+	void OnDetach();
+
 private:
 	SeedCore::Coroutine Play();
+
+	SeedCore::DelegateHandle handle_;
+
+	bool loaded_ = false;
 };
 REGISTER_COMPONENT(WiperController);

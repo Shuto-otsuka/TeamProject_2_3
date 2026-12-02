@@ -8,13 +8,17 @@ using namespace SeedCore;
 
 void WiperController::OnStart()
 {
+	handle_ = Scene::BindLoaded([this](const String&) { loaded_ = true; });
 	Play();
+}
+
+void WiperController::OnDetach()
+{
+	Scene::UnbindLoaded(handle_);
 }
 
 Coroutine WiperController::Play()
 {
-	String previous = Scene::CurrentName();
-
 	float progress = 0.0f;
 	while (progress < 1.0f)
 	{
@@ -27,7 +31,7 @@ Coroutine WiperController::Play()
 		SC_COROUTINE(Coroutine::WaitForFrames(1));
 	}
 
-	while (Scene::CurrentName() == previous)
+	while (!loaded_)
 	{
 		SC_COROUTINE(Coroutine::WaitForFrames(1));
 	}
