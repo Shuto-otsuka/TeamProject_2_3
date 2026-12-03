@@ -48,6 +48,12 @@ void BombController::OnStart()
 
 void BombController::OnTick(float elapsedTime)
 {
+    myRigid = GetActor().GetComponent<SeedCore::Rigidbody>();
+    rotation = GetActor().GetComponent<SeedCore::Rotation>();
+    linearVelocity = GetActor().GetComponent<SeedCore::LinearVelocity>();
+    angularVelocity = GetActor().GetComponent<SeedCore::AngularVelocity>();
+    stopController = GetActor().GetComponent<StopController>();
+
     bombTimerText = bombTimer.GetComponent<SeedCore::Text>();
     bombTimerPosition = bombTimer.GetComponent<SeedCore::Position>();
 

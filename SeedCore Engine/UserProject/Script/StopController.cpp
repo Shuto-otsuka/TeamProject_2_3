@@ -20,9 +20,9 @@ void StopController::OnStart()
 
 void StopController::OnTick(float elapsedTime)
 {
-    if (!isStop)return;
-
     position = GetActor().GetComponent<SeedCore::Position>();
+
+    if (!isStop)return;
 
     if (stopTimer)
     {
