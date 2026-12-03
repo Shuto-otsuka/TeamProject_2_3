@@ -70,7 +70,9 @@ namespace SeedCore
 				{
 					if (void* data = sparseSets_.Data(target, id))
 					{
-						id->hooks_->upcast_(data)->DispatchDestroy();
+						ComponentBehaviour* behaviour = id->hooks_->upcast_(data);
+						behaviour->DispatchDestroy();
+						behaviour->DispatchDetach();
 					}
 				}
 

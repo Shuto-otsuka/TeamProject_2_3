@@ -2,6 +2,7 @@
 
 #include <SeedCore/ScComponent.h>
 #include <SeedCore/ScScene.h>
+#include <SeedCore/ScLog.h>
 
 using namespace SeedCore;
 
@@ -13,6 +14,7 @@ void ChanceToUtanByRandom::OnStart()
 
 	if (dist(gen) == 1)
 	{
+		SC_LOG_NOTICE("うーたん！！！！");
 		World& world = GetWorld();
 		Actor environment = GetWorld().GetActor("Environment");
 		SkyLight* skyLight = environment.GetComponent<SkyLight>();

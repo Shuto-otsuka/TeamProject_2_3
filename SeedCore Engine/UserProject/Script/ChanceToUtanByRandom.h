@@ -1,7 +1,7 @@
 #pragma once
 #include <SeedCore/ScScript.h>
 
-class ChanceToUtanByRandom :SeedCore::SeedScript
+class ChanceToUtanByRandom :public SeedCore::SeedScript
 {
 public:
 	void OnStart();
