@@ -12,7 +12,7 @@ void WiperController::OnStart()
 	Play();
 }
 
-void WiperController::OnDetach()
+void WiperController::OnDestroy()
 {
 	Scene::UnbindLoaded(handle_);
 }

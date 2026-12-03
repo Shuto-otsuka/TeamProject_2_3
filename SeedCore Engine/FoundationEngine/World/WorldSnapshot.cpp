@@ -88,7 +88,9 @@ namespace SeedCore
 			{
 				if (void* data = world.GetComponent(entity, id))
 				{
-					id->hooks_->upcast_(data)->DispatchDestroy();
+					ComponentBehaviour* behaviour = id->hooks_->upcast_(data);
+					behaviour->DispatchDestroy();
+					behaviour->DispatchDetach();
 				}
 			}
 

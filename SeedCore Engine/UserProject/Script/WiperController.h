@@ -8,7 +8,7 @@ class WiperController :public SeedCore::SeedScript
 public:
 	void OnStart();
 
-	void OnDetach();
+	void OnDestroy();
 
 private:
 	SeedCore::Coroutine Play();

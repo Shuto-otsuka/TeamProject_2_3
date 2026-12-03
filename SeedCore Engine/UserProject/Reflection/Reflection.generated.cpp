@@ -241,8 +241,17 @@ namespace SeedCore
 					ChanceToUtanByRandom& obj = *static_cast<ChanceToUtanByRandom*>(ptr);
 					{
 						FieldInfo fi;
-						fi.name_ = String("確率の分母");
-						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.denominator_) - reinterpret_cast<const Byte*>(&obj));
+						fi.name_ = String("空の確率の分母");
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.denominatorSky_) - reinterpret_cast<const Byte*>(&obj));
+						fi.type_ = AttributeType::Int;
+						fi.clampMin_ = 2;
+						fi.clampMax_ = 8192;
+						outInfo.push_back(std::move(fi));
+					}
+					{
+						FieldInfo fi;
+						fi.name_ = String("プレイヤーの確率の分母");
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.denominatorPlayer_) - reinterpret_cast<const Byte*>(&obj));
 						fi.type_ = AttributeType::Int;
 						fi.clampMin_ = 2;
 						fi.clampMax_ = 8192;
