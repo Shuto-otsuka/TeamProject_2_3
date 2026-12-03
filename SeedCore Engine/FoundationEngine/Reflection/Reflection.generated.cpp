@@ -67,7 +67,6 @@
 #include <PhysicsEngine/Joint/SpringJoint.h>
 #include <PhysicsEngine/Rigidbody/Rigidbody.h>
 #include <PhysicsEngine/Softbody/Softbody.h>
-#include <Runtime/enc_temp_folder/821c63ce40e6c1bdc7e81cbb2663fb3/CostGaugeController.h>
 
 extern "C" int _force_reflection_AudioListener = 0;
 extern "C" int _force_reflection_AudioSource = 0;
@@ -180,7 +179,6 @@ extern "C" int _force_reflection_SliderJoint = 0;
 extern "C" int _force_reflection_SpringJoint = 0;
 extern "C" int _force_reflection_Rigidbody = 0;
 extern "C" int _force_reflection_Softbody = 0;
-extern "C" int _force_reflection_CostGaugeController = 0;
 
 namespace SeedCore
 {
@@ -6071,23 +6069,6 @@ namespace SeedCore
 			}
 		};
 		static Register_Softbody global_Softbody_register;
-
-		// ---- Runtime/enc_temp_folder/821c63ce40e6c1bdc7e81cbb2663fb3/CostGaugeController.h ----
-		struct Register_CostGaugeController
-		{
-			Register_CostGaugeController()
-			{
-				ReflectionRegistry::Register(String("CostGaugeController"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
-					CostGaugeController& obj = *static_cast<CostGaugeController*>(ptr);
-					outInfo.push_back({ String("posXMin"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.posXMin) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
-					outInfo.push_back({ String("posXMax"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.posXMax) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
-					outInfo.push_back({ String("sizeXMin"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.sizeXMin) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
-					outInfo.push_back({ String("sizeXMax"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.sizeXMax) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
-					outInfo.push_back({ String("gaugeMoveSpeed"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.gaugeMoveSpeed) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
-				});
-			}
-		};
-		static Register_CostGaugeController global_CostGaugeController_register;
 
 		struct RegisterEnum_AmbientOcclusionTechnique
 		{

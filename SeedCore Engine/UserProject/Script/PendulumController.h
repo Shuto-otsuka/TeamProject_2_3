@@ -32,5 +32,8 @@ private:
 
 	SeedCore::Quaternion startQuaternion;
 	SeedCore::Quaternion endQuaternion;
+
+	SeedCore::Uint32 defaultMaterial_;
+	SeedCore::Uint32 stopMaterial_;
 };
 REGISTER_COMPONENT(PendulumController);

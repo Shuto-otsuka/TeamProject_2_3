@@ -58,5 +58,8 @@ private:
 	SeedCore::AudioSource* explosionAudio;
 	SeedCore::AudioSource* bombCountAudio;
 	StopController* stopController;
+
+	SeedCore::Uint32 defaultMaterial_;
+	SeedCore::Uint32 stopMaterial_;
 };
 REGISTER_COMPONENT(BombController);

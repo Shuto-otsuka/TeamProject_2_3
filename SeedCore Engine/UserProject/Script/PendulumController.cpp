@@ -1,6 +1,7 @@
 #include "UserProject/Script/PendulumController.h"
 #include"UserProject/Script/StopController.h"
 #include<SeedCore/ScLog.h>
+#include<SeedCore/ScScene.h>
 
 void PendulumController::OnStart()
 {
@@ -20,11 +21,17 @@ void PendulumController::OnStart()
     SeedCore::Vector3 worldAxis = SeedCore::Vector3::TransformPosition(localAxis, worldMat);//ローカル軸をワールド軸に変換
     float targetAngleRadian = SeedCore::Pi<SeedCore::Float>::ToRadian * targetAngle;
     SeedCore::Quaternion rotateQuaternion = SeedCore::Quaternion::CreateFromAxisAngle(worldAxis, targetAngleRadian);//90度回転
+
+    SeedCore::Material* material = GetActor().GetComponent<SeedCore::Material>();
+    defaultMaterial_ = material->materialIDs_.at(0);
+    stopMaterial_ = SeedCore::Scene::AssetID("pendulum_pink_Stop_M.material");
     endQuaternion = startQuaternion * rotateQuaternion;
 }
 
 void PendulumController::OnFixedTick(float elapsedTime)
 {
+    SeedCore::Material* material = GetActor().GetComponent<SeedCore::Material>();
+
     //弾によってギミック停止中であれば終了
     if (myStopController->IsStop())
     {
@@ -37,7 +44,14 @@ void PendulumController::OnFixedTick(float elapsedTime)
         angularVelocity->x_ = 0.0f;
         angularVelocity->y_ = 0.0f;
         angularVelocity->z_ = 0.0f;
+
+        material->Set(stopMaterial_, "pendulum_pink_M");
+
         return;
+    }
+    else
+    {
+        material->Set(defaultMaterial_, "pendulum_pink_M");
     }
 
     //回転率を計算

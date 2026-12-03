@@ -4,6 +4,7 @@
 
 #include <SeedCore/ScDebug.h>
 #include <SeedCore/ScLog.h>
+#include <SeedCore/ScScene.h>
 
 using namespace SeedCore;
 
@@ -53,10 +54,26 @@ void FloorMoveSystem::OnStart()
 			SC_LOG_WARNING("[{}] 起動元回路 ID{} のアクターが見つかりません。無効なActorです。配線は有効ですか？", name ? name->name_.c_str() : "名前なし", circuitActorID_);
 		}
 	}
+
+	SeedCore::Material* material = GetActor().GetComponent<SeedCore::Material>();
+	defaultMaterial_ = material->materialIDs_.at(0);
+	stopMaterial_ = SeedCore::Scene::AssetID("cube_half_M_Stop.material");
 }
 
 void FloorMoveSystem::OnFixedTick(float elapsedTime)
 {
+	SeedCore::Material* material = GetActor().GetComponent<SeedCore::Material>();
+
+	//止められたときにマテリアル変更
+	if (stopController_ && stopController_->IsStop())
+	{
+		material->Set(stopMaterial_, "cube_half_pink_M");
+	}
+	else
+	{
+		material->Set(defaultMaterial_, "cube_half_pink_M");
+	}
+
 	// ロックフラグが立ってるならここで処理は終了
 	if (isMoveLock_)
 	{
@@ -175,10 +192,10 @@ void FloorMoveSystem::OnFixedTick(float elapsedTime)
 	{
 		// 現在位置のIndexを、到着予定位置のIndexだったものに変える
 		startIndex_ = arrivalIndex;
-		progress_ = nextStartProgress_;
 		switch (moveType_)
 		{
 		case MoveType::PingPong:
+			progress_ = nextStartProgress_;
 			// 現在位置が終端か、一番初めの位置なら向きを反転
 			if ((startIndex_ == static_cast<int>(localPositions_.size()) - 1) || startIndex_ == 0)
 			{
@@ -188,6 +205,7 @@ void FloorMoveSystem::OnFixedTick(float elapsedTime)
 			}
 			break;
 		case MoveType::Repeat:
+			progress_ = 0.0f;
 			// 現在位置が終端なら、一番初めの位置に戻す
 			if (startIndex_ == static_cast<int>(localPositions_.size()) - 1)
 			{
@@ -196,6 +214,7 @@ void FloorMoveSystem::OnFixedTick(float elapsedTime)
 			}
 			break;
 		case MoveType::Circuit:
+			progress_ = 0.0f;
 			// なにもなし
 			break;
 		}
