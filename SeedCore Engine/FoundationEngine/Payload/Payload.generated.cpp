@@ -34,6 +34,7 @@
 #include <PhysicsEngine/Joint/HingeJoint.h>
 #include <PhysicsEngine/Joint/SliderJoint.h>
 #include <PhysicsEngine/Joint/SpringJoint.h>
+#include <Runtime/enc_temp_folder/821c63ce40e6c1bdc7e81cbb2663fb3/CostGaugeController.h>
 
 extern "C" int _force_payload_AudioSource = 0;
 extern "C" int _force_payload_Spawner = 0;
@@ -69,6 +70,7 @@ extern "C" int _force_payload_FixedJoint = 0;
 extern "C" int _force_payload_HingeJoint = 0;
 extern "C" int _force_payload_SliderJoint = 0;
 extern "C" int _force_payload_SpringJoint = 0;
+extern "C" int _force_payload_CostGaugeController = 0;
 
 namespace SeedCore
 {
@@ -591,6 +593,20 @@ namespace SeedCore
 			}
 		};
 		static Register_SpringJoint global_SpringJoint_register;
+
+		// ---- Runtime/enc_temp_folder/821c63ce40e6c1bdc7e81cbb2663fb3/CostGaugeController.h ----
+		struct Register_CostGaugeController
+		{
+			Register_CostGaugeController()
+			{
+				PayloadRegistry::Register(String("CostGaugeController"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
+					CostGaugeController& obj = *static_cast<CostGaugeController*>(ptr);
+					outInfo.push_back({ String("costGaugeAddSprite"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.costGaugeAddSprite) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Int, PayloadType::Texture });
+					outInfo.push_back({ String("costGaugeOverSprite"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.costGaugeOverSprite) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Int, PayloadType::Texture });
+				});
+			}
+		};
+		static Register_CostGaugeController global_CostGaugeController_register;
 
 	}
 }
