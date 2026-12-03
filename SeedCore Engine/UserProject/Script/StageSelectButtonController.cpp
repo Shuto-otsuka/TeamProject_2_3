@@ -38,7 +38,7 @@ void StageSelectButtonController::OnTick(float elapsedTime)
             std::string stageName = "Stage" + stageNumStr + ".scene";
 
             //シーン遷移
-            SeedCore::Scene::Change(stageName);
+            SeedCore::Scene::Change(stageName,"Loading.scene",0.6f,0.6f);
         }
 
     }
