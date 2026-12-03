@@ -9,6 +9,7 @@
 #include <UserProject/Script/BulletController.h>
 #include <UserProject/Script/BulletNaviController.h>
 #include <UserProject/Script/CameraController.h>
+#include <UserProject/Script/ChanceToUtanByRandom.h>
 #include <UserProject/Script/ChargeGaugeController.h>
 #include <UserProject/Script/CheckPointAreaController.h>
 #include <UserProject/Script/CircuitSystem.h>
@@ -40,6 +41,7 @@ extern "C" int _force_reflection_BombExplosionController = 0;
 extern "C" int _force_reflection_BulletController = 0;
 extern "C" int _force_reflection_BulletNaviController = 0;
 extern "C" int _force_reflection_CameraController = 0;
+extern "C" int _force_reflection_ChanceToUtanByRandom = 0;
 extern "C" int _force_reflection_ChargeGaugeController = 0;
 extern "C" int _force_reflection_CheckPointAreaController = 0;
 extern "C" int _force_reflection_CircuitSystem = 0;
@@ -229,6 +231,27 @@ namespace SeedCore
 			}
 		};
 		static Register_CameraController global_CameraController_register;
+
+		// ---- UserProject/Script/ChanceToUtanByRandom.h ----
+		struct Register_ChanceToUtanByRandom
+		{
+			Register_ChanceToUtanByRandom()
+			{
+				ReflectionRegistry::Register(String("ChanceToUtanByRandom"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
+					ChanceToUtanByRandom& obj = *static_cast<ChanceToUtanByRandom*>(ptr);
+					{
+						FieldInfo fi;
+						fi.name_ = String("確率の分母");
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.denominator_) - reinterpret_cast<const Byte*>(&obj));
+						fi.type_ = AttributeType::Int;
+						fi.clampMin_ = 2;
+						fi.clampMax_ = 8192;
+						outInfo.push_back(std::move(fi));
+					}
+				});
+			}
+		};
+		static Register_ChanceToUtanByRandom global_ChanceToUtanByRandom_register;
 
 		// ---- UserProject/Script/ChargeGaugeController.h ----
 		struct Register_ChargeGaugeController
