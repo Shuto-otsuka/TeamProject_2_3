@@ -14,7 +14,6 @@ void ChanceToUtanByRandom::OnStart()
 	if (dist1(gen1) == 1)
 	{
 		SC_LOG_NOTICE("うーたん！！！！");
-		World& world = GetWorld();
 		Actor environment = GetWorld().GetActor("Environment");
 		SkyLight* skyLight = environment.GetComponent<SkyLight>();
 		if (skyLight)
@@ -30,7 +29,6 @@ void ChanceToUtanByRandom::OnStart()
 	if (dist1(gen1) == 1)
 	{
 		SC_LOG_NOTICE("うーたんPlayer！！！！");
-		World& world = GetWorld();
 		Actor player = GetWorld().GetActor("Player");
 		Material* material = player.GetComponent<Material>();
 		if (material)
