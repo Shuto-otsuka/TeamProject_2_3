@@ -125,9 +125,9 @@ namespace SeedCore
 				instance.height_ = view.displaySize_.y;
 				output = RenderGraphMemory::Create(device_, resource, instance);
 
-				StaticArray<Float, 4> clear = { 0.0f, 0.0f, 0.0f, 0.0f };
+				Color clear = Color::Clear;
 				cmdList.Barrier(output.resource_.Get(), D3D12_RESOURCE_STATE_COMMON, D3D12_RESOURCE_STATE_RENDER_TARGET);
-				cmdList.Get()->ClearRenderTargetView(device_.RenderTargetHeap().CPUHandle(output.renderTargetView_), clear.data(), 0, nullptr);
+				cmdList.Get()->ClearRenderTargetView(device_.RenderTargetHeap().CPUHandle(output.renderTargetView_), &clear.r, 0, nullptr);
 				cmdList.Barrier(output.resource_.Get(), D3D12_RESOURCE_STATE_RENDER_TARGET, D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE);
 				output.state_ = D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE;
 			}

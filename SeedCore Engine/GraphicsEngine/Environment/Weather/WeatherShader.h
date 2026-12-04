@@ -26,11 +26,11 @@ namespace SeedCore
 
 	struct WeatherParticleStructuredBuffer
 	{
-		Vector3 position_ = { 0.0f, 0.0f, 0.0f };
+		Vector3 position_ = Vector3::Zero;
 
 		Float life_ = 0.0f;
 
-		Vector3 velocity_ = { 0.0f, 0.0f, 0.0f };
+		Vector3 velocity_ = Vector3::Zero;
 
 		Float seed_ = 0.0f;
 	};
@@ -38,7 +38,7 @@ namespace SeedCore
 
 	struct WeatherEmitterConstantBuffer
 	{
-		Vector3 wind_ = { 0.0f, 0.0f, 0.0f };
+		Vector3 wind_ = Vector3::Zero;
 
 		Uint rainCapacity_ = 0;
 
@@ -58,7 +58,7 @@ namespace SeedCore
 
 		Uint snowCount_ = 0;
 
-		Vector3 rainColor_ = { 0.0f, 0.0f, 0.0f };
+		Vector3 rainColor_ = Vector3::Zero;
 
 		Float snowFallSpeed_ = 0.0f;
 
@@ -70,7 +70,7 @@ namespace SeedCore
 
 		Float snowVolumeRadius_ = 0.0f;
 
-		Vector3 snowColor_ = { 0.0f, 0.0f, 0.0f };
+		Vector3 snowColor_ = Vector3::Zero;
 
 		Float snowVolumeHeight_ = 0.0f;
 	};

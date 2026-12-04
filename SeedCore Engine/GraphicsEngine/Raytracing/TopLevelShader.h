@@ -17,9 +17,9 @@ namespace SeedCore
 
 		Uint topLevelHitStructuredBufferPadding0_ = 0;
 
-		Vector2 texcoordMin_ = { 0.0f, 0.0f };
+		Vector2 texcoordMin_ = Vector2::Zero;
 
-		Vector2 texcoordExtent_ = { 0.0f, 0.0f };
+		Vector2 texcoordExtent_ = Vector2::Zero;
 
 		Uint topLevelHitStructuredBufferPadding1_ = 0;
 

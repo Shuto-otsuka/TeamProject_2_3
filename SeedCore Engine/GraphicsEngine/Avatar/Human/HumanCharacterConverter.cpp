@@ -134,7 +134,7 @@ namespace SeedCore
 			tinygltf::Node& boneNode = outModel.nodes.emplace_back();
 			boneNode.name = boneIndex < boneNames.size() ? std::string(boneNames[boneIndex]) : ("bone_" + std::to_string(boneIndex));
 
-			Vector3 parentHead = bone.parentIndex_ >= 0 ? mirroredJointHeads[bone.parentIndex_] : Vector3(0.0f, 0.0f, 0.0f);
+			Vector3 parentHead = bone.parentIndex_ >= 0 ? mirroredJointHeads[bone.parentIndex_] : Vector3::Zero;
 			Vector3 localTranslation = mirroredJointHeads[boneIndex] - parentHead;
 			boneNode.translation = { localTranslation.x, localTranslation.y, localTranslation.z };
 

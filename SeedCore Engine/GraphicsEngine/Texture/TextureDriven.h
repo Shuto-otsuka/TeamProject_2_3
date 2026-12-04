@@ -21,19 +21,19 @@ namespace SeedCore
 	{
 		Matrix world_;
 
-		Color color_ = { 1.0f, 1.0f, 1.0f, 1.0f };
+		Color color_ = Color::White;
 
-		Color outlineColor_ = { 0.0f, 0.0f, 0.0f, 0.0f };
+		Color outlineColor_ = Color::Clear;
 
-		Color glowColor_ = { 0.0f, 0.0f, 0.0f, 0.0f };
+		Color glowColor_ = Color::Clear;
 
-		Color shadowColor_ = { 0.0f, 0.0f, 0.0f, 0.0f };
+		Color shadowColor_ = Color::Clear;
 
-		Vector2 unitRange_ = { 0.0f, 0.0f };
+		Vector2 unitRange_ = Vector2::Zero;
 		Float outlineWidth_ = 0.0f;
 		Float glowPower_ = 0.0f;
 
-		Vector2 scrollDirection_ = { 0.0f, 0.0f };
+		Vector2 scrollDirection_ = Vector2::Zero;
 		Float scrollSpeed_ = 0.0f;
 		Uint textureIndex_ = SC_INVALID;
 
@@ -52,11 +52,11 @@ namespace SeedCore
 
 	struct TextureQuadStructuredBuffer
 	{
-		Vector2 rectMin_ = { 0.0f, 0.0f };
-		Vector2 rectSize_ = { 0.0f, 0.0f };
+		Vector2 rectMin_ = Vector2::Zero;
+		Vector2 rectSize_ = Vector2::Zero;
 
-		Vector2 uvMin_ = { 0.0f, 0.0f };
-		Vector2 uvMax_ = { 1.0f, 1.0f };
+		Vector2 uvMin_ = Vector2::Zero;
+		Vector2 uvMax_ = Vector2::One;
 
 		Uint unit_ = SC_INVALID;
 		Uint flags_ = 0;

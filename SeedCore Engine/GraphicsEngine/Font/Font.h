@@ -9,8 +9,8 @@ namespace SeedCore
 	{
 		Uint32 glyphIndex_ = 0;
 		Uint32 cluster_ = 0;
-		Vector2 advance_ = { 0.0f, 0.0f };
-		Vector2 offset_ = { 0.0f, 0.0f };
+		Vector2 advance_ = Vector2::Zero;
+		Vector2 offset_ = Vector2::Zero;
 	};
 
 	struct GlyphAtlasEntry

@@ -95,10 +95,10 @@ namespace SeedCore
 			meta.Read(std::filesystem::path(asset->fullpath_.c_str()));
 		}
 		editConvention_ = meta.axisConvention_;
-		baseTransformPosition_ = Vector3(0.0f, 0.0f, 0.0f);
-		baseTransformRotation_ = Vector3(0.0f, 0.0f, 0.0f);
-		baseTransformScale_ = Vector3(1.0f, 1.0f, 1.0f);
-		baseTransformPivot_ = Vector3(0.0f, 0.0f, 0.0f);
+		baseTransformPosition_ = Vector3::Zero;
+		baseTransformRotation_ = Vector3::Zero;
+		baseTransformScale_ = Vector3::One;
+		baseTransformPivot_ = Vector3::Zero;
 	}
 
 	void ModelTransformPanel::Draw()
@@ -451,10 +451,10 @@ namespace SeedCore
 		meta.modelTransform_ = meta.modelTransform_ * appliedTransform;
 		meta.Write(path);
 
-		baseTransformPosition_ = Vector3(0.0f, 0.0f, 0.0f);
-		baseTransformRotation_ = Vector3(0.0f, 0.0f, 0.0f);
-		baseTransformScale_ = Vector3(1.0f, 1.0f, 1.0f);
-		baseTransformPivot_ = Vector3(0.0f, 0.0f, 0.0f);
+		baseTransformPosition_ = Vector3::Zero;
+		baseTransformRotation_ = Vector3::Zero;
+		baseTransformScale_ = Vector3::One;
+		baseTransformPivot_ = Vector3::Zero;
 
 		modelResource->Unload(assetId);
 		modelResource->Load(*context_.world_.resource_, assetId);

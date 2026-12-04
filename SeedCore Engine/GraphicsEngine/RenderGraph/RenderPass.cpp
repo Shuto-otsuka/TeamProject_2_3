@@ -94,10 +94,10 @@ namespace SeedCore
 
 	void RenderPass::ClearTarget(const RenderResource& resource)
 	{
-		ClearTarget(resource, { 0.0f, 0.0f, 0.0f, 0.0f });
+		ClearTarget(resource, Color::Clear);
 	}
 
-	void RenderPass::ClearTarget(const RenderResource& resource, const StaticArray<Float, 4>& color)
+	void RenderPass::ClearTarget(const RenderResource& resource, const Color& color)
 	{
 		const RenderGraphPass& pass = graph_.passes_[pass_];
 		const RenderGraphStage& stage = graph_.stages_[pass.stage_];
@@ -113,7 +113,7 @@ namespace SeedCore
 			{
 				return;
 			}
-			cmdList_.Get()->ClearRenderTargetView(graph_.device_.RenderTargetHeap().CPUHandle(memory->renderTargetView_), color.data(), 0, nullptr);
+			cmdList_.Get()->ClearRenderTargetView(graph_.device_.RenderTargetHeap().CPUHandle(memory->renderTargetView_), &color.r, 0, nullptr);
 			return;
 		}
 		SC_LOG_ERROR("RenderPass: {} は {} を Target で宣言していません", stage.stageName_.c_str(), resource.ResourceName());

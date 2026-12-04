@@ -48,7 +48,7 @@ void CameraController::LookPlayer()
     float yawRad = SeedCore::ToRadians(yaw + 180.0f);
     SeedCore::Matrix rotationMatrix = SeedCore::Matrix::CreateFromEuler(SeedCore::Vector3(pitchRad, yawRad, 0.0f));
     //後ろ方向をかけることで注視点からのオフセットを算出
-    SeedCore::Vector3 offset = SeedCore::Vector3::TransformDirection({ 0.0f,0.0f,-distance }, rotationMatrix);
+    SeedCore::Vector3 offset = SeedCore::Vector3::TransformDirection(SeedCore::Vector3(0.0f, 0.0f, -distance), rotationMatrix);
     //ポジションを確定
     SeedCore::Vector3 p = smoothFocusPoint + offset;
     SeedCore::Transform::Vector(*position, p);

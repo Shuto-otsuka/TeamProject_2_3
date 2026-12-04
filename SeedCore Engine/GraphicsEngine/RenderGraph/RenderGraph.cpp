@@ -1070,9 +1070,9 @@ namespace SeedCore
 				continue;
 			}
 			Float value = *entry.fallback_ == RenderFallback::One ? 1.0f : 0.0f;
-			StaticArray<Float, 4> color = { value,value,value,1.0f };
+			Color color = Color(value, value, value, 1.0f);
 			direct.Barrier(fallback.resource_.Get(), D3D12_RESOURCE_STATE_COMMON, D3D12_RESOURCE_STATE_RENDER_TARGET);
-			direct.Get()->ClearRenderTargetView(device_.RenderTargetHeap().CPUHandle(fallback.renderTargetView_), color.data(), 0, nullptr);
+			direct.Get()->ClearRenderTargetView(device_.RenderTargetHeap().CPUHandle(fallback.renderTargetView_), &color.r, 0, nullptr);
 			direct.Barrier(fallback.resource_.Get(), D3D12_RESOURCE_STATE_RENDER_TARGET, D3D12_RESOURCE_STATE_ALL_SHADER_RESOURCE);
 			fallback.state_ = D3D12_RESOURCE_STATE_ALL_SHADER_RESOURCE;
 		}

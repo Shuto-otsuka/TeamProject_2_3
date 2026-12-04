@@ -19,9 +19,9 @@ namespace SeedCore
 
 		Uint meshletCount_ = 0;
 
-		Vector2 texcoordMin_ = { 0.0f, 0.0f };
+		Vector2 texcoordMin_ = Vector2::Zero;
 
-		Vector2 texcoordExtent_ = { 1.0f, 1.0f };
+		Vector2 texcoordExtent_ = Vector2::One;
 
 		Uint indexBufferIndex_ = SC_INVALID;
 
@@ -91,13 +91,13 @@ namespace SeedCore
 
 	struct PrimitiveWireframeStructuredBuffer
 	{
-		Vector3 position_ = { 0.0f, 0.0f, 0.0f };
+		Vector3 position_ = Vector3::Zero;
 
 		Quaternion rotation_ = Quaternion::Identity;
 
-		Vector3 dimensions_ = { 0.0f, 0.0f, 0.0f };
+		Vector3 dimensions_ = Vector3::Zero;
 
-		Color color_ = { 1.0f, 1.0f, 1.0f, 1.0f };
+		Color color_ = Color::White;
 
 		Uint32 shapeKind_ = 0;
 

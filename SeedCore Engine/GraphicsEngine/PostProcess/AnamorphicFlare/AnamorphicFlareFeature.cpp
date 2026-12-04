@@ -34,7 +34,7 @@ namespace SeedCore
 				constants_.intensity_ = postProcess.anamorphicFlare_.intensity_;
 				constants_.streakLength_ = postProcess.anamorphicFlare_.streakLength_;
 				constants_.attenuation_ = postProcess.anamorphicFlare_.attenuation_;
-				constants_.tint_ = { postProcess.anamorphicFlare_.tint_.r, postProcess.anamorphicFlare_.tint_.g, postProcess.anamorphicFlare_.tint_.b, postProcess.anamorphicFlare_.tint_.a };
+				constants_.tint_ = postProcess.anamorphicFlare_.tint_;
 			});
 	}
 

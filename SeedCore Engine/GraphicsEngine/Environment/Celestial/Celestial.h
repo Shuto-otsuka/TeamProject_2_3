@@ -10,11 +10,11 @@ namespace SeedCore
 
 		SC_REFLECTION_FIELD_CONDITION(enable_)
 		SC_REFLECTION_FIELD_EX("地平線の色")
-		Color horizonColor_ = { 1.0f, 0.55f, 0.25f, 1.0f };
+		Color horizonColor_ = Color(1.0f, 0.55f, 0.25f, 1.0f);
 
 		SC_REFLECTION_FIELD_CONDITION(enable_)
 		SC_REFLECTION_FIELD_EX("天頂の色")
-		Color zenithColor_ = { 1.0f, 0.98f, 0.92f, 1.0f };
+		Color zenithColor_ = Color(1.0f, 0.98f, 0.92f, 1.0f);
 
 		SC_REFLECTION_FIELD_CONDITION(enable_)
 		SC_REFLECTION_CLAMPED_EX("最大の強さ", 0.0f, 20.0f)
@@ -36,7 +36,7 @@ namespace SeedCore
 
 		SC_REFLECTION_FIELD_CONDITION(enable_)
 		SC_REFLECTION_FIELD_EX("色")
-		Color color_ = { 0.65f, 0.72f, 0.85f, 1.0f };
+		Color color_ = Color(0.65f, 0.72f, 0.85f, 1.0f);
 
 		SC_REFLECTION_FIELD_CONDITION(enable_)
 		SC_REFLECTION_CLAMPED_EX("最大の強さ", 0.0f, 2.0f)

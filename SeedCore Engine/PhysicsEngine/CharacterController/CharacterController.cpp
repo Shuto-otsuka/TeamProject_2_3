@@ -45,7 +45,7 @@ namespace SeedCore
 		/// [JP] 設定をまとめて、キャラクターを作る
 		/// [EN] Gather the settings and create the character
 		CharacterDesc desc;
-		desc.position_ = Vector3::TransformPosition(position ? Vector3(position->x_, position->y_, position->z_) : Vector3(0.0f, 0.0f, 0.0f), parentMatrix);
+		desc.position_ = Vector3::TransformPosition(position ? Vector3(position->x_, position->y_, position->z_) : Vector3::Zero, parentMatrix);
 		desc.rotation_ = (rotation ? Transform::Quat(*rotation) : Quaternion::Identity) * parentRotation;
 		desc.radius_ = radius_;
 		desc.height_ = height_;
@@ -91,7 +91,7 @@ namespace SeedCore
 		if (onCustomMove_.Bound())
 		{
 			foothold_.bodyID_ = ScInvalidBodyID;
-			inheritedVelocity_ = Vector3(0.0f, 0.0f, 0.0f);
+			inheritedVelocity_ = Vector3::Zero;
 
 			onCustomMove_.Execute(elapsedTime);
 			return;
@@ -126,7 +126,7 @@ namespace SeedCore
 		}
 		else
 		{
-			inputDirection = Vector3(0.0f, 0.0f, 0.0f);
+			inputDirection = Vector3::Zero;
 			inputLength = 0.0f;
 		}
 
@@ -262,7 +262,7 @@ namespace SeedCore
 			Quaternion inverseRotation;
 			inverseRotation = footholdRotation.Inverse();
 
-			Vector3 characterPosition = { static_cast<Float>(outPosition.GetX()), static_cast<Float>(outPosition.GetY()), static_cast<Float>(outPosition.GetZ()) };
+			Vector3 characterPosition = Vector3(static_cast<Float>(outPosition.GetX()), static_cast<Float>(outPosition.GetY()), static_cast<Float>(outPosition.GetZ()));
 
 			foothold_.bodyID_ = groundBodyID;
 			foothold_.position_ = Vector3::Transform(characterPosition - footholdPosition, inverseRotation);
@@ -491,7 +491,7 @@ namespace SeedCore
 		/// [JP] 足場の記録を消して、周りの情報を新しくする
 		/// [EN] Forget the foothold and refresh what is around it
 		foothold_.bodyID_ = ScInvalidBodyID;
-		inheritedVelocity_ = Vector3(0.0f, 0.0f, 0.0f);
+		inheritedVelocity_ = Vector3::Zero;
 
 		actor.GetService<Physics>()->RefreshCharacter(character_);
 
@@ -631,7 +631,7 @@ namespace SeedCore
 	{
 		if (!character_)
 		{
-			return Vector3(0.0f, 1.0f, 0.0f);
+			return Vector3::Up;
 		}
 
 		JPH::Vec3 normal = static_cast<JPH::CharacterVirtual*>(character_)->GetGroundNormal();
@@ -664,7 +664,7 @@ namespace SeedCore
 			}
 		}
 
-		return Vector3(0.0f, 0.0f, 0.0f);
+		return Vector3::Zero;
 	}
 
 	/**
@@ -693,7 +693,7 @@ namespace SeedCore
 			}
 		}
 
-		return Vector3(0.0f, 0.0f, 0.0f);
+		return Vector3::Zero;
 	}
 
 	/**

@@ -4,11 +4,11 @@ namespace SeedCore
 {
 	struct SEEDCORE_API EditorConfig
 	{
-		Vector3 cameraEye_ = { 0,0,-10 };
+		Vector3 cameraEye_ = Vector3(0.0f, 0.0f, -10.0f);
 
-		Vector3 cameraFocus_ = { 0,0,0 };
+		Vector3 cameraFocus_ = Vector3::Zero;
 
-		Vector3 cameraUp_ = { 0,1,0 };
+		Vector3 cameraUp_ = Vector3::Up;
 
 		Float cameraFov_ = 60.0f;
 

@@ -5,15 +5,15 @@ namespace SeedCore
 {
 	struct PreviewLineStructuredBuffer
 	{
-		Vector3 start_ = { 0.0f, 0.0f, 0.0f };
+		Vector3 start_ = Vector3::Zero;
 
 		Float width_ = 2.0f;
 
-		Vector3 end_ = { 0.0f, 0.0f, 0.0f };
+		Vector3 end_ = Vector3::Zero;
 
 		Float previewLineStructuredBufferPadding0_ = 0.0f;
 
-		Color color_ = { 1.0f, 1.0f, 1.0f, 1.0f };
+		Color color_ = Color::White;
 	};
 	SC_STATIC_ASSERT(PreviewLineStructuredBuffer, 48, "Preview/Preview.hlsli");
 

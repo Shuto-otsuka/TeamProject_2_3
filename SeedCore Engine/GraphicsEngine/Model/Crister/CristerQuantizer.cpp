@@ -6,10 +6,10 @@ namespace SeedCore
 	void CristerQuantizer::BakeMesh(Crister& crister)const
 	{
 		{
-			Vector3 positionMax = Vector3(0, 0, 0);
-			Vector2 texcoordMax = Vector2(0, 0);
-			crister.geometry_.positionMin_ = Vector3(0, 0, 0);
-			crister.geometry_.texcoordMin_ = Vector2(0, 0);
+			Vector3 positionMax = Vector3::Zero;
+			Vector2 texcoordMax = Vector2::Zero;
+			crister.geometry_.positionMin_ = Vector3::Zero;
+			crister.geometry_.texcoordMin_ = Vector2::Zero;
 
 			if (!crister.geometry_.vertices_.empty())
 			{
@@ -205,7 +205,7 @@ namespace SeedCore
 		Float sum = std::abs(direction.x) + std::abs(direction.y) + std::abs(direction.z);
 		if (sum < 1e-8f)
 		{
-			direction = Vector3(0, 0, 1);
+			direction = Vector3::Forward;
 			sum = 1.0f;
 		}
 
@@ -234,4 +234,4 @@ namespace SeedCore
 		Float clamped = value01 < 0.0f ? 0.0f : (value01 > 1.0f ? 1.0f : value01);
 		return static_cast<Uint32>(clamped * 255.0f + 0.5f);
 	}
-}
+}

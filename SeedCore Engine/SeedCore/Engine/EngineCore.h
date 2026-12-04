@@ -171,7 +171,7 @@ namespace SeedCore
 
 		CameraSystem cameraSystem_;
 
-		Vector4 outputRect_ = { 0.0f, 0.0f, 0.0f, 0.0f };
+		Vector4 outputRect_ = Vector4::Zero;
 
 		SplashSystem splashSystem_;
 

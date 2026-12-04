@@ -41,7 +41,7 @@ namespace SeedCore
 
 		SC_REFLECTION_FIELD_CONDITION(rule_ == WiperRule::Radial || rule_ == WiperRule::Angle)
 		SC_REFLECTION_FIELD_EX("中心")
-		Vector2 center_ = { 0.5f, 0.5f };
+		Vector2 center_ = Vector2(0.5f, 0.5f);
 
 		SC_REFLECTION_FIELD_CONDITION(rule_ == WiperRule::Texture)
 		SC_PAYLOAD_FIELD_EX("ルールテクスチャ", Texture)

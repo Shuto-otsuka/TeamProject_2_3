@@ -61,7 +61,7 @@ namespace SeedCore
 
 				DecalStructuredBuffer decal{};
 				decal.inverse_ = boxMatrix.Invert();
-				decal.scale_ = { right.Length(), up.Length(), forward.Length() };
+				decal.scale_ = Vector3(right.Length(), up.Length(), forward.Length());
 				right.Normalize();
 				up.Normalize();
 				forward.Normalize();

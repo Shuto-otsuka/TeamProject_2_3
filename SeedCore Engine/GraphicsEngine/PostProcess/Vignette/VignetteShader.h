@@ -11,7 +11,7 @@ namespace SeedCore
 
 		StaticArray<Float, 2> padding_ = { 0.0f, 0.0f };
 
-		StaticArray<Float, 4> color_ = { 0.0f, 0.0f, 0.0f, 0.0f };
+		Color color_ = Color::Clear;
 	};
 	SC_STATIC_ASSERT(VignetteConstantBuffer, 32, "PostProcess/Vignette/VignetteCS.hlsl");
 

@@ -29,7 +29,7 @@ namespace SeedCore
 	{
 		/// [JP] 最初の位置
 		/// [EN] Where it starts
-		Vector3 position_ = { 0.0f, 0.0f, 0.0f };
+		Vector3 position_ = Vector3::Zero;
 
 		/// [JP] 最初の向き
 		/// [EN] Which way it faces at the start
@@ -83,7 +83,7 @@ namespace SeedCore
 
 		/// [JP] 最初の位置
 		/// [EN] Where it starts
-		Vector3 position_ = { 0.0f, 0.0f, 0.0f };
+		Vector3 position_ = Vector3::Zero;
 
 		/// [JP] 最初の向き
 		/// [EN] Which way it faces at the start
@@ -157,11 +157,11 @@ namespace SeedCore
 	{
 		/// [JP] つなぐ点
 		/// [EN] The joining point
-		Vector3 anchor_ = { 0.0f, 0.0f, 0.0f };
+		Vector3 anchor_ = Vector3::Zero;
 
 		/// [JP] 回る軸
 		/// [EN] The axis it turns around
-		Vector3 axis_ = { 0.0f, 1.0f, 0.0f };
+		Vector3 axis_ = Vector3::UnitY;
 
 		/// [JP] 回れる範囲を決めるか
 		/// [EN] Whether to limit how far it turns
@@ -207,7 +207,7 @@ namespace SeedCore
 	{
 		/// [JP] つなぐ点
 		/// [EN] The joining point
-		Vector3 anchor_ = { 0.0f, 0.0f, 0.0f };
+		Vector3 anchor_ = Vector3::Zero;
 
 		/// [JP] 一番近づける距離
 		/// [EN] The closest it can get
@@ -241,7 +241,7 @@ namespace SeedCore
 	{
 		/// [JP] 滑る向き
 		/// [EN] The direction it slides
-		Vector3 axis_ = { 1.0f, 0.0f, 0.0f };
+		Vector3 axis_ = Vector3::UnitX;
 
 		/// [JP] 動ける範囲を決めるか
 		/// [EN] Whether to limit how far it slides
@@ -271,11 +271,11 @@ namespace SeedCore
 	{
 		/// [JP] 当たった位置
 		/// [EN] Where it hit
-		Vector3 position_ = { 0.0f, 0.0f, 0.0f };
+		Vector3 position_ = Vector3::Zero;
 
 		/// [JP] 当たった面の向き
 		/// [EN] Which way the hit surface faces
-		Vector3 normal_ = { 0.0f, 0.0f, 0.0f };
+		Vector3 normal_ = Vector3::Zero;
 
 		/// [JP] 当たるまでの距離
 		/// [EN] How far it went before hitting
@@ -301,11 +301,11 @@ namespace SeedCore
 	{
 		/// [JP] 当たった位置
 		/// [EN] Where it hit
-		Vector2 position_ = { 0.0f, 0.0f };
+		Vector2 position_ = Vector2::Zero;
 
 		/// [JP] 当たった面の向き
 		/// [EN] Which way the hit surface faces
-		Vector2 normal_ = { 0.0f, 0.0f };
+		Vector2 normal_ = Vector2::Zero;
 
 		/// [JP] 当たるまでの距離
 		/// [EN] How far it went before hitting
@@ -339,7 +339,7 @@ namespace SeedCore
 
 		/// [JP] 最初の位置
 		/// [EN] Where it starts
-		Vector3 position_ = { 0.0f, 0.0f, 0.0f };
+		Vector3 position_ = Vector3::Zero;
 
 		/// [JP] 最初の向き
 		/// [EN] Which way it faces at the start
@@ -481,7 +481,7 @@ namespace SeedCore
 		* @param  center How far the center is moved
 		* @return The shape number
 		*/
-		ScShapeHandle CreateBoxShape(const Vector3& size, const Vector3& center = { 0.0f, 0.0f, 0.0f });
+		ScShapeHandle CreateBoxShape(const Vector3& size, const Vector3& center = Vector3::Zero);
 
 		/**
 		* [JP]
@@ -555,7 +555,7 @@ namespace SeedCore
 		* @param  center How far the center is moved, in pixels
 		* @return The shape number
 		*/
-		ScShapeHandle CreateRectShape(const Vector2& size, const Vector2& center = { 0.0f, 0.0f });
+		ScShapeHandle CreateRectShape(const Vector2& size, const Vector2& center = Vector2::Zero);
 
 		/**
 		* [JP]
@@ -574,7 +574,7 @@ namespace SeedCore
 		* @param  center How far the center is moved, in pixels
 		* @return The shape number
 		*/
-		ScShapeHandle CreateCircleShape(Float radius, const Vector2& center = { 0.0f, 0.0f });
+		ScShapeHandle CreateCircleShape(Float radius, const Vector2& center = Vector2::Zero);
 
 		/**
 		* [JP]

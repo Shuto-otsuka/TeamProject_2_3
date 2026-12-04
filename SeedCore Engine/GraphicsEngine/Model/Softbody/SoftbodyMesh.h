@@ -50,11 +50,11 @@ namespace SeedCore
 
 		DynamicArray<Uint8> primitiveIndices_;
 
-		Vector2 texcoordMin_ = { 0.0f, 0.0f };
-		Vector2 texcoordExtent_ = { 1.0f, 1.0f };
+		Vector2 texcoordMin_ = Vector2::Zero;
+		Vector2 texcoordExtent_ = Vector2::One;
 
-		Vector3 positionMin_ = { 0.0f, 0.0f, 0.0f };
-		Vector3 positionExtent_ = { 1.0f, 1.0f, 1.0f };
+		Vector3 positionMin_ = Vector3::Zero;
+		Vector3 positionExtent_ = Vector3::One;
 
 		DynamicArray<Vector3> scratchProxyDisplacements_;
 		DynamicArray<Vector3> scratchDeformedPositions_;

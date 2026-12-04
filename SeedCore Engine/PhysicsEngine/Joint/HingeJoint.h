@@ -31,12 +31,12 @@ namespace SeedCore
 		/// [JP] つなぐ点（自分から見た位置）
 		/// [EN] The joining point, seen from this actor
 		SC_REFLECTION_FIELD_EX("アンカー(ローカル)")
-		Vector3 anchor_ = { 0.0f, 0.0f, 0.0f };
+		Vector3 anchor_ = Vector3::Zero;
 
 		/// [JP] 動ける向き（自分から見た向き）
 		/// [EN] The direction it can move in, seen from this actor
 		SC_REFLECTION_FIELD_EX("ヒンジ軸(ローカル)")
-		Vector3 axis_ = { 0.0f, 1.0f, 0.0f };
+		Vector3 axis_ = Vector3::UnitY;
 
 		/// [JP] 動ける範囲を決めるか
 		/// [EN] Whether to limit how far it can move

@@ -62,15 +62,15 @@ namespace SeedCore
 		Matrix NonJitterViewProjection()const;
 
 	private:
-		Vector3 eye_ = { 0,7.0f,30.0f };
+		Vector3 eye_ = Vector3(0.0f, 7.0f, 30.0f);
 
-		Vector3 focus_ = { 0,1.0f,0 };
+		Vector3 focus_ = Vector3::UnitY;
 
-		Vector3 up_ = { 0,1,0 };
+		Vector3 up_ = Vector3::Up;
 
-		Vector3 forward_ = { 0,0,1 };
+		Vector3 forward_ = Vector3::Forward;
 
-		Vector3 right_ = { 1,0,0 };
+		Vector3 right_ = Vector3::Right;
 
 		Float nearPlane_ = 0.01f;
 

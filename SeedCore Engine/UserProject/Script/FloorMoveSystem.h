@@ -47,9 +47,9 @@ public:
 private:
 	StopController* stopController_ = nullptr;
 
-	SeedCore::Vector3 currentTarget_ = { 0.0f,0.0f,0.0f };
+	SeedCore::Vector3 currentTarget_ = SeedCore::Vector3::Zero;
 
-	SeedCore::Vector3 cachePosition_ = { 0.0f,0.0f,0.0f };
+	SeedCore::Vector3 cachePosition_ = SeedCore::Vector3::Zero;
 
 	SeedCore::Quaternion cacheRotation_ = SeedCore::Quaternion::Identity;
 

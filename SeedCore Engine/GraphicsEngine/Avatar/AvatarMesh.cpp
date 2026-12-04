@@ -61,8 +61,8 @@ namespace SeedCore
 				(static_cast<Uint32>(weight3 * 255.0f + 0.5f) << 24);
 		}
 
-		texcoordMin_ = Vector2(0.0f, 0.0f);
-		texcoordExtent_ = Vector2(1.0f, 1.0f);
+		texcoordMin_ = Vector2::Zero;
+		texcoordExtent_ = Vector2::One;
 		if (!baseTexcoords_.empty())
 		{
 			Vector2 texcoordMax = baseTexcoords_[0];
@@ -126,7 +126,7 @@ namespace SeedCore
 		MeshletBound bound;
 		bound.center_ = positionMin_ + positionExtent_ * 0.5f;
 		bound.radius_ = positionExtent_.Length() * 0.5f;
-		bound.coneAxis_ = Vector3(0.0f, 0.0f, 1.0f);
+		bound.coneAxis_ = Vector3::UnitZ;
 		bound.coneCutoff_ = -1.0f;
 		std::ranges::fill(scratchBounds_, bound);
 

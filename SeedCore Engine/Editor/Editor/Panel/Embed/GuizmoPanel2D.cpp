@@ -105,9 +105,9 @@ namespace SeedCore
 				Vector2 mouse = Vector2(io.MousePos.x, io.MousePos.y);
 				Vector2 mouseCanvas = Vector2(focus.x + (mouse.x - screenCenter.x) * worldPerPixel, focus.y - (mouse.y - screenCenter.y) * worldPerPixel);
 
-				Vector2 origin = Vector2(0.0f, 0.0f);
-				Vector2 axisU = Vector2(1.0f, 0.0f);
-				Vector2 axisV = Vector2(0.0f, 1.0f);
+				Vector2 origin = Vector2::Zero;
+				Vector2 axisU = Vector2::UnitX;
+				Vector2 axisV = Vector2::UnitY;
 				Vector4 bounds = rectDragStart_;
 
 				if (dragActive_)
@@ -163,9 +163,9 @@ namespace SeedCore
 
 					if (canvasActorCount > 1)
 					{
-						origin = Vector2(0.0f, 0.0f);
-						axisU = Vector2(1.0f, 0.0f);
-						axisV = Vector2(0.0f, 1.0f);
+						origin = Vector2::Zero;
+						axisU = Vector2::UnitX;
+						axisV = Vector2::UnitY;
 						bounds = canvasBounds;
 					}
 				}
@@ -174,8 +174,8 @@ namespace SeedCore
 				Vector2 mouseFrame = Vector2(mouseOffset.Dot(axisU), mouseOffset.Dot(axisV));
 
 				Vector2 fixedPoint = Vector2((bounds.x + bounds.z) * 0.5f, (bounds.y + bounds.w) * 0.5f);
-				Vector2 rectScale = Vector2(1.0f, 1.0f);
-				Vector2 rectMove = Vector2(0.0f, 0.0f);
+				Vector2 rectScale = Vector2::One;
+				Vector2 rectMove = Vector2::Zero;
 
 				if (dragActive_)
 				{
@@ -200,11 +200,11 @@ namespace SeedCore
 
 						Float handleX = sideX > 0 ? bounds.z : bounds.x;
 						Float handleY = sideY > 0 ? bounds.w : bounds.y;
-						if (sideX != 0 && std::abs(handleX - fixedPoint.x) > 0.0001f)
+						if (sideX != 0 && Abs(handleX - fixedPoint.x) > 0.0001f)
 						{
 							rectScale.x = (handleX + dragDelta.x - fixedPoint.x) / (handleX - fixedPoint.x);
 						}
-						if (sideY != 0 && std::abs(handleY - fixedPoint.y) > 0.0001f)
+						if (sideY != 0 && Abs(handleY - fixedPoint.y) > 0.0001f)
 						{
 							rectScale.y = (handleY + dragDelta.y - fixedPoint.y) / (handleY - fixedPoint.y);
 						}
@@ -213,7 +213,7 @@ namespace SeedCore
 						{
 							if (sideX != 0 && sideY != 0)
 							{
-								Float uniformScale = std::abs(rectScale.x - 1.0f) >= std::abs(rectScale.y - 1.0f) ? rectScale.x : rectScale.y;
+								Float uniformScale = Abs(rectScale.x - 1.0f) >= Abs(rectScale.y - 1.0f) ? rectScale.x : rectScale.y;
 								rectScale = Vector2(uniformScale, uniformScale);
 							}
 							else if (sideX != 0)

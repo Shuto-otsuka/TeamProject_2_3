@@ -260,7 +260,7 @@ namespace SeedCore
 		Vector3 parentTranslation;
 		parentMatrix.Decompose(parentTranslation, parentRotation, parentScale);
 
-		desc.position_ = Vector3::TransformPosition(position ? Vector3(position->x_, position->y_, position->z_) : Vector3(0.0f, 0.0f, 0.0f), parentMatrix);
+		desc.position_ = Vector3::TransformPosition(position ? Vector3(position->x_, position->y_, position->z_) : Vector3::Zero, parentMatrix);
 		desc.rotation_ = (rotation ? Transform::Quat(*rotation) : Quaternion::Identity) * parentRotation;
 
 		/// [JP] 体を作れたら、準備完了にする

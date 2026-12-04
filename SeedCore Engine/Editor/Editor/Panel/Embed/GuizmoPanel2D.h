@@ -39,7 +39,7 @@ namespace SeedCore
 		Matrix pivotMatrix_ = Matrix::Identity;
 
 		Int32 rectHandle_ = 0;
-		Vector4 rectDragStart_ = Vector4(0.0f, 0.0f, 0.0f, 0.0f);
-		Vector2 rectDragMouse_ = Vector2(0.0f, 0.0f);
+		Vector4 rectDragStart_ = Vector4::Zero;
+		Vector2 rectDragMouse_ = Vector2::Zero;
 	};
 }

@@ -36,13 +36,13 @@ namespace SeedCore
 
 		Bool useFrame_ = true;
 
-		Color backgroundColor_ = Color(0.0f, 0.0f, 0.0f, 1.0f);
+		Color backgroundColor_ = Color::Black;
 
-		Color backgroundTint_ = Color(1.0f, 1.0f, 1.0f, 1.0f);
+		Color backgroundTint_ = Color::White;
 
-		Color barTint_ = Color(1.0f, 1.0f, 1.0f, 1.0f);
+		Color barTint_ = Color::White;
 
-		Color frameTint_ = Color(1.0f, 1.0f, 1.0f, 1.0f);
+		Color frameTint_ = Color::White;
 
 		BootAnchor anchor_ = BootAnchor::BottomRight;
 

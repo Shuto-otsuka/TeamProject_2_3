@@ -245,7 +245,7 @@ namespace SeedCore
 	{
 		std::string name_;
 
-		Color baseColor_ = { 1,1,1,1 };
+		Color baseColor_ = Color::White;
 
 		Float metallic_ = 0.0f;
 

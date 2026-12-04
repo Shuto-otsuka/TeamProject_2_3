@@ -18,11 +18,11 @@ namespace SeedCore
 
 		Bool active_ = true;
 
-		Vector3 position_ = Vector3(0.0f, 0.0f, 0.0f);
+		Vector3 position_ = Vector3::Zero;
 
 		Quaternion rotation_ = Quaternion::Identity;
 
-		Vector3 scale_ = Vector3(1.0f, 1.0f, 1.0f);
+		Vector3 scale_ = Vector3::One;
 
 		DynamicArray<BlueprintComponent> components_;
 

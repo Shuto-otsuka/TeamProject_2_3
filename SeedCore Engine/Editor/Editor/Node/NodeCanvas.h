@@ -46,7 +46,7 @@ namespace SeedCore
 	class NodeCanvas :public NonTransferable
 	{
 	public:
-		explicit NodeCanvas(const Vector4& padding = { 8.0f, 8.0f, 8.0f, 8.0f }, NodeLinkShape connecting = NodeLinkShape::Curve);
+		explicit NodeCanvas(const Vector4& padding = Vector4(8.0f, 8.0f, 8.0f, 8.0f), NodeLinkShape connecting = NodeLinkShape::Curve);
 
 		~NodeCanvas();
 
@@ -56,7 +56,7 @@ namespace SeedCore
 		void End();
 
 	public:
-		void BeginNode(Uint32 nodeID, const Color& background = { 0.125f, 0.125f, 0.125f, 0.784f }, const Color& border = { 1.0f, 1.0f, 1.0f, 0.376f });
+		void BeginNode(Uint32 nodeID, const Color& background = Color(0.125f, 0.125f, 0.125f, 0.784f), const Color& border = Color(1.0f, 1.0f, 1.0f, 0.376f));
 
 		void EndNode();
 

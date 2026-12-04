@@ -32,7 +32,7 @@ namespace SeedCore
 
 		void ClearTarget(const RenderResource& resource);
 
-		void ClearTarget(const RenderResource& resource, const StaticArray<Float, 4>& color);
+		void ClearTarget(const RenderResource& resource, const Color& color);
 
 #if SC_DEBUG
 		void Verify(std::span<IDxcBlob* const> reflections);

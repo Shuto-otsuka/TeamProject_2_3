@@ -255,7 +255,7 @@ namespace SeedCore
 
 		/// [JP] 前のフレームの場所。動く速さを出すのに使う
 		/// [EN] Where it was last frame, used to work out how fast it moves
-		Vector3 previousPosition_ = { 0.0f, 0.0f, 0.0f };
+		Vector3 previousPosition_ = Vector3::Zero;
 
 		/// [JP] 準備に使った音の番号。変わったら準備し直す
 		/// [EN] The sound number it was set up with; set up again if it changes

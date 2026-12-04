@@ -26,15 +26,15 @@ namespace SeedCore
 
 	struct RaytracingReflectionReservoir
 	{
-		Vector3 sampleDirection_ = { 0.0f, 0.0f, 0.0f };
+		Vector3 sampleDirection_ = Vector3::Zero;
 
 		Float sampleM_ = 0.0f;
 
-		Vector3 sampleRadiance_ = { 0.0f, 0.0f, 0.0f };
+		Vector3 sampleRadiance_ = Vector3::Zero;
 
 		Float sampleW_ = 0.0f;
 
-		Vector3 receiverNormal_ = { 0.0f, 0.0f, 0.0f };
+		Vector3 receiverNormal_ = Vector3::Zero;
 
 		Float receiverDepth_ = 0.0f;
 
@@ -42,7 +42,7 @@ namespace SeedCore
 
 		Float sampleAge_ = 0.0f;
 
-		Vector2 reflectionReservoirPadding_ = { 0.0f, 0.0f };
+		Vector2 reflectionReservoirPadding_ = Vector2::Zero;
 	};
 	SC_STATIC_ASSERT(RaytracingReflectionReservoir, 64, "Illumination/Reflection/Raytracing/RaytracingReflectionReSTIR.hlsli");
 

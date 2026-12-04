@@ -137,7 +137,7 @@ namespace SeedCore
 
 		/// [JP] 形を作ったときの大きさ。変わったら作り直す
 		/// [EN] The scale the shape was made at; remake it if this changes
-		Vector3 shapeScale_ = { 0.0f, 0.0f, 0.0f };
+		Vector3 shapeScale_ = Vector3::Zero;
 	};
 	REGISTER_COMPONENT(CylinderCollider, "Physics/Collider");
 }

@@ -51,7 +51,7 @@ namespace SeedCore
 
 			Quaternion actorRotation = (rotation ? Transform::Quat(*rotation) : Quaternion::Identity) * parentRotation;
 
-			Vector3 actorPosition = Vector3::TransformPosition(position ? Vector3(position->x_, position->y_, position->z_) : Vector3(0.0f, 0.0f, 0.0f), parentMatrix);
+			Vector3 actorPosition = Vector3::TransformPosition(position ? Vector3(position->x_, position->y_, position->z_) : Vector3::Zero, parentMatrix);
 
 			Vector3 size(collider->size_.x * Abs(worldScale.x), collider->size_.y * Abs(worldScale.y), collider->size_.z * Abs(worldScale.z));
 			Vector3 center(collider->center_.x * worldScale.x, collider->center_.y * worldScale.y, collider->center_.z * worldScale.z);
@@ -84,7 +84,7 @@ namespace SeedCore
 
 			Quaternion actorRotation = (rotation ? Transform::Quat(*rotation) : Quaternion::Identity) * parentRotation;
 
-			Vector3 actorPosition = Vector3::TransformPosition(position ? Vector3(position->x_, position->y_, position->z_) : Vector3(0.0f, 0.0f, 0.0f), parentMatrix);
+			Vector3 actorPosition = Vector3::TransformPosition(position ? Vector3(position->x_, position->y_, position->z_) : Vector3::Zero, parentMatrix);
 
 			Float radius = collider->radius_ * Max(Abs(worldScale.x), Abs(worldScale.y), Abs(worldScale.z));
 
@@ -116,7 +116,7 @@ namespace SeedCore
 
 			Quaternion actorRotation = (rotation ? Transform::Quat(*rotation) : Quaternion::Identity) * parentRotation;
 
-			Vector3 actorPosition = Vector3::TransformPosition(position ? Vector3(position->x_, position->y_, position->z_) : Vector3(0.0f, 0.0f, 0.0f), parentMatrix);
+			Vector3 actorPosition = Vector3::TransformPosition(position ? Vector3(position->x_, position->y_, position->z_) : Vector3::Zero, parentMatrix);
 
 			Float height = collider->height_ * Abs(worldScale.y);
 			Float radius = collider->radius_ * Max(Abs(worldScale.x), Abs(worldScale.z));
@@ -147,7 +147,7 @@ namespace SeedCore
 
 			Quaternion actorRotation = (rotation ? Transform::Quat(*rotation) : Quaternion::Identity) * parentRotation;
 
-			Vector3 actorPosition = Vector3::TransformPosition(position ? Vector3(position->x_, position->y_, position->z_) : Vector3(0.0f, 0.0f, 0.0f), parentMatrix);
+			Vector3 actorPosition = Vector3::TransformPosition(position ? Vector3(position->x_, position->y_, position->z_) : Vector3::Zero, parentMatrix);
 
 			Float height = controller->Crouching() ? controller->crouchHeight_ : controller->height_;
 			Float radius = controller->radius_;
@@ -182,7 +182,7 @@ namespace SeedCore
 
 			Quaternion actorRotation = (rotation ? Transform::Quat(*rotation) : Quaternion::Identity) * parentRotation;
 
-			Vector3 actorPosition = Vector3::TransformPosition(position ? Vector3(position->x_, position->y_, position->z_) : Vector3(0.0f, 0.0f, 0.0f), parentMatrix);
+			Vector3 actorPosition = Vector3::TransformPosition(position ? Vector3(position->x_, position->y_, position->z_) : Vector3::Zero, parentMatrix);
 
 			Float height = collider->height_ * Abs(worldScale.y);
 			Float radius = collider->radius_ * Max(Abs(worldScale.x), Abs(worldScale.z));
@@ -213,7 +213,7 @@ namespace SeedCore
 			parentMatrix.Decompose(parentTranslation, parentRotation, parentScale);
 			Vector3 worldScale = Vector3(scale->x_, scale->y_, scale->z_) * parentScale;
 
-			Vector3 pixelPosition = Vector3::TransformPosition(position ? Vector3(position->x_, position->y_, position->z_) : Vector3(0.0f, 0.0f, 0.0f), parentMatrix);
+			Vector3 pixelPosition = Vector3::TransformPosition(position ? Vector3(position->x_, position->y_, position->z_) : Vector3::Zero, parentMatrix);
 			Float pixelX = pixelPosition.x;
 			Float pixelY = pixelPosition.y;
 			Float angle = ((rotation ? Transform::Quat(*rotation) : Quaternion::Identity) * parentRotation).ToEuler().z;
@@ -250,7 +250,7 @@ namespace SeedCore
 			parentMatrix.Decompose(parentTranslation, parentRotation, parentScale);
 			Vector3 worldScale = Vector3(scale->x_, scale->y_, scale->z_) * parentScale;
 
-			Vector3 pixelPosition = Vector3::TransformPosition(position ? Vector3(position->x_, position->y_, position->z_) : Vector3(0.0f, 0.0f, 0.0f), parentMatrix);
+			Vector3 pixelPosition = Vector3::TransformPosition(position ? Vector3(position->x_, position->y_, position->z_) : Vector3::Zero, parentMatrix);
 			Float pixelX = pixelPosition.x;
 			Float pixelY = pixelPosition.y;
 			Float angle = ((rotation ? Transform::Quat(*rotation) : Quaternion::Identity) * parentRotation).ToEuler().z;

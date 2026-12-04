@@ -26,9 +26,9 @@ namespace SeedCore
 	{
 		QueryKind kind_ = QueryKind::Raycast;
 
-		Vector3 origin_ = { 0.0f, 0.0f, 0.0f };
+		Vector3 origin_ = Vector3::Zero;
 
-		Vector3 direction_ = { 0.0f, 0.0f, 0.0f };
+		Vector3 direction_ = Vector3::Zero;
 
 		Float distance_ = 0.0f;
 
@@ -36,15 +36,15 @@ namespace SeedCore
 
 		ColliderKind shape_ = ColliderKind::Box;
 
-		Vector3 dimensions_ = { 0.0f, 0.0f, 0.0f };
+		Vector3 dimensions_ = Vector3::Zero;
 
 		Quaternion rotation_ = Quaternion::Identity;
 
 		Bool hit_ = false;
 
-		Vector3 hitPoint_ = { 0.0f, 0.0f, 0.0f };
+		Vector3 hitPoint_ = Vector3::Zero;
 
-		Vector3 hitNormal_ = { 0.0f, 0.0f, 0.0f };
+		Vector3 hitNormal_ = Vector3::Zero;
 
 		Float hitDistance_ = 0.0f;
 	};

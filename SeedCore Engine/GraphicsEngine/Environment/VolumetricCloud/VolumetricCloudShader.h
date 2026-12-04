@@ -13,7 +13,7 @@ namespace SeedCore
 
 		Float densityScale_ = 0.02f;
 
-		Vector3 cloudAlbedo_ = { 1.0f, 1.0f, 1.0f };
+		Vector3 cloudAlbedo_ = Vector3::One;
 
 		Float scatteringG_ = 0.6f;
 
@@ -33,17 +33,17 @@ namespace SeedCore
 
 		Float detailScale_ = 8.0f;
 
-		Vector3 skyZenithColor_ = { 0.15f, 0.35f, 0.75f };
+		Vector3 skyZenithColor_ = Vector3(0.15f, 0.35f, 0.75f);
 
 		Float sunSize_ = 0.03f;
 
 		Float sunEmissive_ = 1.0f;
 
-		Vector3 skyHorizonColor_ = { 0.65f, 0.75f, 0.9f };
+		Vector3 skyHorizonColor_ = Vector3(0.65f, 0.75f, 0.9f);
 
 		Float skyBrightness_ = 1.0f;
 
-		Vector3 groundColor_ = { 0.25f, 0.22f, 0.2f };
+		Vector3 groundColor_ = Vector3(0.25f, 0.22f, 0.2f);
 
 		Uint proceduralSkyEnabled_ = 0;
 

@@ -293,7 +293,7 @@ void BombController::OnEditorTick(float elapsedTime)
     for (int i = 0; i < 4; i++)
     {
         int target = i < 3 ? i + 1 : 0;
-        GetActor().GetService<SeedCore::DebugDraw>()->Arrow(targetPoints[i], targetPoints[target], SeedCore::Color(1.0f, 0.0f, 0.0f, 1.0f), 0.2f);
+        GetActor().GetService<SeedCore::DebugDraw>()->Arrow(targetPoints[i], targetPoints[target], SeedCore::Color::Red, 0.2f);
     }
 
     //爆発範囲のデバッグ描画

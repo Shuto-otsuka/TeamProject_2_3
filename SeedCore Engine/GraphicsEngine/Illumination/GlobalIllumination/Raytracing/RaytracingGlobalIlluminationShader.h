@@ -26,19 +26,19 @@ namespace SeedCore
 
 	struct RaytracingGlobalIlluminationReservoir
 	{
-		Vector3 samplePosition_ = { 0.0f, 0.0f, 0.0f };
+		Vector3 samplePosition_ = Vector3::Zero;
 
 		Float sampleM_ = 0.0f;
 
-		Vector3 sampleNormal_ = { 0.0f, 0.0f, 0.0f };
+		Vector3 sampleNormal_ = Vector3::Zero;
 
 		Float sampleW_ = 0.0f;
 
-		Vector3 sampleRadiance_ = { 0.0f, 0.0f, 0.0f };
+		Vector3 sampleRadiance_ = Vector3::Zero;
 
 		Float sampleAge_ = 0.0f;
 
-		Vector3 receiverNormal_ = { 0.0f, 0.0f, 0.0f };
+		Vector3 receiverNormal_ = Vector3::Zero;
 
 		Float receiverDepth_ = 0.0f;
 	};

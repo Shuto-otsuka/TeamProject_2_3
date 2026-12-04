@@ -9,14 +9,12 @@ namespace SeedCore
 	class FrameBuffer
 	{
 	public:
-		FrameBuffer(ID3D12Device* device, DescriptorHeap* renderTargetViewHeap, BindlessHeap* shaderResourceViewHeap, Uint32 width, Uint32 height, DXGI_FORMAT format = DXGI_FORMAT_R16G16B16A16_FLOAT, DescriptorHeap* depthStencilViewHeap = nullptr, Float optimizedClearColorR = 0.3f, Float optimizedClearColorG = 0.3f, Float optimizedClearColorB = 0.3f, Float optimizedClearColorA = 1.0f);
+		FrameBuffer(ID3D12Device* device, DescriptorHeap* renderTargetViewHeap, BindlessHeap* shaderResourceViewHeap, Uint32 width, Uint32 height, DXGI_FORMAT format = DXGI_FORMAT_R16G16B16A16_FLOAT, DescriptorHeap* depthStencilViewHeap = nullptr, const Color& optimizedClearColor = Color(0.3f, 0.3f, 0.3f, 1.0f));
 		virtual ~FrameBuffer() = default;
 
 		void Begin(D3D12CommandList* cmdList);
 
-		void Clear(D3D12CommandList* cmdList, Color color);
-
-		void Clear(D3D12CommandList* cmdList, Float colorR = 0.3f, Float colorG = 0.3f, Float colorB = 0.3f, Float colorA = 1.0f);
+		void Clear(D3D12CommandList* cmdList, const Color& color = Color(0.3f, 0.3f, 0.3f, 1.0f));
 
 		void End(D3D12CommandList* cmdList);
 
@@ -48,10 +46,7 @@ namespace SeedCore
 	private:
 		DXGI_FORMAT format_;
 
-		Float optimizedClearColorR_;
-		Float optimizedClearColorG_;
-		Float optimizedClearColorB_;
-		Float optimizedClearColorA_;
+		Color optimizedClearColor_;
 
 		D3D12_VIEWPORT viewport_;
 

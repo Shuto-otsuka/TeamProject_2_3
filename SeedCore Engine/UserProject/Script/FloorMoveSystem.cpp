@@ -227,7 +227,7 @@ void FloorMoveSystem::OnEditorTick(float elapsedTime)
 	for (int index = 0;index < static_cast<int>(localPositions_.size());++index)
 	{
 		// Probeの位置がわかりやすいように球を描画
-		GetActor().GetService<DebugDraw>()->Sphere(localPositions_[index] + floorPosition, 0.1f, Color(1.0f, 0.0f, 0.0f, 1.0f));
+		GetActor().GetService<DebugDraw>()->Sphere(localPositions_[index] + floorPosition, 0.1f, Color::Red);
 		if (isDebugArrowDraw_)
 		{
 			if (static_cast<int>(localPositions_.size()) > index + 1)
@@ -235,7 +235,7 @@ void FloorMoveSystem::OnEditorTick(float elapsedTime)
 				// 移動する向きの矢印を描画
 				Vector3 startPosition = localPositions_[index] + floorPosition;
 				Vector3 endPosition = localPositions_[index + 1] + floorPosition;
-				GetActor().GetService<DebugDraw>()->Arrow(startPosition, endPosition, Color(0.0f, 1.0f, 1.0f, 1.0f), 0.2f);
+				GetActor().GetService<DebugDraw>()->Arrow(startPosition, endPosition, Color::Cyan, 0.2f);
 			}
 		}
 	}

@@ -880,7 +880,7 @@ namespace SeedCore
 							vertex.weights_ = Vector4(controlPointWeights[slotBase + 0], controlPointWeights[slotBase + 1], controlPointWeights[slotBase + 2], controlPointWeights[slotBase + 3]);
 							if (vertex.weights_.x + vertex.weights_.y + vertex.weights_.z + vertex.weights_.w <= 0.0f)
 							{
-								vertex.weights_ = Vector4(1.0f, 0.0f, 0.0f, 0.0f);
+								vertex.weights_ = Vector4::UnitX;
 							}
 
 							crister.geometry_.vertexMorphSource_.push_back(static_cast<Uint32>(crister.geometry_.vertices_.size() - 1));
@@ -1165,7 +1165,7 @@ namespace SeedCore
 					}
 					if (material.baseColorTextureIndex_ != 0xFFFFFFFF)
 					{
-						material.baseColor_ = Color(1.0f, 1.0f, 1.0f, 1.0f);
+						material.baseColor_ = Color::White;
 					}
 
 					FbxProperty emissiveProperty = fbxMaterial->FindProperty(FbxSurfaceMaterial::sEmissive);

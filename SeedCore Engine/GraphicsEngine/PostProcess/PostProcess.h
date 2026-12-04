@@ -90,7 +90,7 @@ namespace SeedCore
 
 		SC_REFLECTION_FIELD_CONDITION(enabled_)
 		SC_REFLECTION_FIELD_EX("色")
-		Color color_ = { 0.0f, 0.0f, 0.0f, 1.0f };
+		Color color_ = Color::Black;
 	};
 
 	struct BloomSettings
@@ -138,7 +138,7 @@ namespace SeedCore
 
 		SC_REFLECTION_FIELD_CONDITION(enabled_)
 		SC_REFLECTION_FIELD_EX("色")
-		Color tint_ = { 0.35f, 0.6f, 1.0f, 1.0f };
+		Color tint_ = Color(0.35f, 0.6f, 1.0f, 1.0f);
 	};
 
 	struct LensFlareSettings

@@ -56,7 +56,7 @@ namespace SeedCore
 
 		SC_REFLECTION_FIELD_CONDITION(enable_)
 		SC_REFLECTION_FIELD_EX("フォグの散乱色")
-		Color fogAlbedo_ = { 1.0f, 1.0f, 1.0f, 1.0f };
+		Color fogAlbedo_ = Color::White;
 
 		SC_REFLECTION_FIELD_CONDITION(enable_&& technique_ == VolumetricLightTechnique::Raytracing)
 		SC_REFLECTION_FIELD_EX("レイトレーシングボリュームライト")

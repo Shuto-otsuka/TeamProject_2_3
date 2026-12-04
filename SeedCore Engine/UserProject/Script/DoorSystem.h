@@ -37,7 +37,7 @@ private:
 	SeedCore::Actor thirdPersonCameraActor_;
 	SeedCore::Actor firstPersonCameraActor_;
 
-	SeedCore::Vector3 cachePosition_ = { 0.0f,0.0f,0.0f };
+	SeedCore::Vector3 cachePosition_ = SeedCore::Vector3::Zero;
 
 	SeedCore::Quaternion cacheRotation_ = SeedCore::Quaternion::Identity;
 

@@ -5,7 +5,7 @@ namespace SeedCore
 {
 	struct SplashConstantBuffer
 	{
-		Vector2 screenSize_ = { 1.0f, 1.0f };
+		Vector2 screenSize_ = Vector2::One;
 
 		Float alpha_ = 1.0f;
 

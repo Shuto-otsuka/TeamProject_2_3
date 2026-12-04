@@ -42,7 +42,7 @@ namespace SeedCore
 
 		SC_REFLECTION_FIELD_CONDITION(enable_)
 		SC_REFLECTION_FIELD_EX("透けた光の色")
-		Color subsurfaceColor_ = { 1.0f,0.35f,0.25f,1.0f };
+		Color subsurfaceColor_ = Color(1.0f, 0.35f, 0.25f, 1.0f);
 
 		SC_REFLECTION_FIELD_CONDITION(enable_&& technique_ == SubsurfaceScatteringTechnique::Raytracing)
 		SC_REFLECTION_FIELD_EX("レイトレーシングサブサーフェススキャターリング")

@@ -15,10 +15,10 @@ namespace SeedCore
 		Float weight_ = 1.0f;
 
 		SC_REFLECTION_FIELD_EX("位置オフセット")
-		Vector3 positionOffset_ = { 0.0f, 0.0f, 0.0f };
+		Vector3 positionOffset_ = Vector3::Zero;
 
 		SC_REFLECTION_FIELD_EX("回転オフセット(オイラー角)")
-		Vector3 rotationOffset_ = { 0.0f, 0.0f, 0.0f };
+		Vector3 rotationOffset_ = Vector3::Zero;
 	};
 	REGISTER_COMPONENT(ParentConstraint, "Animation");
 }

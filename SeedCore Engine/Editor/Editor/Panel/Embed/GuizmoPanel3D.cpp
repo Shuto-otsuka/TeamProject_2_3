@@ -198,7 +198,7 @@ namespace SeedCore
 					bounds = Vector4(minValues[uIndex], minValues[vIndex], maxValues[uIndex], maxValues[vIndex]);
 				}
 
-				Vector2 mouseFrame = Vector2(0.0f, 0.0f);
+				Vector2 mouseFrame = Vector2::Zero;
 				Bool mouseOnPlane = false;
 				Float rayFacing = rayDirection.Dot(axisN);
 				if (std::abs(rayFacing) > 0.0001f)
@@ -213,14 +213,14 @@ namespace SeedCore
 				}
 
 				Vector2 fixedPoint = Vector2((bounds.x + bounds.z) * 0.5f, (bounds.y + bounds.w) * 0.5f);
-				Vector2 rectScale = Vector2(1.0f, 1.0f);
-				Vector2 rectMove = Vector2(0.0f, 0.0f);
+				Vector2 rectScale = Vector2::One;
+				Vector2 rectMove = Vector2::Zero;
 
 				if (dragActive_)
 				{
 					Int32 sideX = (rectHandle_ - 1) % 3 - 1;
 					Int32 sideY = (rectHandle_ - 1) / 3 - 1;
-					Vector2 dragDelta = mouseOnPlane ? mouseFrame - rectDragMouse_ : Vector2(0.0f, 0.0f);
+					Vector2 dragDelta = mouseOnPlane ? mouseFrame - rectDragMouse_ : Vector2::Zero;
 
 					if (sideX == 0 && sideY == 0)
 					{

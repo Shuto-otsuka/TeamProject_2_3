@@ -82,7 +82,7 @@ namespace SeedCore
 					Vector3 axis = start.Cross(randomVector);
 					if (axis.LengthSq() < 0.0001f)
 					{
-						axis = Vector3(1.0f, 0.0f, 0.0f);
+						axis = Vector3::UnitX;
 					}
 					axis.Normalize();
 

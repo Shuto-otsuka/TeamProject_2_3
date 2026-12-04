@@ -5,11 +5,11 @@ namespace SeedCore
 {
 	struct HUDComposeConstantBuffer
 	{
-		Vector4 outputRect_ = { 0.0f, 0.0f, 1.0f, 1.0f };
+		Vector4 outputRect_ = Vector4(0.0f, 0.0f, 1.0f, 1.0f);
 
 		Float fade_ = 0.0f;
 
-		Vector3 background_ = { 0.0f, 0.0f, 0.0f };
+		Vector3 background_ = Vector3::Zero;
 	};
 	SC_STATIC_ASSERT(HUDComposeConstantBuffer, 32, "Shape/HUD/HUDOutputPS.hlsl");
 

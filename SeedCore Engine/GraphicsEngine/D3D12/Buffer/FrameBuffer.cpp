@@ -7,7 +7,7 @@
 
 namespace SeedCore
 {
-	FrameBuffer::FrameBuffer(ID3D12Device* device, DescriptorHeap* renderTargetViewHeap, BindlessHeap* shaderResourceViewHeap, Uint32 width, Uint32 height, DXGI_FORMAT format, DescriptorHeap* depthStencilViewHeap, Float optimizedClearColorR, Float optimizedClearColorG, Float optimizedClearColorB, Float optimizedClearColorA) :format_(format), optimizedClearColorR_(optimizedClearColorR), optimizedClearColorG_(optimizedClearColorG), optimizedClearColorB_(optimizedClearColorB), optimizedClearColorA_(optimizedClearColorA), renderTargetViewHeap_(renderTargetViewHeap), depthStencilViewHeap_(depthStencilViewHeap)
+	FrameBuffer::FrameBuffer(ID3D12Device* device, DescriptorHeap* renderTargetViewHeap, BindlessHeap* shaderResourceViewHeap, Uint32 width, Uint32 height, DXGI_FORMAT format, DescriptorHeap* depthStencilViewHeap, const Color& optimizedClearColor) :format_(format), optimizedClearColor_(optimizedClearColor), renderTargetViewHeap_(renderTargetViewHeap), depthStencilViewHeap_(depthStencilViewHeap)
 	{
 		CreateResources(device, shaderResourceViewHeap, width, height);
 	}
@@ -31,10 +31,10 @@ namespace SeedCore
 
 		D3D12_CLEAR_VALUE clearValue{};
 		clearValue.Format = format_;
-		clearValue.Color[0] = optimizedClearColorR_;
-		clearValue.Color[1] = optimizedClearColorG_;
-		clearValue.Color[2] = optimizedClearColorB_;
-		clearValue.Color[3] = optimizedClearColorA_;
+		clearValue.Color[0] = optimizedClearColor_.r;
+		clearValue.Color[1] = optimizedClearColor_.g;
+		clearValue.Color[2] = optimizedClearColor_.b;
+		clearValue.Color[3] = optimizedClearColor_.a;
 		hr = device->CreateCommittedResource(&heapProperties, D3D12_HEAP_FLAG_NONE, &resourceDesc, D3D12_RESOURCE_STATE_COMMON, &clearValue, IID_PPV_ARGS(&bufferResource_));
 		SC_HR_CHECK(hr, "フレームバッファの生成に失敗しました");
 #if SC_DEBUG
@@ -150,17 +150,11 @@ namespace SeedCore
 		cmdList->Get()->RSSetScissorRects(1, &scissorRect);
 	}
 
-	void FrameBuffer::Clear(D3D12CommandList* cmdList, Color color)
+	void FrameBuffer::Clear(D3D12CommandList* cmdList, const Color& color)
 	{
-		Clear(cmdList, color.r, color.g, color.b, color.a);
-	}
-
-	void FrameBuffer::Clear(D3D12CommandList* cmdList, Float colorR, Float colorG, Float colorB, Float colorA)
-	{
-		const Float color[4] = { colorR, colorG, colorB, colorA };
 		D3D12_CPU_DESCRIPTOR_HANDLE renderTargetViewHandle = renderTargetViewHeap_->CPUHandle(renderTargetViewIndex_);
 
-		cmdList->Get()->ClearRenderTargetView(renderTargetViewHandle, color, 0, nullptr);
+		cmdList->Get()->ClearRenderTargetView(renderTargetViewHandle, &color.r, 0, nullptr);
 
 		if (depthStencilViewHeap_)
 		{

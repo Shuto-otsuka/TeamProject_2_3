@@ -13,11 +13,11 @@ namespace SeedCore
 
 		Float heightReference_ = 0.0f;
 
-		Vector3 fogAlbedo_ = { 1.0f, 1.0f, 1.0f };
+		Vector3 fogAlbedo_ = Vector3::One;
 
 		Float scatteringG_ = 0.7f;
 
-		Vector3 jitter_ = { 0.0f, 0.0f, 0.0f };
+		Vector3 jitter_ = Vector3::Zero;
 
 		Float rayTMax_ = 2000.0f;
 

@@ -66,21 +66,21 @@ namespace SeedCore
 		Matrix NonJitterViewProjection()const;
 
 	private:
-		Vector3 eye_ = { 0,0,-10 };
+		Vector3 eye_ = Vector3(0.0f, 0.0f, -10.0f);
 
-		Vector3 focus_ = { 0,0,0 };
+		Vector3 focus_ = Vector3::Zero;
 
-		Vector3 up_ = { 0,1,0 };
+		Vector3 up_ = Vector3::Up;
 
-		Vector3 forward_ = { 0,0,1 };
+		Vector3 forward_ = Vector3::Forward;
 
-		Vector3 right_ = { 1,0,0 };
+		Vector3 right_ = Vector3::Right;
 
 		Bool focusing_ = false;
-		Vector3 focusStartEye_ = { 0,0,0 };
-		Vector3 focusStartFocus_ = { 0,0,0 };
-		Vector3 focusTargetEye_ = { 0,0,0 };
-		Vector3 focusTargetFocus_ = { 0,0,0 };
+		Vector3 focusStartEye_ = Vector3::Zero;
+		Vector3 focusStartFocus_ = Vector3::Zero;
+		Vector3 focusTargetEye_ = Vector3::Zero;
+		Vector3 focusTargetFocus_ = Vector3::Zero;
 		Float focusElapsed_ = 0.0f;
 		Float focusDuration_ = 0.35f;
 
@@ -92,7 +92,7 @@ namespace SeedCore
 
 		Float aspectRatio_ = 16.0f / 9.0f;
 
-		Vector2 jitter_ = { 0.5f,0.5f };
+		Vector2 jitter_ = Vector2(0.5f, 0.5f);
 
 		Uint32 frameIndex_ = 0;
 
@@ -120,4 +120,4 @@ namespace SeedCore
 
 		Float height_ = 720.0f;
 	};
-}
+}

@@ -46,7 +46,7 @@ namespace SeedCore
 	private:
 		/// [JP] 前のフレームの場所。動く速さを出すのに使う
 		/// [EN] Where it was last frame, used to work out how fast it moves
-		Vector3 previousPosition_ = { 0.0f, 0.0f, 0.0f };
+		Vector3 previousPosition_ = Vector3::Zero;
 	};
 	REGISTER_COMPONENT(AudioListener, "Audio");
 }

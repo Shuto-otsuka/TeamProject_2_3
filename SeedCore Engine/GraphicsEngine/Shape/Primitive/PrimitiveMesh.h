@@ -40,11 +40,11 @@ namespace SeedCore
 	private:
 		struct Point
 		{
-			Vector3 position_ = { 0.0f, 0.0f, 0.0f };
+			Vector3 position_ = Vector3::Zero;
 
-			Vector3 normal_ = { 0.0f, 0.0f, 1.0f };
+			Vector3 normal_ = Vector3::UnitZ;
 
-			Vector2 texcoord_ = { 0.0f, 0.0f };
+			Vector2 texcoord_ = Vector2::Zero;
 		};
 
 	private:

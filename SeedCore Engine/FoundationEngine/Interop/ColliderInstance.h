@@ -16,12 +16,12 @@ namespace SeedCore
 	{
 		ColliderKind kind_ = ColliderKind::Box;
 
-		Vector3 position_ = { 0.0f, 0.0f, 0.0f };
+		Vector3 position_ = Vector3::Zero;
 
 		Quaternion rotation_ = Quaternion::Identity;
 
-		Vector3 dimensions_ = { 0.0f, 0.0f, 0.0f };
+		Vector3 dimensions_ = Vector3::Zero;
 
-		Color color_ = { 1.0f, 1.0f, 1.0f, 1.0f };
+		Color color_ = Color::White;
 	};
 }

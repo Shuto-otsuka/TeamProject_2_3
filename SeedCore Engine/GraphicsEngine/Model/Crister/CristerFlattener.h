@@ -39,8 +39,8 @@ namespace SeedCore
 
 		Bool skinVerticesBuilt_ = false;
 
-		Vector3 placedPositionMin_ = { 0.0f, 0.0f, 0.0f };
+		Vector3 placedPositionMin_ = Vector3::Zero;
 
-		Vector3 placedPositionExtent_ = { 1.0f, 1.0f, 1.0f };
+		Vector3 placedPositionExtent_ = Vector3::One;
 	};
 }

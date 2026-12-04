@@ -176,8 +176,8 @@ namespace SeedCore
 
 			HandlePicking(screenPosition, imageWidth, imageHeight);
 
-			Vector2 cachePosition = { screenPosition.x, screenPosition.y };
-			Vector2 cacheSize = { imageWidth, imageHeight };
+			Vector2 cachePosition = Vector2(screenPosition.x, screenPosition.y);
+			Vector2 cacheSize = Vector2(imageWidth, imageHeight);
 
 			ImGui::PushClipRect(ImVec2(screenPosition.x, screenPosition.y), ImVec2(screenPosition.x + imageWidth, screenPosition.y + imageHeight), true);
 			guizmoPanel_.Draw(cachePosition, cacheSize);
@@ -200,7 +200,7 @@ namespace SeedCore
 			if (mouseInImage && ImGui::IsMouseClicked(ImGuiMouseButton_Left) && !ImGuizmo::IsUsing() && !ImGuizmo::IsOver() && !guizmoPanel_.RectToolActive())
 			{
 				boxSelectPending_ = true;
-				boxSelectStart_ = mouse;
+				boxSelectStart_ = Vector2(mouse.x, mouse.y);
 			}
 			return;
 		}

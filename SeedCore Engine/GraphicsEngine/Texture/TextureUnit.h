@@ -33,15 +33,15 @@ namespace SeedCore
 		{
 			TextureDisplay display_ = TextureDisplay::Sprite;
 			Uint32 textureIndex_ = SC_INVALID;
-			Vector2 textureSize_ = { 0.0f, 0.0f };
-			Vector2 textureDimension_ = { 0.0f, 0.0f };
-			Vector2 texturePosition_ = { 0.0f, 0.0f };
-			Vector2 pivot_ = { 0.0f, 0.0f };
+			Vector2 textureSize_ = Vector2::Zero;
+			Vector2 textureDimension_ = Vector2::Zero;
+			Vector2 texturePosition_ = Vector2::Zero;
+			Vector2 pivot_ = Vector2::Zero;
 			Float fontSize_ = 0.0f;
 			Float letterSpacing_ = 0.0f;
 			Float lineSpacing_ = 0.0f;
 			Uint32 shadow_ = 0;
-			Vector2 shadowOffset_ = { 0.0f, 0.0f };
+			Vector2 shadowOffset_ = Vector2::Zero;
 		};
 
 		struct Slot
