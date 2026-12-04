@@ -59,7 +59,5 @@ namespace SeedCore
 		DynamicArray<RenderUploadEntry> entries_;
 
 		DynamicArray<RenderResizeEntry> resizes_;
-
-		Uint32 current_ = 0;
 	};
 }

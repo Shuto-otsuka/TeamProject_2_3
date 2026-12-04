@@ -3,8 +3,8 @@
 
 namespace SeedCore
 {
-	struct RenderGraphImport;
 	struct GraphicsResourceSystem;
+	struct RenderGraphImport;
 
 	class World;
 

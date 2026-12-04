@@ -292,7 +292,7 @@
     <ClCompile Include="World\ECS\System\TransformSystem.cpp">
       <Filter>World\ECS\System</Filter>
     </ClCompile>
-    <ClCompile Include="World\Layer\LayerCollisionMatrix.cpp">
+    <ClCompile Include="World\Layer\LayerMatrix.cpp">
       <Filter>World\Layer</Filter>
     </ClCompile>
     <ClCompile Include="World\Layer\LayerRegistry.cpp">
@@ -827,7 +827,7 @@
     <ClInclude Include="World\ECS\System\TransformSystem.h">
       <Filter>World\ECS\System</Filter>
     </ClInclude>
-    <ClInclude Include="World\Layer\LayerCollisionMatrix.h">
+    <ClInclude Include="World\Layer\LayerMatrix.h">
       <Filter>World\Layer</Filter>
     </ClInclude>
     <ClInclude Include="World\Layer\LayerRegistry.h">

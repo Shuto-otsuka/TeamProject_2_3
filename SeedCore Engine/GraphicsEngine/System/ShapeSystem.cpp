@@ -50,7 +50,7 @@ namespace SeedCore
 			const Position* position = actor.GetComponent<Position>();
 			const Rotation* rotation = actor.GetComponent<Rotation>();
 
-			Vector3 eye = position ? Transform::Vector(*position) : Vector3(0.0f, 0.0f, 0.0f);
+			Vector3 eye = position ? Transform::Vector(*position) : Vector3::Zero;
 			Quaternion orientation = rotation ? Transform::Quat(*rotation) : Quaternion::Identity;
 
 			Float length = Min(camera->farPlane_, frustumLength_);
@@ -101,7 +101,7 @@ namespace SeedCore
 			const Position* position = actor.GetComponent<Position>();
 			const Rotation* rotation = actor.GetComponent<Rotation>();
 
-			Vector3 eye = position ? Transform::Vector(*position) : Vector3(0.0f, 0.0f, 0.0f);
+			Vector3 eye = position ? Transform::Vector(*position) : Vector3::Zero;
 			Quaternion orientation = rotation ? Transform::Quat(*rotation) : Quaternion::Identity;
 
 			Float length = frustumLength_;
@@ -321,6 +321,7 @@ namespace SeedCore
 					shape.textureID_ = component.textureID_;
 					shape.uvScale_ = component.uvScale_;
 					shape.uvOffset_ = component.uvOffset_;
+					shape.layer_ = static_cast<Uint32>(actor.Layer());
 					shapes_.push_back(shape);
 				});
 		};

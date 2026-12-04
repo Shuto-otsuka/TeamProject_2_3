@@ -1,4 +1,5 @@
 #include <GraphicsEngine/RenderGraph/RenderGraph.h>
+#include <GraphicsEngine/RenderGraph/RenderFallback.h>
 #include <GraphicsEngine/RenderGraph/RenderGraphMemory.h>
 #include <GraphicsEngine/RenderGraph/RenderDevice.h>
 #include <GraphicsEngine/RenderGraph/RenderPass.h>
@@ -133,15 +134,16 @@ namespace SeedCore
 					}
 					for (const RenderGraphAccess& write : from.accesses_)
 					{
-						Bool initialize = write.type_ == RenderAccessType::Write || write.type_ == RenderAccessType::Target || write.type_ == RenderAccessType::DepthWrite;
-						if (!initialize && write.type_ != RenderAccessType::Append)
+						Bool define = write.version_ == RenderAccessVersion::Define;
+						if (!define && write.version_ != RenderAccessVersion::Modify && write.version_ != RenderAccessVersion::Accumulate)
 						{
 							continue;
 						}
 						for (const RenderGraphAccess& read : to.accesses_)
 						{
-							Bool reads = read.type_ == RenderAccessType::Read || read.type_ == RenderAccessType::Constant || read.type_ == RenderAccessType::DepthTest;
-							if (read.resourceName_ == write.resourceName_ && (reads || (initialize && read.type_ == RenderAccessType::Append)))
+							Bool reads = read.version_ == RenderAccessVersion::Current;
+							Bool follows = define && (read.version_ == RenderAccessVersion::Modify || read.version_ == RenderAccessVersion::Accumulate);
+							if (read.resourceName_ == write.resourceName_ && (reads || follows))
 							{
 								reach[fromIndex * count + toIndex] = true;
 							}
@@ -179,8 +181,8 @@ namespace SeedCore
 					{
 						for (const RenderGraphAccess& otherAccess : other.accesses_)
 						{
-							Bool write = access.type_ == RenderAccessType::Write || access.type_ == RenderAccessType::Target || access.type_ == RenderAccessType::DepthWrite;
-							Bool otherWrite = otherAccess.type_ == RenderAccessType::Write || otherAccess.type_ == RenderAccessType::Target || otherAccess.type_ == RenderAccessType::DepthWrite;
+							Bool write = access.version_ == RenderAccessVersion::Define || access.version_ == RenderAccessVersion::Modify;
+							Bool otherWrite = otherAccess.version_ == RenderAccessVersion::Define || otherAccess.version_ == RenderAccessVersion::Modify;
 							if (write && otherWrite && access.resourceName_ == otherAccess.resourceName_)
 							{
 								SC_LOG_ERROR("RenderGraph: {} と {} が同じ区切りで {} に書いていて、どちらが先か決まりません", stage.stageName_.c_str(), other.stageName_.c_str(), access.resourceName_.c_str());
@@ -256,25 +258,29 @@ namespace SeedCore
 			resource.renderTarget_ = false;
 			resource.depthStencil_ = false;
 			resource.history_ = false;
-			resource.passThroughIndex_ = SC_INVALID;
-			if ((resource.fallback_ == RenderFallback::Zero && resource.desc_.shape_ == RenderResourceShape::Constant) || ((resource.fallback_ == RenderFallback::One || resource.fallback_ == RenderFallback::Alpha) && resource.desc_.shape_ != RenderResourceShape::Texture2D))
+			resource.fallbackIndex_ = SC_INVALID;
+			if (!resource.fallback_)
 			{
-				SC_LOG_ERROR("RenderGraph: {} の形では、このフォールバックは使えません", resource.resourceName_.c_str());
+				continue;
 			}
-			if (resource.passThroughName_.view().empty())
+			if (resource.fallback_->Kind() == RenderResourceKind::Fallback)
 			{
+				if ((*resource.fallback_ == RenderFallback::Zero && resource.desc_.shape_ == RenderResourceShape::Constant) || ((*resource.fallback_ == RenderFallback::One || *resource.fallback_ == RenderFallback::Alpha) && resource.desc_.shape_ != RenderResourceShape::Texture2D))
+				{
+					SC_LOG_ERROR("RenderGraph: {} の形では、このフォールバックは使えません", resource.resourceName_.c_str());
+				}
 				continue;
 			}
 			for (Size resourceIndex = 0;resourceIndex < resources_.size();++resourceIndex)
 			{
-				if (resources_[resourceIndex].resourceName_ == resource.passThroughName_)
+				if (std::string_view(resources_[resourceIndex].resourceName_.c_str()) == resource.fallback_->ResourceName())
 				{
-					resource.passThroughIndex_ = static_cast<Uint32>(resourceIndex);
+					resource.fallbackIndex_ = static_cast<Uint32>(resourceIndex);
 				}
 			}
-			if (resource.passThroughIndex_ == SC_INVALID)
+			if (resource.fallbackIndex_ == SC_INVALID)
 			{
-				SC_LOG_ERROR("RenderGraph: {} の素通し元 {} が宣言されていません", resource.resourceName_.c_str(), resource.passThroughName_.c_str());
+				SC_LOG_ERROR("RenderGraph: {} のフォールバック {} が宣言されていません", resource.resourceName_.c_str(), resource.fallback_->ResourceName().data());
 			}
 		}
 
@@ -300,24 +306,24 @@ namespace SeedCore
 					SC_LOG_ERROR("RenderGraph: Frame の {} が View 範囲の {} を使っています", stage.stageName_.c_str(), access.resourceName_.c_str());
 				}
 				RenderGraphResource& resource = resources_[access.index_];
-				resource.shaderResource_ = resource.shaderResource_ || access.type_ == RenderAccessType::Read || access.type_ == RenderAccessType::History;
-				resource.unorderedAccess_ = resource.unorderedAccess_ || access.type_ == RenderAccessType::Write || access.type_ == RenderAccessType::Append;
-				resource.renderTarget_ = resource.renderTarget_ || access.type_ == RenderAccessType::Target;
+				resource.shaderResource_ = resource.shaderResource_ || access.type_ == RenderAccessType::ShaderResource;
+				resource.unorderedAccess_ = resource.unorderedAccess_ || access.type_ == RenderAccessType::UnorderedAccess;
+				resource.renderTarget_ = resource.renderTarget_ || access.type_ == RenderAccessType::RenderTarget;
 				resource.depthStencil_ = resource.depthStencil_ || access.type_ == RenderAccessType::DepthWrite || access.type_ == RenderAccessType::DepthTest;
-				resource.history_ = resource.history_ || access.type_ == RenderAccessType::History;
+				resource.history_ = resource.history_ || access.version_ == RenderAccessVersion::Previous;
 			}
 		}
 
 		for (const RenderGraphResource& resource : resources_)
 		{
-			Uint32 source = resource.passThroughIndex_;
+			Uint32 source = resource.fallbackIndex_;
 			while (source != SC_INVALID)
 			{
 				RenderGraphResource& target = resources_[source];
 				target.shaderResource_ = target.shaderResource_ || resource.shaderResource_;
 				target.unorderedAccess_ = target.unorderedAccess_ || resource.unorderedAccess_;
 				target.renderTarget_ = target.renderTarget_ || resource.renderTarget_;
-				source = target.passThroughIndex_;
+				source = target.fallbackIndex_;
 			}
 		}
 
@@ -325,7 +331,7 @@ namespace SeedCore
 		{
 			for (const RenderGraphAccess& access : stages_[stageIndex].accesses_)
 			{
-				if (access.index_ == SC_INVALID || (access.type_ != RenderAccessType::Read && access.type_ != RenderAccessType::Constant && access.type_ != RenderAccessType::DepthTest))
+				if (access.index_ == SC_INVALID || access.version_ != RenderAccessVersion::Current)
 				{
 					continue;
 				}
@@ -335,7 +341,7 @@ namespace SeedCore
 				{
 					for (const RenderGraphAccess& other : stages_[otherIndex].accesses_)
 					{
-						if (other.index_ != access.index_ || (other.type_ != RenderAccessType::Write && other.type_ != RenderAccessType::Append && other.type_ != RenderAccessType::Target && other.type_ != RenderAccessType::DepthWrite))
+						if (other.index_ != access.index_ || (other.type_ != RenderAccessType::UnorderedAccess && other.type_ != RenderAccessType::RenderTarget && other.type_ != RenderAccessType::DepthWrite))
 						{
 							continue;
 						}
@@ -364,7 +370,7 @@ namespace SeedCore
 						Bool laterReads = false;
 						for (const RenderGraphAccess& laterAccess : stages_[laterIndex].accesses_)
 						{
-							if (laterAccess.index_ == access.index_ && laterAccess.type_ == access.type_)
+							if (laterAccess.index_ == access.index_ && laterAccess.type_ == access.type_ && laterAccess.version_ == access.version_)
 							{
 								laterReads = true;
 							}
@@ -373,7 +379,7 @@ namespace SeedCore
 						{
 							for (const RenderGraphAccess& other : stages_[writerIndex].accesses_)
 							{
-								if (other.index_ == access.index_ && (other.type_ == RenderAccessType::Write || other.type_ == RenderAccessType::Append || other.type_ == RenderAccessType::Target || other.type_ == RenderAccessType::DepthWrite))
+								if (other.index_ == access.index_ && (other.type_ == RenderAccessType::UnorderedAccess || other.type_ == RenderAccessType::RenderTarget || other.type_ == RenderAccessType::DepthWrite))
 								{
 									readLater = true;
 								}
@@ -446,8 +452,8 @@ namespace SeedCore
 				if (desc.scale_ != RenderResourceScale::Fixed && resource.scope_ == RenderResourceScope::View)
 				{
 					const RenderView& view = scene.views_[viewIndex];
-					Uint32 baseWidth = desc.scale_ == RenderResourceScale::Render ? view.renderWidth_ : view.displayWidth_;
-					Uint32 baseHeight = desc.scale_ == RenderResourceScale::Render ? view.renderHeight_ : view.displayHeight_;
+					Uint32 baseWidth = desc.scale_ == RenderResourceScale::Render ? view.renderSize_.x : view.displaySize_.x;
+					Uint32 baseHeight = desc.scale_ == RenderResourceScale::Render ? view.renderSize_.y : view.displaySize_.y;
 					instance.width_ = (baseWidth + desc.divisor_ - 1) / desc.divisor_;
 					Uint32 heightDivisor = desc.heightDivisor_ != 0 ? desc.heightDivisor_ : desc.divisor_;
 					instance.height_ = (baseHeight + heightDivisor - 1) / heightDivisor;
@@ -467,8 +473,8 @@ namespace SeedCore
 				Uint32 view = resources_[access.index_].scope_ == RenderResourceScope::View && pass.view_ != SC_INVALID ? pass.view_ : 0;
 				RenderGraphInstance& instance = instances_[access.index_ * RenderViewCount + view];
 				instance.accessed_ = true;
-				Bool addition = access.type_ == RenderAccessType::Append || access.type_ == RenderAccessType::Target;
-				instance.written_ = instance.written_ || access.type_ == RenderAccessType::Write || access.type_ == RenderAccessType::DepthWrite || (addition && resources_[access.index_].passThroughIndex_ == SC_INVALID);
+				Bool addition = access.version_ == RenderAccessVersion::Accumulate || access.version_ == RenderAccessVersion::Modify || access.type_ == RenderAccessType::RenderTarget;
+				instance.written_ = instance.written_ || (access.version_ == RenderAccessVersion::Define && access.type_ != RenderAccessType::RenderTarget) || (addition && resources_[access.index_].fallbackIndex_ == SC_INVALID);
 			}
 		}
 
@@ -483,13 +489,13 @@ namespace SeedCore
 			{
 				continue;
 			}
-			if (resource.passThroughIndex_ != SC_INVALID)
+			if (resource.fallbackIndex_ != SC_INVALID)
 			{
-				Uint32 view = resources_[resource.passThroughIndex_].scope_ == RenderResourceScope::View ? instance.view_ : 0;
-				instance.target_ = resource.passThroughIndex_ * RenderViewCount + view;
+				Uint32 view = resources_[resource.fallbackIndex_].scope_ == RenderResourceScope::View ? instance.view_ : 0;
+				instance.target_ = resource.fallbackIndex_ * RenderViewCount + view;
 				continue;
 			}
-			instance.fallback_ = resource.fallback_;
+			instance.fallback_ = resource.fallback_ && resource.fallback_->Kind() == RenderResourceKind::Fallback ? resource.fallback_ : nullptr;
 		}
 
 		for (const RenderGraphInstance& instance : instances_)
@@ -532,7 +538,7 @@ namespace SeedCore
 		for (Size instanceIndex = 0;instanceIndex < instances_.size();++instanceIndex)
 		{
 			RenderGraphInstance& instance = instances_[instanceIndex];
-			if (instance.resource_ == SC_INVALID || !instance.accessed_ || instance.target_ != SC_INVALID || instance.fallback_ != RenderFallback::None)
+			if (instance.resource_ == SC_INVALID || !instance.accessed_ || instance.target_ != SC_INVALID || instance.fallback_ != nullptr)
 			{
 				continue;
 			}
@@ -650,7 +656,7 @@ namespace SeedCore
 				const RenderUploadEntry* entry = upload_.FindUpload(resource.resourceName_, kind);
 				if (!entry)
 				{
-					instance.fallback_ = resource.fallback_;
+					instance.fallback_ = resource.fallback_ && resource.fallback_->Kind() == RenderResourceKind::Fallback ? resource.fallback_ : nullptr;
 					continue;
 				}
 				instance.allocation_ = static_cast<Uint32>(uploads_.size());
@@ -670,7 +676,7 @@ namespace SeedCore
 				}
 				if (instance.allocation_ == SC_INVALID)
 				{
-					instance.fallback_ = resource.fallback_;
+					instance.fallback_ = resource.fallback_ && resource.fallback_->Kind() == RenderResourceKind::Fallback ? resource.fallback_ : nullptr;
 				}
 			}
 		}
@@ -764,7 +770,7 @@ namespace SeedCore
 				{
 					memories = std::span<RenderGraphAllocation>(dynamics_[access.index_]);
 				}
-				else if (access.type_ == RenderAccessType::History)
+				else if (access.version_ == RenderAccessVersion::Previous)
 				{
 					if (instance.history_ != SC_INVALID)
 					{
@@ -781,7 +787,7 @@ namespace SeedCore
 				}
 
 				D3D12_RESOURCE_STATES required = D3D12_RESOURCE_STATE_DEPTH_READ;
-				if (access.type_ == RenderAccessType::Read || access.type_ == RenderAccessType::History)
+				if (access.type_ == RenderAccessType::ShaderResource)
 				{
 					required = copy ? D3D12_RESOURCE_STATE_COPY_SOURCE : pixel ? D3D12_RESOURCE_STATE_ALL_SHADER_RESOURCE : D3D12_RESOURCE_STATE_NON_PIXEL_SHADER_RESOURCE;
 					if ((resource.desc_.shape_ == RenderResourceShape::StaticBuffer || resource.desc_.shape_ == RenderResourceShape::DynamicBuffer) && !copy)
@@ -789,15 +795,15 @@ namespace SeedCore
 						required |= D3D12_RESOURCE_STATE_INDIRECT_ARGUMENT;
 					}
 				}
-				else if (access.type_ == RenderAccessType::Constant)
+				else if (access.type_ == RenderAccessType::ConstantBuffer)
 				{
 					required = D3D12_RESOURCE_STATE_VERTEX_AND_CONSTANT_BUFFER;
 				}
-				else if (access.type_ == RenderAccessType::Write || access.type_ == RenderAccessType::Append)
+				else if (access.type_ == RenderAccessType::UnorderedAccess)
 				{
 					required = copy ? D3D12_RESOURCE_STATE_COPY_DEST : D3D12_RESOURCE_STATE_UNORDERED_ACCESS;
 				}
-				else if (access.type_ == RenderAccessType::Target)
+				else if (access.type_ == RenderAccessType::RenderTarget)
 				{
 					required = D3D12_RESOURCE_STATE_RENDER_TARGET;
 				}
@@ -810,7 +816,7 @@ namespace SeedCore
 					required = D3D12_RESOURCE_STATE_RAYTRACING_ACCELERATION_STRUCTURE;
 				}
 
-				Bool write = access.type_ == RenderAccessType::Write || access.type_ == RenderAccessType::Append || access.type_ == RenderAccessType::Target || access.type_ == RenderAccessType::DepthWrite;
+				Bool write = access.type_ == RenderAccessType::UnorderedAccess || access.type_ == RenderAccessType::RenderTarget || access.type_ == RenderAccessType::DepthWrite;
 				D3D12_RESOURCE_STATES readable = D3D12_RESOURCE_STATE_GENERIC_READ | D3D12_RESOURCE_STATE_DEPTH_READ;
 				D3D12_RESOURCE_STATES computable = D3D12_RESOURCE_STATE_VERTEX_AND_CONSTANT_BUFFER | D3D12_RESOURCE_STATE_UNORDERED_ACCESS | D3D12_RESOURCE_STATE_NON_PIXEL_SHADER_RESOURCE | D3D12_RESOURCE_STATE_INDIRECT_ARGUMENT | D3D12_RESOURCE_STATE_COPY_DEST | D3D12_RESOURCE_STATE_COPY_SOURCE | D3D12_RESOURCE_STATE_RAYTRACING_ACCELERATION_STRUCTURE;
 				for (RenderGraphAllocation& allocation : memories)
@@ -975,7 +981,7 @@ namespace SeedCore
 			Uint64 cursor = *offset;
 			for (const RenderGraphAccess& access : stage.accesses_)
 			{
-				if (access.type_ == RenderAccessType::Target || access.type_ == RenderAccessType::DepthWrite || access.type_ == RenderAccessType::DepthTest)
+				if (access.type_ == RenderAccessType::RenderTarget || access.type_ == RenderAccessType::DepthWrite || access.type_ == RenderAccessType::DepthTest)
 				{
 					continue;
 				}
@@ -985,23 +991,23 @@ namespace SeedCore
 					const RenderGraphResource& resource = resources_[access.index_];
 					Uint32 view = resource.scope_ == RenderResourceScope::View && pass.view_ != SC_INVALID ? pass.view_ : 0;
 					const RenderGraphInstance& instance = instances_[access.index_ * RenderViewCount + view];
-					const RenderGraphAllocation* memory = access.type_ == RenderAccessType::History && instance.history_ != SC_INVALID ? &persistent_[instance.history_] : instance.memory_;
+					const RenderGraphAllocation* memory = access.version_ == RenderAccessVersion::Previous && instance.history_ != SC_INVALID ? &persistent_[instance.history_] : instance.memory_;
 					if (resource.desc_.shape_ == RenderResourceShape::DynamicBuffer)
 					{
-						Uint32 table = access.type_ == RenderAccessType::Write || access.type_ == RenderAccessType::Append ? instance.writeTable_ : instance.readTable_;
+						Uint32 table = access.type_ == RenderAccessType::UnorderedAccess ? instance.writeTable_ : instance.readTable_;
 						index = table != SC_INVALID ? uploads_[table].shaderResourceView_ : nulls_[static_cast<Size>(RenderResourceShape::DynamicBuffer)];
 					}
-					else if (instance.fallback_ == RenderFallback::Zero)
+					else if (instance.fallback_ && *instance.fallback_ == RenderFallback::Zero)
 					{
 						index = nulls_[static_cast<Size>(resource.desc_.shape_)];
 					}
-					else if (instance.fallback_ == RenderFallback::One || instance.fallback_ == RenderFallback::Alpha)
+					else if (instance.fallback_ && (*instance.fallback_ == RenderFallback::One || *instance.fallback_ == RenderFallback::Alpha))
 					{
 						Uint32 found = SC_INVALID;
 						for (Size fallbackIndex = 0;fallbackIndex < fallbacks_.size();++fallbackIndex)
 						{
 							const RenderGraphAllocation& allocation = fallbacks_[fallbackIndex].allocation_;
-							if (fallbacks_[fallbackIndex].fallback_ == instance.fallback_ && allocation.width_ == instance.width_ && allocation.height_ == instance.height_)
+							if (*fallbacks_[fallbackIndex].fallback_ == *instance.fallback_ && allocation.width_ == instance.width_ && allocation.height_ == instance.height_)
 							{
 								found = static_cast<Uint32>(fallbackIndex);
 								break;
@@ -1016,7 +1022,7 @@ namespace SeedCore
 							fallback.renderTarget_ = true;
 							RenderGraphFallback& created = fallbacks_.emplace_back();
 							created.fallback_ = instance.fallback_;
-							Float value = instance.fallback_ == RenderFallback::One ? 1.0f : 0.0f;
+							Float value = *instance.fallback_ == RenderFallback::One ? 1.0f : 0.0f;
 							created.allocation_ = RenderGraphMemory::Create(device_, fallback, instance, { value, value, value, 1.0f });
 							created.allocation_.state_ = D3D12_RESOURCE_STATE_COMMON;
 							found = static_cast<Uint32>(fallbacks_.size() - 1);
@@ -1026,7 +1032,7 @@ namespace SeedCore
 					}
 					else if (memory)
 					{
-						index = access.type_ == RenderAccessType::Write || access.type_ == RenderAccessType::Append ? memory->unorderedAccessView_ : memory->shaderResourceView_;
+						index = access.type_ == RenderAccessType::UnorderedAccess ? memory->unorderedAccessView_ : memory->shaderResourceView_;
 					}
 				}
 				bindings.Write(cursor, std::as_bytes(std::span<const Uint32>(&index, 1)));
@@ -1063,7 +1069,7 @@ namespace SeedCore
 			{
 				continue;
 			}
-			Float value = entry.fallback_ == RenderFallback::One ? 1.0f : 0.0f;
+			Float value = *entry.fallback_ == RenderFallback::One ? 1.0f : 0.0f;
 			StaticArray<Float, 4> color = { value,value,value,1.0f };
 			direct.Barrier(fallback.resource_.Get(), D3D12_RESOURCE_STATE_COMMON, D3D12_RESOURCE_STATE_RENDER_TARGET);
 			direct.Get()->ClearRenderTargetView(device_.RenderTargetHeap().CPUHandle(fallback.renderTargetView_), color.data(), 0, nullptr);
@@ -1150,7 +1156,7 @@ namespace SeedCore
 				Uint32 height = 0;
 				for (const RenderGraphAccess& access : stage.accesses_)
 				{
-					if (access.index_ == SC_INVALID || (access.type_ != RenderAccessType::Target && access.type_ != RenderAccessType::DepthWrite && access.type_ != RenderAccessType::DepthTest))
+					if (access.index_ == SC_INVALID || (access.type_ != RenderAccessType::RenderTarget && access.type_ != RenderAccessType::DepthWrite && access.type_ != RenderAccessType::DepthTest))
 					{
 						continue;
 					}
@@ -1160,7 +1166,7 @@ namespace SeedCore
 					{
 						continue;
 					}
-					if (access.type_ == RenderAccessType::Target)
+					if (access.type_ == RenderAccessType::RenderTarget)
 					{
 						targets[targetCount] = device_.RenderTargetHeap().CPUHandle(memory->renderTargetView_);
 						++targetCount;

@@ -5,7 +5,7 @@
 #include <External/JoltPhysics/Jolt/Physics/Collision/BroadPhase/BroadPhaseLayer.h>
 #include <PhysicsEngine/JoltPhysics/JoltLayerdef.h>
 #include <FoundationEngine/World/Layer/LayerRegistry.h>
-#include <FoundationEngine/World/Layer/LayerCollisionMatrix.h>
+#include <FoundationEngine/World/Layer/LayerMatrix.h>
 
 namespace SeedCore::Layers
 {
@@ -318,7 +318,7 @@ namespace SeedCore
 
 				/// [JP] 最後はエディタのレイヤーの組み合わせ表で決める
 				/// [EN] Finally, check the editor's layer table
-				return LayerCollisionMatrix::GetCollide(Layers::UnpackUserLayer(layerA), Layers::UnpackUserLayer(layerB));
+				return LayerMatrix::Linked(LayerRelation::Collide, Layers::UnpackUserLayer(layerA), Layers::UnpackUserLayer(layerB));
 			}
 		};
 

@@ -20,27 +20,27 @@ namespace SeedCore
 
 	void RenderUpload::Reset(Uint32 frame)
 	{
-		current_ = frame % FrameRing::frameCount;
-		buffers_[current_]->Reset();
+		buffers_[FrameRing::Index()]->Reset();
 		entries_.clear();
 		resizes_.clear();
 	}
 
 	void RenderUpload::Write(const RenderResource& resource, RenderViewKind view, std::span<const std::byte> data, Uint64 alignment)
 	{
-		std::optional<Uint64> offset = buffers_[current_]->Allocate((data.size() + D3D12_CONSTANT_BUFFER_DATA_PLACEMENT_ALIGNMENT - 1) / D3D12_CONSTANT_BUFFER_DATA_PLACEMENT_ALIGNMENT * D3D12_CONSTANT_BUFFER_DATA_PLACEMENT_ALIGNMENT, alignment);
+		StagingBuffer& buffer = *buffers_[FrameRing::Index()];
+		std::optional<Uint64> offset = buffer.Allocate((data.size() + D3D12_CONSTANT_BUFFER_DATA_PLACEMENT_ALIGNMENT - 1) / D3D12_CONSTANT_BUFFER_DATA_PLACEMENT_ALIGNMENT * D3D12_CONSTANT_BUFFER_DATA_PLACEMENT_ALIGNMENT, alignment);
 		if (!offset)
 		{
-			SC_LOG_ERROR("RenderUpload: 容量（{} バイト）が足りません（{} に {} バイト）", buffers_[current_]->Size(), resource.Name(), data.size());
+			SC_LOG_ERROR("RenderUpload: 容量（{} バイト）が足りません（{} に {} バイト）", buffer.Size(), resource.ResourceName(), data.size());
 			return;
 		}
-		buffers_[current_]->Write(*offset, data);
-		entries_.push_back(RenderUploadEntry{ String(resource.Name()), view, *offset, data.size() });
+		buffer.Write(*offset, data);
+		entries_.push_back(RenderUploadEntry{ String(resource.ResourceName()), view, *offset, data.size() });
 	}
 
 	void RenderUpload::Resize(const RenderResource& resource, std::span<const Uint32> counts)
 	{
-		resizes_.push_back(RenderResizeEntry{ String(resource.Name()), DynamicArray<Uint32>(counts.begin(),counts.end()) });
+		resizes_.push_back(RenderResizeEntry{ String(resource.ResourceName()), DynamicArray<Uint32>(counts.begin(),counts.end()) });
 	}
 
 	const RenderUploadEntry* RenderUpload::FindUpload(const String& resourceName, RenderViewKind view)const
@@ -69,6 +69,6 @@ namespace SeedCore
 
 	StagingBuffer& RenderUpload::Buffer()const
 	{
-		return *buffers_[current_];
+		return *buffers_[FrameRing::Index()];
 	}
 }

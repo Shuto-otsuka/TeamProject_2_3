@@ -105,6 +105,7 @@ namespace SeedCore
 				material.texture_.baseColor_ = shape.color_;
 				material.texture_.baseColorTextureIndex_ = shape.textureID_ != 0 ? textureStreaming.GetID(shape.textureID_, frame_) : SC_INVALID;
 				material.shading_.doubleSided_ = shape.doubleSided_ ? 1 : 0;
+				material.shading_.layer_ = shape.layer_;
 				material.shading_.blend_ = shape.color_.a < 1.0f ? 1 : 0;
 
 				if (!state.sent_ || std::memcmp(&solid, &state.solid_, sizeof(PrimitiveSolidStructuredBuffer)) != 0)

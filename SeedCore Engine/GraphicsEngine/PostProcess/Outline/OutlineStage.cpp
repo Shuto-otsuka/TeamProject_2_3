@@ -11,19 +11,19 @@ namespace SeedCore
 	void OutlineFeature::UpdateStage::MaskStep::Execute(OutlineFeature& feature, RenderPass& pass)
 	{
 		const RenderView* view = pass.View();
-		feature.maskPipeline_.Dispatch(pass, view->renderWidth_, view->renderHeight_);
+		feature.maskPipeline_.Dispatch(pass, view->renderSize_.x, view->renderSize_.y);
 	}
 
 	void OutlineFeature::ResolveStage::SceneStep::Execute(OutlineFeature& feature, RenderPass& pass)
 	{
 		const RenderView* view = pass.View();
-		feature.resolvePipeline_.Dispatch(pass, view->renderWidth_, view->renderHeight_, 1, view->kind_ == RenderViewKind::Editor ? 1 : 0);
+		feature.resolvePipeline_.Dispatch(pass, view->renderSize_.x, view->renderSize_.y, 1, view->kind_ == RenderViewKind::Editor ? 1 : 0);
 	}
 
 	void OutlineFeature::ResolveStage::CanvasStep::Execute(OutlineFeature& feature, RenderPass& pass)
 	{
 		const RenderView* view = pass.View();
-		feature.canvasPipeline_.Dispatch(pass, view->renderWidth_, view->renderHeight_);
+		feature.canvasPipeline_.Dispatch(pass, view->renderSize_.x, view->renderSize_.y);
 	}
 
 	void OutlineFeature::ComposeStage::Execute(OutlineFeature& feature, RenderPass& pass)

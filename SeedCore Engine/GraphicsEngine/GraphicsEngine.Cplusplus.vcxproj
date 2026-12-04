@@ -94,6 +94,10 @@
     <ClInclude Include="Debug\DebugViewFeature.h" />
     <ClInclude Include="Debug\DebugViewShader.h" />
     <ClInclude Include="Debug\DebugViewStage.h" />
+    <ClInclude Include="Decal\DecalFeature.h" />
+    <ClInclude Include="Decal\DecalShader.h" />
+    <ClInclude Include="Decal\DecalStage.h" />
+    <ClInclude Include="Decal\Sticker.h" />
     <ClInclude Include="DLSS\DlssManager.h" />
     <ClInclude Include="Effect\Effect.h" />
     <ClInclude Include="Effect\EffectAsset.h" />
@@ -327,6 +331,7 @@
     <ClInclude Include="RenderGraph\Pipeline\RaytracingPipeline.h" />
     <ClInclude Include="RenderGraph\RenderAccess.h" />
     <ClInclude Include="RenderGraph\RenderDevice.h" />
+    <ClInclude Include="RenderGraph\RenderFallback.h" />
     <ClInclude Include="RenderGraph\RenderFeatureRegistry.h" />
     <ClInclude Include="RenderGraph\RenderFormat.h" />
     <ClInclude Include="RenderGraph\RenderFrame.h" />
@@ -442,6 +447,8 @@
     <ClCompile Include="D3D12\Signature\RootSignature.cpp" />
     <ClCompile Include="Debug\DebugViewFeature.cpp" />
     <ClCompile Include="Debug\DebugViewStage.cpp" />
+    <ClCompile Include="Decal\DecalFeature.cpp" />
+    <ClCompile Include="Decal\DecalStage.cpp" />
     <ClCompile Include="Effect\Effect.cpp" />
     <ClCompile Include="Effect\EffectAsset.cpp" />
     <ClCompile Include="Effect\EffectLoader.cpp" />
@@ -743,6 +750,11 @@
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
     </None>
     <None Include="Culling\OcclusionCulling.hlsli">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Develop|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    </None>
+    <None Include="Decal\Decal.hlsli">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Develop|x64'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
@@ -1514,6 +1526,23 @@
   </ItemGroup>
   <ItemGroup>
     <Text Include="PostProcess\Wiper\WiperCS.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Develop|x64'">Compute</ShaderType>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Develop|x64'">4.0</ShaderModel>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Develop|Win32'">Compute</ShaderType>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Develop|Win32'">4.0</ShaderModel>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Compute</ShaderType>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">4.0</ShaderModel>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Compute</ShaderType>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">4.0</ShaderModel>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Compute</ShaderType>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">4.0</ShaderModel>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Compute</ShaderType>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Release|x64'">4.0</ShaderModel>
+      <FileType>Document</FileType>
+    </Text>
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="Decal\DecalResolveCS.hlsl">
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Develop|x64'">Compute</ShaderType>
       <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Develop|x64'">4.0</ShaderModel>
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Develop|Win32'">Compute</ShaderType>

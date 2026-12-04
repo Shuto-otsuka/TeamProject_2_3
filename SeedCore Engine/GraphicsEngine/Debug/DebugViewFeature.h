@@ -1,5 +1,6 @@
 #pragma once
 #include <GraphicsEngine/RenderGraph/RenderFeature.h>
+#include <GraphicsEngine/RenderGraph/RenderFallback.h>
 #include <GraphicsEngine/Debug/DebugViewShader.h>
 
 namespace SeedCore
@@ -9,7 +10,7 @@ namespace SeedCore
 	public:
 		SC_RENDER_RESOURCES
 		(
-			SC_RENDER_ACCUMULATION(Rays, RenderResourceDesc::ScaledTexture(RenderFormat::R32Uint), RenderResourceScope::View, RenderResourceLifetime::Transient, RenderFallback::Zero)
+			SC_RENDER_ACCUMULATION(Rays, RenderResourceDesc::ScaledTexture(RenderFormat::R32Uint), RenderResourceScope::View, RenderResourceLifetime::Transient, &RenderFallback::Zero)
 		);
 
 	public:

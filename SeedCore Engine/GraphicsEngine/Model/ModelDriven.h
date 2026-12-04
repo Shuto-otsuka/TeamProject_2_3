@@ -63,7 +63,7 @@ namespace SeedCore
 
 		Uint actor_;
 
-		Uint modelShadingPadding0_;
+		Uint layer_;
 	};
 	SC_STATIC_ASSERT(ModelShading, 48, "Model/Model.hlsli");
 
@@ -176,9 +176,9 @@ namespace SeedCore
 
 		Uint morphWeightOffset_ = SC_INVALID;
 
-		Uint modelEntityStructuredBufferPadding0_ = 0;
+		Uint layer_ = 0;
 
-		Uint modelEntityStructuredBufferPadding1_ = 0;
+		Float modelEntityStructuredBufferPadding0_ = 0.0f;
 	};
 	SC_STATIC_ASSERT(ModelUnitStructuredBuffer, 160, "Model/Model.hlsli");
 

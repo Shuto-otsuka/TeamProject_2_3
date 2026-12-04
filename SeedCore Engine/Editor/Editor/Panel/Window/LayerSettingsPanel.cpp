@@ -1,7 +1,7 @@
 #include <Editor/Editor/Panel/Window/LayerSettingsPanel.h>
 #include <Editor/Editor/Context/EditorContext.h>
 #include <FoundationEngine/World/Layer/LayerRegistry.h>
-#include <FoundationEngine/World/Layer/LayerCollisionMatrix.h>
+#include <FoundationEngine/World/Layer/LayerMatrix.h>
 
 namespace SeedCore
 {
@@ -10,14 +10,71 @@ namespace SeedCore
 		/// No Code
 	}
 
+	void LayerSettingsPanel::Draw()
+	{
+		if (!open_)
+		{
+			return;
+		}
+
+		ImVec2 center = ImGui::GetMainViewport()->GetCenter();
+		ImGui::SetNextWindowPos(center, ImGuiCond_Appearing, ImVec2(0.5f, 0.5f));
+
+		ImGui::SetNextWindowSize(ImVec2(860, 800), ImGuiCond_Appearing);
+
+		ImGuiWindowFlags flags =
+			ImGuiWindowFlags_NoCollapse |
+			ImGuiWindowFlags_NoDocking;
+
+		if (ImGui::Begin("レイヤー設定", &open_, flags))
+		{
+			if (ImGui::BeginTabBar("##LayerTabs"))
+			{
+				for (Uint8 relationIndex = 0;relationIndex < static_cast<Uint8>(LayerRelation::Count);++relationIndex)
+				{
+					LayerRelation relation = static_cast<LayerRelation>(relationIndex);
+					const Char* label = "";
+					switch (relation)
+					{
+					case LayerRelation::Collide:
+						label = "衝突";
+						break;
+					case LayerRelation::Sticker:
+						label = "シール";
+						break;
+					case LayerRelation::Count:
+						break;
+					}
+					if (ImGui::BeginTabItem(label))
+					{
+						DrawMatrixTab(relation);
+						ImGui::EndTabItem();
+					}
+				}
+				ImGui::EndTabBar();
+			}
+		}
+		ImGui::End();
+	}
+
 	void LayerSettingsPanel::Open()
 	{
 		open_ = true;
 	}
 
-	void LayerSettingsPanel::DrawCollisionMatrixTab()
+	void LayerSettingsPanel::DrawMatrixTab(LayerRelation relation)
 	{
-		ImGui::TextDisabled("2つのレイヤーが物理的に衝突してよいかを設定します");
+		switch (relation)
+		{
+		case LayerRelation::Collide:
+			ImGui::TextDisabled("2つのレイヤーが物理的に衝突してよいかを設定します");
+			break;
+		case LayerRelation::Sticker:
+			ImGui::TextDisabled("行のレイヤーのシールを、どの列のレイヤーに貼るか設定します");
+			break;
+		case LayerRelation::Count:
+			break;
+		}
 		ImGui::Spacing();
 
 		DynamicArray<Size> usedLayers;
@@ -61,7 +118,7 @@ namespace SeedCore
 		Float tableWidth = Min(contentWidth, availableWidth);
 
 		Int columnCount = static_cast<Int>(usedLayers.size()) + 1;
-		if (ImGui::BeginTable("##LayerCollisionMatrix", columnCount, ImGuiTableFlags_Borders | ImGuiTableFlags_RowBg | ImGuiTableFlags_SizingFixedFit | ImGuiTableFlags_ScrollX | ImGuiTableFlags_ScrollY, ImVec2(tableWidth, tableHeight)))
+		if (ImGui::BeginTable("##LayerMatrix", columnCount, ImGuiTableFlags_Borders | ImGuiTableFlags_RowBg | ImGuiTableFlags_SizingFixedFit | ImGuiTableFlags_ScrollX | ImGuiTableFlags_ScrollY, ImVec2(tableWidth, tableHeight)))
 		{
 			ImGui::TableSetupColumn("##RowLabel", ImGuiTableColumnFlags_WidthFixed, rowLabelWidth);
 			for (Size layerIndex : usedLayers)
@@ -130,7 +187,7 @@ namespace SeedCore
 
 					ImGui::TableSetColumnIndex(static_cast<Int>(displayCol) + 1);
 
-					if (columnPos < rowPos)
+					if (LayerMatrix::Mutual(relation) && columnPos < rowPos)
 					{
 						continue;
 					}
@@ -144,10 +201,17 @@ namespace SeedCore
 					}
 
 					ImGui::PushID(static_cast<Int>(rowPos * LayerRegistry::LayerCount + columnPos));
-					Bool collide = LayerCollisionMatrix::GetCollide(layerA, layerB);
-					if (ImGui::Checkbox("##Cell", &collide))
+					Bool linked = LayerMatrix::Linked(relation, layerA, layerB);
+					if (ImGui::Checkbox("##Cell", &linked))
 					{
-						LayerCollisionMatrix::SetCollide(layerA, layerB, collide);
+						if (linked)
+						{
+							LayerMatrix::Link(relation, layerA, layerB);
+						}
+						else
+						{
+							LayerMatrix::Unlink(relation, layerA, layerB);
+						}
 						LayerRegistry::Save();
 					}
 					ImGui::PopID();
@@ -163,9 +227,9 @@ namespace SeedCore
 		{
 			for (Size rowPos = 0; rowPos < usedLayers.size(); ++rowPos)
 			{
-				for (Size columnPos = rowPos; columnPos < usedLayers.size(); ++columnPos)
+				for (Size columnPos = LayerMatrix::Mutual(relation) ? rowPos : 0; columnPos < usedLayers.size(); ++columnPos)
 				{
-					LayerCollisionMatrix::SetCollide(usedLayers[rowPos], usedLayers[columnPos], false);
+					LayerMatrix::Unlink(relation, usedLayers[rowPos], usedLayers[columnPos]);
 				}
 			}
 			LayerRegistry::Save();
@@ -175,35 +239,12 @@ namespace SeedCore
 		{
 			for (Size rowPos = 0; rowPos < usedLayers.size(); ++rowPos)
 			{
-				for (Size columnPos = rowPos; columnPos < usedLayers.size(); ++columnPos)
+				for (Size columnPos = LayerMatrix::Mutual(relation) ? rowPos : 0; columnPos < usedLayers.size(); ++columnPos)
 				{
-					LayerCollisionMatrix::SetCollide(usedLayers[rowPos], usedLayers[columnPos], true);
+					LayerMatrix::Link(relation, usedLayers[rowPos], usedLayers[columnPos]);
 				}
 			}
 			LayerRegistry::Save();
 		}
-	}
-
-	void LayerSettingsPanel::Draw()
-	{
-		if (!open_)
-		{
-			return;
-		}
-
-		ImVec2 center = ImGui::GetMainViewport()->GetCenter();
-		ImGui::SetNextWindowPos(center, ImGuiCond_Appearing, ImVec2(0.5f, 0.5f));
-
-		ImGui::SetNextWindowSize(ImVec2(860, 800), ImGuiCond_Appearing);
-
-		ImGuiWindowFlags flags =
-			ImGuiWindowFlags_NoCollapse |
-			ImGuiWindowFlags_NoDocking;
-
-		if (ImGui::Begin("レイヤー設定", &open_, flags))
-		{
-			DrawCollisionMatrixTab();
-		}
-		ImGui::End();
 	}
 }

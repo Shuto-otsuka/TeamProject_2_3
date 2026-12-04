@@ -27,8 +27,8 @@ namespace SeedCore
 		const BootConfig& config = *request->config_;
 		const BootTexture& texture = *request->texture_;
 		const RenderView& view = scene.views_[0];
-		Float width = static_cast<Float>(view.displayWidth_);
-		Float height = static_cast<Float>(view.displayHeight_);
+		Float width = static_cast<Float>(view.displaySize_.x);
+		Float height = static_cast<Float>(view.displaySize_.y);
 
 		constants_ = BootConstantBuffer{};
 		constants_.screenSize_ = Vector2(width, height);

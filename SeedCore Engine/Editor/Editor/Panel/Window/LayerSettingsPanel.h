@@ -2,7 +2,10 @@
 
 namespace SeedCore
 {
+	enum class LayerRelation :Uint8;
+
 	struct EditorContext;
+
 	class ImGuiTexture;
 
 	class LayerSettingsPanel
@@ -16,7 +19,7 @@ namespace SeedCore
 		void Open();
 
 	private:
-		void DrawCollisionMatrixTab();
+		void DrawMatrixTab(LayerRelation relation);
 
 	private:
 		EditorContext& context_;

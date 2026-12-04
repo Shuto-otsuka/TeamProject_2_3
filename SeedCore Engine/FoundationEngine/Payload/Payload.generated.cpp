@@ -9,6 +9,7 @@
 #include <GraphicsEngine/Constraint/ParentConstraint.h>
 #include <GraphicsEngine/Constraint/PositionConstraint.h>
 #include <GraphicsEngine/Constraint/RotationConstraint.h>
+#include <GraphicsEngine/Decal/Sticker.h>
 #include <GraphicsEngine/Effect/Effect.h>
 #include <GraphicsEngine/Font/Text.h>
 #include <GraphicsEngine/Light/SkyLight.h>
@@ -44,6 +45,7 @@ extern "C" int _force_payload_LookAtConstraint = 0;
 extern "C" int _force_payload_ParentConstraint = 0;
 extern "C" int _force_payload_PositionConstraint = 0;
 extern "C" int _force_payload_RotationConstraint = 0;
+extern "C" int _force_payload_Sticker = 0;
 extern "C" int _force_payload_Effect = 0;
 extern "C" int _force_payload_Text = 0;
 extern "C" int _force_payload_SkyLight = 0;
@@ -208,6 +210,20 @@ namespace SeedCore
 			}
 		};
 		static Register_RotationConstraint global_RotationConstraint_register;
+
+		// ---- GraphicsEngine/Decal/Sticker.h ----
+		struct Register_Sticker
+		{
+			Register_Sticker()
+			{
+				PayloadRegistry::Register(String("Sticker"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
+					Sticker& obj = *static_cast<Sticker*>(ptr);
+					outInfo.push_back({ String("テクスチャID"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.textureID_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Int, PayloadType::Texture });
+					outInfo.push_back({ String("法線テクスチャID"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.normalTextureID_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Int, PayloadType::Texture });
+				});
+			}
+		};
+		static Register_Sticker global_Sticker_register;
 
 		// ---- GraphicsEngine/Effect/Effect.h ----
 		struct Register_Effect

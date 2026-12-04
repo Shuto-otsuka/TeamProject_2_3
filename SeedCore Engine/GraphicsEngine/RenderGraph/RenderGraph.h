@@ -21,7 +21,9 @@ namespace SeedCore
 
 		RenderResourceLifetime lifetime_ = RenderResourceLifetime::Transient;
 
-		RenderFallback fallback_ = RenderFallback::None;
+		const RenderResource* fallback_ = nullptr;
+
+		Uint32 fallbackIndex_ = SC_INVALID;
 
 		Bool shaderResource_ = false;
 
@@ -33,10 +35,6 @@ namespace SeedCore
 
 		Bool history_ = false;
 
-		String passThroughName_;
-
-		Uint32 passThroughIndex_ = SC_INVALID;
-
 		void* feature_ = nullptr;
 	};
 
@@ -44,7 +42,9 @@ namespace SeedCore
 	{
 		String resourceName_;
 
-		RenderAccessType type_ = RenderAccessType::Read;
+		RenderAccessType type_ = RenderAccessType::ShaderResource;
+
+		RenderAccessVersion version_ = RenderAccessVersion::Current;
 
 		Uint32 index_ = SC_INVALID;
 
@@ -170,8 +170,6 @@ namespace SeedCore
 
 		Uint32 target_ = SC_INVALID;
 
-		RenderFallback fallback_ = RenderFallback::None;
-
 		Uint32 allocation_ = SC_INVALID;
 
 		Uint32 history_ = SC_INVALID;
@@ -179,6 +177,8 @@ namespace SeedCore
 		Uint32 readTable_ = SC_INVALID;
 
 		Uint32 writeTable_ = SC_INVALID;
+
+		const RenderResource* fallback_ = nullptr;
 
 		RenderGraphAllocation* memory_ = nullptr;
 	};
@@ -194,7 +194,7 @@ namespace SeedCore
 
 	struct RenderGraphFallback
 	{
-		RenderFallback fallback_ = RenderFallback::None;
+		const RenderResource* fallback_ = nullptr;
 
 		RenderGraphAllocation allocation_;
 	};
@@ -230,8 +230,7 @@ namespace SeedCore
 			String featureName = String(RenderName::FeatureName<Feature>());
 			for (const RenderResource* resource : std::span<const RenderResource* const>(Feature::resources_))
 			{
-				String passThroughName = resource->PassThrough() ? String(resource->PassThrough()->Name()) : String();
-				resources_.push_back(RenderGraphResource{ featureName, String(resource->Name()), resource->Desc(), resource->Scope(), resource->Kind(), resource->Lifetime(), resource->Fallback(), false, false, false, false, false, passThroughName, SC_INVALID, &feature });
+				resources_.push_back(RenderGraphResource{ featureName, String(resource->ResourceName()), resource->Desc(), resource->Scope(), resource->Kind(), resource->Lifetime(), resource->Fallback(), SC_INVALID, false, false, false, false, false, &feature });
 			}
 			Uint32 order = 0;
 			([&]()
@@ -259,8 +258,8 @@ namespace SeedCore
 					stage.showFlags_ = Stages::showFlags_;
 					for (const RenderAccess& access : Stages::accesses_)
 					{
-						std::string bindingName = access.Alias().empty() ? std::string(access.Resource().Name()) : std::string(RenderName::FeatureName<Feature>()) + "." + std::string(access.Alias());
-						stage.accesses_.push_back(RenderGraphAccess{ String(access.Resource().Name()), access.Type(), SC_INVALID, String(std::string_view(bindingName)) });
+						std::string bindingName = access.Alias().empty() ? std::string(access.Resource().ResourceName()) : std::string(RenderName::FeatureName<Feature>()) + "." + std::string(access.Alias());
+						stage.accesses_.push_back(RenderGraphAccess{ String(access.Resource().ResourceName()), access.Type(), access.Version(), SC_INVALID, String(std::string_view(bindingName)) });
 					}
 					stage.feature_ = &feature;
 					stage.enabled_ = [](const void* owner, RenderViewKind view) -> Bool
