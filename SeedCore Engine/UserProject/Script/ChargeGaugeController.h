@@ -28,12 +28,17 @@ private:
 	SeedCore::Actor chargeGaugeNow;
 	SeedCore::Actor chargeGaugeKnob;
 	SeedCore::Actor chargeGaugeBase;
+	SeedCore::Actor chargeGaugeNowScroll;
 	SeedCore::Active* chargeGaugeNowActive;
 	SeedCore::Active* chargeGaugeKnobActive;
 	SeedCore::Active* chargeGaugeBaseActive;
+	SeedCore::Active* chargeGaugeNowScrollActive;
 	SeedCore::Image* chargeGaugeNowImage;
+	SeedCore::Image* chargeGaugeNowScrollImage;
 	SeedCore::Position* chargeGaugeKnobPosition;
 
 	PlayerController* playerController = nullptr;
+
+	float gaugeScrollSpeed = 50.0f;
 };
 REGISTER_COMPONENT(ChargeGaugeController);

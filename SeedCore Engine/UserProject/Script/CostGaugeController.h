@@ -34,8 +34,10 @@ private:
 	SeedCore::Actor costGaugeUsed;
 	SeedCore::Actor costGaugeAdd;
 	SeedCore::Actor costText;
+	SeedCore::Actor costGaugeUsedScroll;
 	SeedCore::Image* costGaugeUsedImage;
 	SeedCore::Image* costGaugeAddImage;
+	SeedCore::Image* costGaugeUsedScrollImage;
 	SeedCore::Position* costGaugeAddPosition;
 	SeedCore::Active* costGaugeOverActive;
 	SeedCore::Text* costT;
@@ -45,5 +47,7 @@ private:
 	float usedSizeXTarget;
 	float addPosXTarget;
 	float addSizeXTarget;
+	float gaugeScrollSpeed = 50.0f;
+
 };
 REGISTER_COMPONENT(CostGaugeController);

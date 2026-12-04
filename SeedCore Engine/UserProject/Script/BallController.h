@@ -36,5 +36,8 @@ private:
 	float noStopAngularResistance;
 
 	SeedCore::Vector3 startPosition;
+
+	SeedCore::Uint32 defaultMaterial_;
+	SeedCore::Uint32 stopMaterial_;
 };
 REGISTER_COMPONENT(BallController);

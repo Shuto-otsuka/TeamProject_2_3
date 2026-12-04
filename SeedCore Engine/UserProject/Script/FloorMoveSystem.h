@@ -66,5 +66,8 @@ private:
 	bool isMoveLock_ = false;
 
 	SeedCore::Actor circuitActor_;
+
+	SeedCore::Uint32 defaultMaterial_;
+	SeedCore::Uint32 stopMaterial_;
 };
 REGISTER_COMPONENT(FloorMoveSystem);

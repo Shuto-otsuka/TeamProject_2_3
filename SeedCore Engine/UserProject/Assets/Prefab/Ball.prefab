@@ -46,7 +46,39 @@
 					"fields": [
 						{
 							"bool": false,
-							"children": [],
+							"children": [
+								{
+									"bool": false,
+									"children": [],
+									"color": {
+										"a": 1.0,
+										"b": 1.0,
+										"g": 1.0,
+										"r": 1.0
+									},
+									"float": 0.0,
+									"int": -134768289,
+									"is_array": false,
+									"name": "[0]",
+									"string": "",
+									"type": 1,
+									"vector2": {
+										"x": 0.0,
+										"y": 0.0
+									},
+									"vector3": {
+										"x": 0.0,
+										"y": 0.0,
+										"z": 0.0
+									},
+									"vector4": {
+										"w": 0.0,
+										"x": 0.0,
+										"y": 0.0,
+										"z": 0.0
+									}
+								}
+							],
 							"color": {
 								"a": 1.0,
 								"b": 1.0,
@@ -77,7 +109,39 @@
 						},
 						{
 							"bool": false,
-							"children": [],
+							"children": [
+								{
+									"bool": false,
+									"children": [],
+									"color": {
+										"a": 1.0,
+										"b": 1.0,
+										"g": 1.0,
+										"r": 1.0
+									},
+									"float": 0.0,
+									"int": 0,
+									"is_array": false,
+									"name": "[0]",
+									"string": "ball_M",
+									"type": 7,
+									"vector2": {
+										"x": 0.0,
+										"y": 0.0
+									},
+									"vector3": {
+										"x": 0.0,
+										"y": 0.0,
+										"z": 0.0
+									},
+									"vector4": {
+										"w": 0.0,
+										"x": 0.0,
+										"y": 0.0,
+										"z": 0.0
+									}
+								}
+							],
 							"color": {
 								"a": 1.0,
 								"b": 1.0,
@@ -108,7 +172,39 @@
 						},
 						{
 							"bool": false,
-							"children": [],
+							"children": [
+								{
+									"bool": false,
+									"children": [],
+									"color": {
+										"a": 1.0,
+										"b": 1.0,
+										"g": 1.0,
+										"r": 1.0
+									},
+									"float": 0.0,
+									"int": -134768289,
+									"is_array": false,
+									"name": "[0]",
+									"string": "",
+									"type": 1,
+									"vector2": {
+										"x": 0.0,
+										"y": 0.0
+									},
+									"vector3": {
+										"x": 0.0,
+										"y": 0.0,
+										"z": 0.0
+									},
+									"vector4": {
+										"w": 0.0,
+										"x": 0.0,
+										"y": 0.0,
+										"z": 0.0
+									}
+								}
+							],
 							"color": {
 								"a": 1.0,
 								"b": 1.0,
@@ -1096,8 +1192,43 @@
 								"y": 0.0,
 								"z": 0.0
 							}
+						},
+						{
+							"bool": false,
+							"children": [],
+							"color": {
+								"a": 1.0,
+								"b": 1.0,
+								"g": 1.0,
+								"r": 1.0
+							},
+							"float": 0.0,
+							"int": 0,
+							"is_array": true,
+							"name": "連動アクター",
+							"string": "",
+							"type": 0,
+							"vector2": {
+								"x": 0.0,
+								"y": 0.0
+							},
+							"vector3": {
+								"x": 0.0,
+								"y": 0.0,
+								"z": 0.0
+							},
+							"vector4": {
+								"w": 0.0,
+								"x": 0.0,
+								"y": 0.0,
+								"z": 0.0
+							}
 						}
 					]
+				},
+				{
+					"component": "Selected",
+					"fields": []
 				}
 			],
 			"layer": "Gimmick",
@@ -1107,15 +1238,15 @@
 			"parentIndex": -1,
 			"persistentId": 10404,
 			"position": {
-				"x": -1.8344926834106445,
-				"y": 0.5518040657043457,
-				"z": 24.905649185180664
+				"x": 8.5,
+				"y": 6.5,
+				"z": 124.0
 			},
 			"rotation": {
 				"w": 1.0,
-				"x": -0.0,
+				"x": 0.0,
 				"y": 0.0,
-				"z": -0.0
+				"z": 0.0
 			},
 			"scale": {
 				"x": 1.0,

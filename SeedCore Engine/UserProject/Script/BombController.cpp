@@ -7,6 +7,7 @@
 #include<SeedCore/ScPrefab.h>
 #include<SeedCore/ScScreen.h>
 #include<SeedCore/ScLog.h>
+#include<SeedCore/ScScene.h>
 #include <PhysicsEngine/Physics/Physics.h>
 #include <format>
 
@@ -44,6 +45,10 @@ void BombController::OnStart()
         endNum++;
         if (endNum > 3)endNum = 0;
     }
+
+    SeedCore::Material* material = GetActor().GetComponent<SeedCore::Material>();
+    defaultMaterial_ = material->materialIDs_.at(0);
+    stopMaterial_ = SeedCore::Scene::AssetID("bomb_Stop_M.material");
 }
 
 void BombController::OnTick(float elapsedTime)
@@ -57,8 +62,12 @@ void BombController::OnTick(float elapsedTime)
     bombTimerText = bombTimer.GetComponent<SeedCore::Text>();
     bombTimerPosition = bombTimer.GetComponent<SeedCore::Position>();
 
+    SeedCore::Material* material = GetActor().GetComponent<SeedCore::Material>();
+
     if (stopController->IsStop())
     {
+        material->Set(stopMaterial_, "bomb_M");
+
         //カウントダウンの音が再生されていた場合一時停止
         if (bombCountAudio && isBombCountAudioPlayed)bombCountAudio->Pause();
 
@@ -75,6 +84,8 @@ void BombController::OnTick(float elapsedTime)
     }
     else
     {
+        material->Set(defaultMaterial_, "bomb_M");
+
         //カウントダウンの音が再生されていた場合再開
         if (bombCountAudio && isBombCountAudioPlayed)bombCountAudio->Resume();
 

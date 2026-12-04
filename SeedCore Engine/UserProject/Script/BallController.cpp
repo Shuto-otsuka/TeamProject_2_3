@@ -2,6 +2,7 @@
 #include "UserProject/Script/StopController.h"
 
 #include<SeedCore/ScLog.h>
+#include<SeedCore/ScScene.h>
 
 void BallController::OnStart()
 {  
@@ -14,10 +15,26 @@ void BallController::OnStart()
     noStopAngularResistance = myRigid->angularDrag_;
 
     startPosition = GetActor().WorldMatrix().Translation();
+
+    SeedCore::Material* material = GetActor().GetComponent<SeedCore::Material>();
+    defaultMaterial_ = material->materialIDs_.at(0);
+    stopMaterial_ = SeedCore::Scene::AssetID("ballreset_spin_Stop_M.material");
 }
 
 void BallController::OnTick(float elapsedTime)
 {
+    SeedCore::Material* material = GetActor().GetComponent<SeedCore::Material>();
+
+    //止められたときにマテリアル変更
+    if (stopController && stopController->IsStop())
+    {
+        material->Set(stopMaterial_, "ball_M");
+    }
+    else
+    {
+        material->Set(defaultMaterial_, "ball_M");
+    }
+
     SeedCore::Vector3 position = GetActor().WorldMatrix().Translation();
 
     if (isRespawn)

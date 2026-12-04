@@ -6,16 +6,18 @@ void CostGaugeController::OnStart()
     costGaugeUsed = GetWorld().GetActor("CostGaugeUsed");
     costGaugeAdd = GetWorld().GetActor("CostGaugeAdd");
     costText = GetWorld().GetActor("CostText");
-
+    costGaugeUsedScroll = GetWorld().GetActor("CostGaugeUsedScroll");
 
     costGaugeUsedImage = costGaugeUsed.GetComponent<SeedCore::Image>();
     costGaugeAddImage = costGaugeAdd.GetComponent<SeedCore::Image>();
+    costGaugeUsedScrollImage = costGaugeUsedScroll.GetComponent<SeedCore::Image>();
     costGaugeAddPosition = costGaugeAdd.GetComponent<SeedCore::Position>();
     playerController = GetWorld().GetActor("Player").GetComponent<PlayerController>();
     costGaugeOverActive = GetWorld().GetActor("CostGaugeOverBase").GetComponent<SeedCore::Active>();
     costT = costText.GetComponent<SeedCore::Text>();
 
     costGaugeUsedImage->textureSize_.x = sizeXMin;
+    costGaugeUsedScrollImage->textureSize_.x = sizeXMin;
     costGaugeAddPosition->x_ = posXMin;
     costGaugeAddImage->textureSize_.x = sizeXMin;
 
@@ -122,6 +124,9 @@ void CostGaugeController::MoveGauge(float elapsedTime)
 {
     //それぞれの値を一定速度でターゲットに動かす
     costGaugeUsedImage->textureSize_.x = LerpConstantSpeed(costGaugeUsedImage->textureSize_.x, usedSizeXTarget, gaugeMoveSpeed * elapsedTime);
+    costGaugeUsedScrollImage->textureSize_.x = LerpConstantSpeed(costGaugeUsedScrollImage->textureSize_.x, usedSizeXTarget, gaugeMoveSpeed * elapsedTime);
+    costGaugeUsedScrollImage->texturePosition_.x += gaugeScrollSpeed * elapsedTime;
+    if (costGaugeUsedScrollImage->texturePosition_.x >= 550.0f)costGaugeUsedScrollImage->texturePosition_.x = 0.0f;
     costGaugeAddPosition->x_ = LerpConstantSpeed(costGaugeAddPosition->x_, addPosXTarget, gaugeMoveSpeed * elapsedTime);
     costGaugeAddImage->textureSize_.x = LerpConstantSpeed(costGaugeAddImage->textureSize_.x, addSizeXTarget, gaugeMoveSpeed * elapsedTime);
 }
