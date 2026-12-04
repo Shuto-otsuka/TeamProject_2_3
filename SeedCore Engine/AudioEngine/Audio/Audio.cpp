@@ -225,8 +225,17 @@ namespace SeedCore
 		/// [EN] Set up looping, pick the cue by name and play it
 		criAtomExPlayer_LimitLoopCount(player, loop ? CRIATOMEXPLAYER_NO_LOOP_LIMITATION : CRIATOMEXPLAYER_IGNORE_LOOP);
 
-		criAtomExPlayer_SetDataRequestCallback(player, nullptr, nullptr);
-
+		/// [JP] コールバックは止まっているプレイヤーにしか設定できないので、鳴り終わったプレイヤーは止まった状態に戻してから設定する
+		/// [EN] A callback can only be set on a stopped player, so a player that has finished is put back to stopped before setting it
+		if (criAtomExPlayer_GetStatus(player) == CRIATOMEXPLAYER_STATUS_PLAYEND)
+		{
+			criAtomExPlayer_Stop(player);
+		}
+		if (criAtomExPlayer_GetStatus(player) == CRIATOMEXPLAYER_STATUS_STOP)
+		{
+			criAtomExPlayer_SetDataRequestCallback(player, nullptr, nullptr);
+		}
+		
 		criAtomExPlayer_SetCueName(player, sound.AcbHandle(), cueName.c_str());
 		criAtomExPlayer_Start(player);
 	}
@@ -295,9 +304,16 @@ namespace SeedCore
 		criAtomExPlayer_SetNumChannels(player, static_cast<CriSint32>(channels));
 		criAtomExPlayer_SetSamplingRate(player, static_cast<CriSint32>(samplingRate));
 
-		/// [JP] くり返すときは、終わったら同じデータをもう一度流す
-		/// [EN] When looping, feed the same data again once it ends
-		criAtomExPlayer_SetDataRequestCallback(player, loop ? static_cast<CriAtomExPlayerDataRequestCbFunc>([](void* obj, CriAtomExPlaybackId playbackID, CriAtomPlayerHn atomPlayer) { criAtomPlayer_SetPreviousDataAgain(atomPlayer); }) : nullptr, nullptr);
+		/// [JP] コールバックは止まっているプレイヤーにしか設定できないので、鳴り終わったプレイヤーは止まった状態に戻してから設定する
+		/// [EN] A callback can only be set on a stopped player, so a player that has finished is put back to stopped before setting it
+		if (criAtomExPlayer_GetStatus(player) == CRIATOMEXPLAYER_STATUS_PLAYEND)
+		{
+			criAtomExPlayer_Stop(player);
+		}
+		if (criAtomExPlayer_GetStatus(player) == CRIATOMEXPLAYER_STATUS_STOP)
+		{
+			criAtomExPlayer_SetDataRequestCallback(player, nullptr, nullptr);
+		}
 
 		criAtomExPlayer_Start(player);
 	}
@@ -650,7 +666,10 @@ namespace SeedCore
 			return false;
 		}
 
-		return criAtomExPlayer_GetStatus(player) == CRIATOMEXPLAYER_STATUS_PLAYING;
+		/// [JP] 鳴らし始めの準備中も、鳴っているものとして扱う
+		/// [EN] A sound that is still getting ready to play counts as playing
+		CriAtomExPlayerStatus status = criAtomExPlayer_GetStatus(player);
+		return status == CRIATOMEXPLAYER_STATUS_PREP || status == CRIATOMEXPLAYER_STATUS_PLAYING;
 	}
 
 	/**
