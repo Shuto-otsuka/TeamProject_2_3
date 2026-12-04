@@ -87,5 +87,7 @@ namespace SeedCore
 		Bool awoken_ = false;
 
 		Bool started_ = false;
+
+		Bool faulted_ = false;
 	};
 }

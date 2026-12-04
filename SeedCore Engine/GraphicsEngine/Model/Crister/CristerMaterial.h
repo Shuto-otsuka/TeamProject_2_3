@@ -289,6 +289,8 @@ namespace SeedCore
 
 		Uint32 emissiveTextureAssetID_ = 0;
 
+		Uint32 maskTextureAssetID_ = 0;
+
 		MaterialMapping materialMapping_ = MaterialMapping::Stretch;
 
 		Float tiling_ = 1.0f;
@@ -321,6 +323,7 @@ namespace SeedCore
 			archive.TryField("metallic_roughness_texture_asset_id", metallicRoughnessTextureAssetID_);
 			archive.TryField("occlusion_texture_asset_id", occlusionTextureAssetID_);
 			archive.TryField("emissive_texture_asset_id", emissiveTextureAssetID_);
+			archive.TryField("mask_texture_asset_id", maskTextureAssetID_);
 			archive.TryField("material_mapping", materialMapping_);
 			archive.TryField("tiling", tiling_);
 			archive.TryField("triplanar_sharpness", triplanarSharpness_);

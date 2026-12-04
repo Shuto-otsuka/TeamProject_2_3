@@ -107,7 +107,8 @@ namespace SeedCore
 		Uint emissiveTextureIndex_;
 
 		Uint occlusionTextureIndex_;
-		Vector3 modelTexturePadding0_;
+		Uint maskTextureIndex_;
+		Vector2 modelTexturePadding0_;
 	};
 	SC_STATIC_ASSERT(ModelTexture, 80, "Model/Model.hlsli");
 

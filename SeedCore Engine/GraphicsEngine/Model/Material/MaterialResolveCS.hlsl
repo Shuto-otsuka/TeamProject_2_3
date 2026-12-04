@@ -272,7 +272,7 @@ void main(uint3 id : SV_DispatchThreadID)
 	float4 base_color = instance.texture_.base_color_;
 	if (instance.texture_.base_color_texture_index_ != MODEL_INVALID)
 	{
-		Texture2D base_color_texture = ResourceDescriptorHeap[NonUniformResourceIndex(instance.texture_.base_color_texture_index_)];
+		Texture2D<float4> base_color_texture = ResourceDescriptorHeap[NonUniformResourceIndex(instance.texture_.base_color_texture_index_)];
 		base_color *= SampleMaterialMappingGrad(base_color_texture, sampler_linear_wrap, mappings[0], mappings[1], mappings[2]);
 		if (scene.view_mode_ == VIEW_MODE_TEXTURE_MIP)
 		{
@@ -295,7 +295,7 @@ void main(uint3 id : SV_DispatchThreadID)
 	float3 shading_normal = normal;
 	if (instance.texture_.normal_texture_index_ != MODEL_INVALID)
 	{
-		Texture2D normal_texture = ResourceDescriptorHeap[NonUniformResourceIndex(instance.texture_.normal_texture_index_)];
+		Texture2D<float4> normal_texture = ResourceDescriptorHeap[NonUniformResourceIndex(instance.texture_.normal_texture_index_)];
 		if (instance.shading_.material_mapping_ == MATERIAL_MAPPING_TRIPLANAR_OBJECT)
 		{
 			float3 projection_normal = SampleNormalMappingGrad(normal_texture, sampler_linear_wrap, mappings[0], mappings[1], mappings[2]);
@@ -317,7 +317,7 @@ void main(uint3 id : SV_DispatchThreadID)
 	float roughness = instance.texture_.roughness_;
 	if (instance.texture_.metallic_roughness_texture_index_ != MODEL_INVALID)
 	{
-		Texture2D metallic_roughness_texture = ResourceDescriptorHeap[NonUniformResourceIndex(instance.texture_.metallic_roughness_texture_index_)];
+		Texture2D<float4> metallic_roughness_texture = ResourceDescriptorHeap[NonUniformResourceIndex(instance.texture_.metallic_roughness_texture_index_)];
 		float4 metallic_roughness = SampleMaterialMappingGrad(metallic_roughness_texture, sampler_linear_wrap, mappings[0], mappings[1], mappings[2]);
 		metallic *= metallic_roughness.b;
 		roughness *= metallic_roughness.g;
@@ -326,7 +326,7 @@ void main(uint3 id : SV_DispatchThreadID)
 	float3 emissive = instance.texture_.emissive_;
 	if (instance.texture_.emissive_texture_index_ != MODEL_INVALID)
 	{
-		Texture2D emissive_texture = ResourceDescriptorHeap[NonUniformResourceIndex(instance.texture_.emissive_texture_index_)];
+		Texture2D<float4> emissive_texture = ResourceDescriptorHeap[NonUniformResourceIndex(instance.texture_.emissive_texture_index_)];
 		emissive *= SampleMaterialMappingGrad(emissive_texture, sampler_linear_wrap, mappings[0], mappings[1], mappings[2]).rgb;
 	}
 	emissive *= instance.texture_.emissive_strength_;

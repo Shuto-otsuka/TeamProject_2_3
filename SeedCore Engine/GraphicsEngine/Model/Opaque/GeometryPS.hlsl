@@ -9,7 +9,7 @@ void Depth(GeometryOutput input, GeometryPrimitive primitive)
 	float3 face_normal = cross(ddx(input.world_position), ddy(input.world_position));
 
 	float alpha = instance.texture_.base_color_.a;
-	if (instance.texture_.base_color_texture_index_ != MODEL_INVALID && instance.texture_.alpha_cutoff_ > 0.0)
+	if ((instance.texture_.base_color_texture_index_ != MODEL_INVALID || instance.texture_.mask_texture_index_ != MODEL_INVALID) && instance.texture_.alpha_cutoff_ > 0.0)
 	{
 		MaterialMappingCoordinate mapping;
 		mapping.texcoord_x_ = input.texcoord;
@@ -36,8 +36,16 @@ void Depth(GeometryOutput input, GeometryPrimitive primitive)
 			float3 object_scale = float3(length(instance.transform_.world_[0].xyz), length(instance.transform_.world_[1].xyz), length(instance.transform_.world_[2].xyz));
 			mapping = ResolveMaterialMapping(instance.shading_.material_mapping_, instance.shading_.tiling_, instance.shading_.triplanar_sharpness_, input.texcoord, input.object_position, object_normal, object_tangent, object_bitangent, object_scale, input.world_position, world_normal);
 		}
-		Texture2D base_color_texture = ResourceDescriptorHeap[NonUniformResourceIndex(instance.texture_.base_color_texture_index_)];
-		alpha *= SampleMaterialMappingGrad(base_color_texture, sampler_linear_wrap, mapping).a;
+		if (instance.texture_.base_color_texture_index_ != MODEL_INVALID)
+		{
+			Texture2D<float4> base_color_texture = ResourceDescriptorHeap[NonUniformResourceIndex(instance.texture_.base_color_texture_index_)];
+			alpha *= SampleMaterialMappingGrad(base_color_texture, sampler_linear_wrap, mapping).a;
+		}
+		if (instance.texture_.mask_texture_index_ != MODEL_INVALID)
+		{
+			Texture2D<float4> mask_texture = ResourceDescriptorHeap[NonUniformResourceIndex(instance.texture_.mask_texture_index_)];
+			alpha *= SampleMaterialMappingGrad(mask_texture, sampler_linear_wrap, mapping).r;
+		}
 	}
 	clip(alpha - instance.texture_.alpha_cutoff_);
 
@@ -58,7 +66,7 @@ void Visibility(GeometryOutput input, GeometryPrimitive primitive, out uint2 vis
 	float3 face_normal = cross(ddx(input.world_position), ddy(input.world_position));
 
 	float alpha = instance.texture_.base_color_.a;
-	if (instance.texture_.base_color_texture_index_ != MODEL_INVALID && instance.texture_.alpha_cutoff_ > 0.0)
+	if ((instance.texture_.base_color_texture_index_ != MODEL_INVALID || instance.texture_.mask_texture_index_ != MODEL_INVALID) && instance.texture_.alpha_cutoff_ > 0.0)
 	{
 		MaterialMappingCoordinate mapping;
 		mapping.texcoord_x_ = input.texcoord;
@@ -85,8 +93,16 @@ void Visibility(GeometryOutput input, GeometryPrimitive primitive, out uint2 vis
 			float3 object_scale = float3(length(instance.transform_.world_[0].xyz), length(instance.transform_.world_[1].xyz), length(instance.transform_.world_[2].xyz));
 			mapping = ResolveMaterialMapping(instance.shading_.material_mapping_, instance.shading_.tiling_, instance.shading_.triplanar_sharpness_, input.texcoord, input.object_position, object_normal, object_tangent, object_bitangent, object_scale, input.world_position, world_normal);
 		}
-		Texture2D base_color_texture = ResourceDescriptorHeap[NonUniformResourceIndex(instance.texture_.base_color_texture_index_)];
-		alpha *= SampleMaterialMappingGrad(base_color_texture, sampler_linear_wrap, mapping).a;
+		if (instance.texture_.base_color_texture_index_ != MODEL_INVALID)
+		{
+			Texture2D<float4> base_color_texture = ResourceDescriptorHeap[NonUniformResourceIndex(instance.texture_.base_color_texture_index_)];
+			alpha *= SampleMaterialMappingGrad(base_color_texture, sampler_linear_wrap, mapping).a;
+		}
+		if (instance.texture_.mask_texture_index_ != MODEL_INVALID)
+		{
+			Texture2D<float4> mask_texture = ResourceDescriptorHeap[NonUniformResourceIndex(instance.texture_.mask_texture_index_)];
+			alpha *= SampleMaterialMappingGrad(mask_texture, sampler_linear_wrap, mapping).r;
+		}
 	}
 	clip(alpha - instance.texture_.alpha_cutoff_);
 

@@ -77,6 +77,7 @@ namespace SeedCore
 				instance.texture_.metallicRoughnessTextureIndex_ = SC_INVALID;
 				instance.texture_.emissiveTextureIndex_ = SC_INVALID;
 				instance.texture_.occlusionTextureIndex_ = SC_INVALID;
+				instance.texture_.maskTextureIndex_ = SC_INVALID;
 				instance.skining_.skinIndex_ = SC_INVALID;
 				instance.skining_.skinVertexBufferIndex_ = SC_INVALID;
 				instance.morph_.morphDeltaBufferIndex_ = SC_INVALID;

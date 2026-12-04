@@ -12,7 +12,7 @@ namespace SeedCore
 	void MaterialBaker::BakeReferenced(ID3D12Device* device, D3D12CommandQueue* cmdQueue, GraphicsProcessor& processor, ResourceCache& cache, BakedSurface& bakedSurface)const
 	{
 		const Surface& surface = bakedSurface.surface_;
-		Uint32 referenceIDs[] = { surface.baseColorTextureAssetID_, surface.normalTextureAssetID_, surface.metallicRoughnessTextureAssetID_, surface.occlusionTextureAssetID_, surface.emissiveTextureAssetID_ };
+		Uint32 referenceIDs[] = { surface.baseColorTextureAssetID_, surface.normalTextureAssetID_, surface.metallicRoughnessTextureAssetID_, surface.occlusionTextureAssetID_, surface.emissiveTextureAssetID_, surface.maskTextureAssetID_ };
 
 		for (Size textureIndex = bakedSurface.textureAssetIDs_.size(); textureIndex-- > 0;)
 		{

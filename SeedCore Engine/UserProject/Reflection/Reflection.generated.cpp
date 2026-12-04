@@ -435,6 +435,16 @@ namespace SeedCore
 					outInfo.push_back({ String("端での待ち時間"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.waitTime_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
 					outInfo.push_back({ String("電力を用いるか"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.isCanCircuit_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Bool });
 					outInfo.push_back({ String("デバッグアローを描画するか"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.isDebugArrowDraw_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Bool });
+					outInfo.push_back({ String("点線を描画するか"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.isDotDraw_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Bool });
+					{
+						FieldInfo fi;
+						fi.name_ = String("点線の間隔");
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.dotSpacing_) - reinterpret_cast<const Byte*>(&obj));
+						fi.type_ = AttributeType::Float;
+						fi.clampMin_ = 0.01f;
+						fi.clampMax_ = 10000.0f;
+						outInfo.push_back(std::move(fi));
+					}
 				});
 			}
 		};

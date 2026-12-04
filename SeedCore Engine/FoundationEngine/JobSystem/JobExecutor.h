@@ -10,7 +10,7 @@
 #include <FoundationEngine/JobSystem/WorkerQueue.h>
 #include <FoundationEngine/JobSystem/WorkerCommon.h>
 #include <FoundationEngine/Pool/ObjectPool.h>
-#include <FoundationEngine/Log/Exeption.h>
+#include <FoundationEngine/Log/Exception.h>
 
 namespace SeedCore
 {

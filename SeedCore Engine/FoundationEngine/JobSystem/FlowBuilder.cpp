@@ -1,6 +1,6 @@
 #include <FoundationEngine/JobSystem/FlowBuilder.h>
 #include <FoundationEngine/JobSystem/JobExecutor.h>
-#include <FoundationEngine/Log/Exeption.h>
+#include <FoundationEngine/Log/Exception.h>
 
 namespace SeedCore
 {

@@ -1,7 +1,11 @@
 #pragma once
+#include <FoundationEngine/Log/LogSystem.h>
 
 #define SC_THROW(fmt, ...) \
 	throw SeedCore::Exception(std::format(fmt, ##__VA_ARGS__), std::source_location::current())
+
+#define SC_LOG_EXCEPTION(record, fmt, ...) \
+	SeedCore::LogSystem::Push(record, std::format(fmt, ##__VA_ARGS__))
 
 namespace SeedCore
 {

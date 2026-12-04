@@ -525,7 +525,7 @@
     <ClInclude Include="Log\Assert.h">
       <Filter>Log</Filter>
     </ClInclude>
-    <ClInclude Include="Log\Exeption.h">
+    <ClInclude Include="Log\Exception.h">
       <Filter>Log</Filter>
     </ClInclude>
     <ClInclude Include="Utility\Types.h">

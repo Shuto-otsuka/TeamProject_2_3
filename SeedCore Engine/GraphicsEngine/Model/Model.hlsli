@@ -113,7 +113,8 @@ struct ModelTexture
 	uint emissive_texture_index_;
 
 	uint occlusion_texture_index_;
-	uint3 model_texture_padding_0_;
+	uint mask_texture_index_;
+	uint2 model_texture_padding_0_;
 };
 
 struct ModelExtension

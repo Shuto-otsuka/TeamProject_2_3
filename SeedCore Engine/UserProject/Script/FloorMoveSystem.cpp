@@ -5,6 +5,7 @@
 #include <SeedCore/ScDebug.h>
 #include <SeedCore/ScLog.h>
 #include <SeedCore/ScScene.h>
+#include <SeedCore/ScPrefab.h>
 
 using namespace SeedCore;
 
@@ -58,6 +59,36 @@ void FloorMoveSystem::OnStart()
 	SeedCore::Material* material = GetActor().GetComponent<SeedCore::Material>();
 	defaultMaterial_ = material->materialIDs_.at(0);
 	stopMaterial_ = SeedCore::Scene::AssetID("cube_half_M_Stop.material");
+
+	// ここから点線
+	if (isDotDraw_)
+	{
+		for (int index = 0;index + 1 < static_cast<int>(localPositions_.size());++index)
+		{
+			// 今の距離をだす
+			Vector3 startPosition = cachePosition_ + localPositions_[index];
+			Vector3 endPosition = cachePosition_ + localPositions_[index + 1];
+			float length = Vector3::Distance(startPosition, endPosition);
+			if (length < 1e-5f)
+			{
+				continue;
+			}
+			// Roundで等間隔にスペーシングする
+			int count = Max(1, static_cast<int>(Round(length / dotSpacing_)));
+			for (int dotIndex = 0;dotIndex < count;++dotIndex)
+			{
+				// Prefabをスポーンさせて配置する
+				Vector3 dotPosition = Vector3::Lerp(startPosition, endPosition, (static_cast<float>(dotIndex) + 0.5f) / static_cast<float>(count));
+				Actor dot = Prefab::Spawn("Dot.prefab");
+				if (!dot)
+				{
+					continue;
+				}
+				Position* position = dot.GetComponent<Position>();
+				Transform::Vector(*position, dotPosition);
+			}
+		}
+	}
 }
 
 void FloorMoveSystem::OnFixedTick(float elapsedTime)
@@ -236,6 +267,19 @@ void FloorMoveSystem::OnEditorTick(float elapsedTime)
 				Vector3 startPosition = localPositions_[index] + floorPosition;
 				Vector3 endPosition = localPositions_[index + 1] + floorPosition;
 				GetActor().GetService<DebugDraw>()->Arrow(startPosition, endPosition, Color::Cyan, 0.2f);
+			}
+		}
+		// 一応どの位置にPrefabのBoxShapeがでるかの目安、同じ式
+		if (isDotDraw_ && static_cast<int>(localPositions_.size()) > index + 1)
+		{
+			Vector3 startPosition = localPositions_[index] + floorPosition;
+			Vector3 endPosition = localPositions_[index + 1] + floorPosition;
+			float length = Vector3::Distance(startPosition, endPosition);
+			int count = Max(1, static_cast<int>(Round(length / dotSpacing_)));
+			for (int dotIndex = 0;dotIndex < count && length >= 1e-5f;++dotIndex)
+			{
+				Vector3 dotPosition = Vector3::Lerp(startPosition, endPosition, (static_cast<float>(dotIndex) + 0.5f) / static_cast<float>(count));
+				GetActor().GetService<DebugDraw>()->Sphere(dotPosition, 0.05f, Color::Cyan);
 			}
 		}
 	}

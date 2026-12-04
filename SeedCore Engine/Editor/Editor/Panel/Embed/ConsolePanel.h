@@ -21,6 +21,9 @@ namespace SeedCore
 		Bool showNotice_ = true;
 		Bool showWarning_ = true;
 		Bool showError_ = true;
+		Bool showException_ = true;
 		Bool autoScroll_ = true;
+
+		Uint32 exceptionCount_ = 0;
 	};
 }

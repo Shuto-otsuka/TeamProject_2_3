@@ -8,7 +8,9 @@ namespace SeedCore
 
 		Warning,
 
-		Error
+		Error,
+
+		Exception,
 	};
 
 	struct LogEntry
@@ -26,6 +28,8 @@ namespace SeedCore
 	{
 	public:
 		static void Push(LogLevel level, const std::string& message, const Char* file, Int line);
+
+		static void Push(const EXCEPTION_RECORD& record, const std::string& message);
 
 		static const DynamicArray<LogEntry>& GetLogs();
 

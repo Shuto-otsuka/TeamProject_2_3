@@ -105,7 +105,7 @@ void main(uint3 dtid : SV_DispatchThreadID)
         float coverage = weight;
         if (decal.texture_ != 0xFFFFFFFF)
         {
-            Texture2D decal_texture = ResourceDescriptorHeap[decal.texture_];
+            Texture2D<float4> decal_texture = ResourceDescriptorHeap[decal.texture_];
             float4 color = SampleMaterialMappingGrad(decal_texture, sampler_linear_wrap, mappings[0], mappings[1], mappings[2]) * decal.color_;
             coverage = color.a * weight;
             base_color.rgb = lerp(base_color.rgb, color.rgb, coverage);
@@ -114,7 +114,7 @@ void main(uint3 dtid : SV_DispatchThreadID)
 
         if (decal.normal_ != 0xFFFFFFFF)
         {
-            Texture2D normal_texture = ResourceDescriptorHeap[decal.normal_];
+            Texture2D<float4> normal_texture = ResourceDescriptorHeap[decal.normal_];
             float3 decal_normal = normal;
             if (decal.mapping_ == MATERIAL_MAPPING_TRIPLANAR_OBJECT)
             {
