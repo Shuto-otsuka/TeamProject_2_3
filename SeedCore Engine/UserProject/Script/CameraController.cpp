@@ -17,6 +17,12 @@ void CameraController::OnStart()
     //回転初期化
     Rotate();
     isCursorLock = false;
+
+    //位置初期化
+    SeedCore::Vector3 targetPosition = SeedCore::Transform::Vector(*playerPosition);
+    targetPosition.y += lookPlayerHeight;
+    smoothFocusPoint = SeedCore::Vector3::Lerp(smoothFocusPoint, targetPosition, 1.0f);
+    LookPlayer();
 }
 
 void CameraController::OnTick(float elapsedTime)
