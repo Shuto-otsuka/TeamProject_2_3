@@ -11,6 +11,7 @@ public:
 
 	bool IsClick() const { return isClick; }
 	bool IsOnCursor() const { return isOnCursor; }
+	bool IsBecomeOnCursor() const { return isBecomeOnCursor; }
 
 private:
 	SeedCore::Position* position;
@@ -22,5 +23,6 @@ private:
 
 	bool isClick = false;
 	bool isOnCursor = false;
+	bool isBecomeOnCursor = false;
 };
 REGISTER_COMPONENT(Button);

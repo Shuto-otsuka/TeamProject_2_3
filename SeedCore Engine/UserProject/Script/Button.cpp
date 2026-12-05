@@ -10,6 +10,9 @@ void Button::OnStart()
 
 void Button::OnTick(float elapsedTime)
 {
+    myImage = GetActor().GetComponent<SeedCore::Image>();
+    scale = GetActor().GetComponent<SeedCore::Scale>();
+
     //ポジション、スケール、イメージテクスチャからボタンの当たり判定の範囲を取得
     SeedCore::Vector2 position = GetActor().WorldMatrix().Translation().xy;
     minOffset = SeedCore::Vector2(position.x - myImage->pivot_.x, position.y - myImage->pivot_.y);
@@ -21,8 +24,11 @@ void Button::OnTick(float elapsedTime)
         //カーソルがボタンの範囲外ならフラグオフにして終了
         isOnCursor = false;
         isClick = false;
+        isBecomeOnCursor = false;
         return;
     }
+
+    isBecomeOnCursor = !isOnCursor;
 
     //カーソルがボタンに乗ってる
     isOnCursor = true;

@@ -68,6 +68,12 @@ void AnnounceController::StartAnnounce(Type type)
 	case AnnounceController::Type::NO_SCAFFOLD:
 		image->textureID_ = noScaffoldImage;
 		break;
+	case AnnounceController::Type::BULLET_DESTROY:
+		image->textureID_ = bulletDestroyImage;
+		break;
+	case AnnounceController::Type::SAVE:
+		image->textureID_ = saveImage;
+		break;
 	default:
 		break;
 	}

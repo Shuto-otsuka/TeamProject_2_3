@@ -17,6 +17,12 @@ public:
 		float buttonMoveSpeed = 5.0f;
 	SC_REFLECTION_FIELD_EX("左右ボタンの動く振れ幅")
 		float buttonMoveLength = 5.0f;
+	SC_REFLECTION_FIELD_EX("左右ボタンのホバー時サイズ")
+		float rightLeftButtonHoverSize = 1.2f;
+	SC_REFLECTION_FIELD_EX("左右ボタンのデフォルトサイズ")
+		float rightLeftButtonDefaultSize = 1.0f;
+	SC_REFLECTION_FIELD_EX("左右ボタンのサイズ変更スピード")
+		float rightLeftButtonSizeChangeSpeed = 5.0f;
 	SC_REFLECTION_FIELD_EX("スタートボタンホバー時のサイズ")
 		float startButtonHoverSize = 1.2f;
 	SC_REFLECTION_FIELD_EX("スタートボタンサイズ変更スピード")
@@ -31,6 +37,8 @@ private:
 	float rightButtonMoveRadian = 0.0f;
 	float startButtonDefaultSize;
 	float startButtonTargetSize;
+	float rightButtonTargetSize;
+	float leftButtonTargetSize;
 
 	bool isGameStart = false;
 
@@ -40,5 +48,7 @@ private:
 	SeedCore::Actor leftButtonActor;
 	SeedCore::Actor startButtonActor;
 	SeedCore::Actor backActor;
+	SeedCore::Actor onCursorAudioActor;
+	SeedCore::Actor clickAudioActor;
 };
 REGISTER_COMPONENT(InfoController);

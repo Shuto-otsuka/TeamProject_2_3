@@ -117,9 +117,6 @@ void BulletController::OnTriggerEnter(SeedCore::Actor other)
         }
         else
         {
-            //重力エリアじゃなければ消して終了
-            Remove();
-
             //エフェクト生成
             SeedCore::Actor stopEffect = SeedCore::Prefab::Spawn("DisappearEffect.prefab");
             if (stopEffect)
@@ -129,6 +126,18 @@ void BulletController::OnTriggerEnter(SeedCore::Actor other)
                 stopEffectPosition->y_ = position->y_;
                 stopEffectPosition->z_ = position->z_;
             }
+
+            if (!GetActor().HasTag("BulletSmall"))
+            {
+                if (announce)
+                {
+                    AnnounceController* announceController = announce.GetComponent<AnnounceController>();
+                    announceController->StartAnnounce(AnnounceController::Type::BULLET_DESTROY);
+                }
+            }
+
+            //重力エリアじゃなければ消して終了
+            Remove();
         }
         return;
     }

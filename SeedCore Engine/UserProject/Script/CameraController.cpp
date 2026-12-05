@@ -23,6 +23,8 @@ void CameraController::OnStart()
     targetPosition.y += lookPlayerHeight;
     smoothFocusPoint = SeedCore::Vector3::Lerp(smoothFocusPoint, targetPosition, 1.0f);
     LookPlayer();
+
+    SeedCore::Input::HideCursor();
 }
 
 void CameraController::OnTick(float elapsedTime)

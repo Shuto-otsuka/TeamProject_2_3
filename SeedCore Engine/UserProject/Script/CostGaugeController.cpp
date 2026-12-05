@@ -126,7 +126,10 @@ void CostGaugeController::MoveGauge(float elapsedTime)
     costGaugeUsedImage->textureSize_.x = LerpConstantSpeed(costGaugeUsedImage->textureSize_.x, usedSizeXTarget, gaugeMoveSpeed * elapsedTime);
     costGaugeUsedScrollImage->textureSize_.x = LerpConstantSpeed(costGaugeUsedScrollImage->textureSize_.x, usedSizeXTarget, gaugeMoveSpeed * elapsedTime);
     costGaugeUsedScrollImage->texturePosition_.x += gaugeScrollSpeed * elapsedTime;
-    if (costGaugeUsedScrollImage->texturePosition_.x >= 550.0f)costGaugeUsedScrollImage->texturePosition_.x = 0.0f;
+    if (costGaugeUsedScrollImage->texturePosition_.x >= 550.0f)
+    {
+        costGaugeUsedScrollImage->texturePosition_.x -= 550.0f;
+    }
     costGaugeAddPosition->x_ = LerpConstantSpeed(costGaugeAddPosition->x_, addPosXTarget, gaugeMoveSpeed * elapsedTime);
     costGaugeAddImage->textureSize_.x = LerpConstantSpeed(costGaugeAddImage->textureSize_.x, addSizeXTarget, gaugeMoveSpeed * elapsedTime);
 }

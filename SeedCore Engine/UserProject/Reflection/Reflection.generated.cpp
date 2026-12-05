@@ -496,6 +496,9 @@ namespace SeedCore
 					outInfo.push_back({ String("枚数"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.pictureCount) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Int });
 					outInfo.push_back({ String("左右ボタンの動く速さ"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.buttonMoveSpeed) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
 					outInfo.push_back({ String("左右ボタンの動く振れ幅"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.buttonMoveLength) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("左右ボタンのホバー時サイズ"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.rightLeftButtonHoverSize) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("左右ボタンのデフォルトサイズ"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.rightLeftButtonDefaultSize) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("左右ボタンのサイズ変更スピード"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.rightLeftButtonSizeChangeSpeed) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
 					outInfo.push_back({ String("スタートボタンホバー時のサイズ"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.startButtonHoverSize) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
 					outInfo.push_back({ String("スタートボタンサイズ変更スピード"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.startButtonSizeChangeSpeed) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
 				});

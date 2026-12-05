@@ -33,6 +33,8 @@ private:
 	SeedCore::AudioSource* audioSource = nullptr;
 	Button* myButton = nullptr;
 
+	SeedCore::AudioSource* onCursorAudio;
+
 	SeedCore::Color defaultColor;
 	SeedCore::Color targetColor;
 

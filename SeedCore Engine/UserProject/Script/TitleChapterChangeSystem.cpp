@@ -1,10 +1,23 @@
 #include "UserProject/Script/TitleChapterChangeSystem.h"
 #include "Button.h"
+#include<SeedCore/ScInput.h>
+#include <FoundationEngine/Time/GameTimer.h>
 
 void TitleChapterChangeSystem::OnStart()
 {
     rightButtonActor = GetWorld().GetActor("Right");
     leftButtonActor = GetWorld().GetActor("Left");
+
+    SeedCore::Input::UnlockCursor();
+    SeedCore::Input::RevealCursor();
+
+    GetWorld().GetService<SeedCore::GameTimer>()->TimeScale(1.0f);
+
+    SeedCore::Actor onCursorAudioActor = GetWorld().GetActor("AudioTitleHover");
+    if (onCursorAudioActor)onCursorAudio = onCursorAudioActor.GetComponent<SeedCore::AudioSource>();
+
+    SeedCore::Actor clickAudioActor = GetWorld().GetActor("AudioTitleButton");
+    if (clickAudioActor)clickAudio = clickAudioActor.GetComponent<SeedCore::AudioSource>();
 }
 
 void TitleChapterChangeSystem::OnTick(float elapsedTime)
@@ -18,6 +31,16 @@ void TitleChapterChangeSystem::OnTick(float elapsedTime)
     Button* rightButton = rightButtonActor.GetComponent<Button>();
     Button* leftButton = leftButtonActor.GetComponent<Button>();
 
+    if (rightButton->IsBecomeOnCursor())
+    {
+        if (onCursorAudio)onCursorAudio->Play();
+    }
+
+    if (leftButton->IsBecomeOnCursor())
+    {
+        if (onCursorAudio)onCursorAudio->Play();
+    }
+
     //現在表示しているチャプターから左右のボタンを押せるかどうか判定する
     if (chapterNum > 0)
     {
@@ -28,7 +51,10 @@ void TitleChapterChangeSystem::OnTick(float elapsedTime)
             leftButtonTargetSize = minButtonSize;
 
         if (leftButton->IsClick())
+        {
+            if (clickAudio)clickAudio->Play();
             chapterNum--;
+        }
     }
     else
     {
@@ -45,7 +71,10 @@ void TitleChapterChangeSystem::OnTick(float elapsedTime)
             rightButtonTargetSize = minButtonSize;
 
         if (rightButton->IsClick())
+        {
+            if (clickAudio)clickAudio->Play();
             chapterNum++;
+        }
     }
     else
     {

@@ -22,6 +22,8 @@ public:
 		BREAKE_WALL,
 		SWITCH_ON,
 		NO_SCAFFOLD,
+		BULLET_DESTROY,
+		SAVE
 	};
 
 	SC_PAYLOAD_FIELD(Texture)
@@ -46,6 +48,10 @@ public:
 		SeedCore::Uint32 switchOnImage;
 	SC_PAYLOAD_FIELD(Texture)
 		SeedCore::Uint32 noScaffoldImage;
+	SC_PAYLOAD_FIELD(Texture)
+		SeedCore::Uint32 bulletDestroyImage;
+	SC_PAYLOAD_FIELD(Texture)
+		SeedCore::Uint32 saveImage;
 	SC_REFLECTION_FIELD()
 		float announceTime = 1.0f;
 	SC_REFLECTION_FIELD()

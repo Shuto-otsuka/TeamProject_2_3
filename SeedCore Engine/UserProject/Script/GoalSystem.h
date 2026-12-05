@@ -47,5 +47,7 @@ private:
 	SeedCore::Actor player_;
 
 	SeedCore::AudioSource* clearAudio;
+	SeedCore::AudioSource* onCursorAudio;
+	SeedCore::AudioSource* clickAudio;
 };
 REGISTER_COMPONENT(GoalSystem);

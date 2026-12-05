@@ -12,6 +12,8 @@ void InfoController::OnStart()
     rightButtonActor = GetActor().Children().at(2);
     leftButtonActor = GetActor().Children().at(3);
     backActor = GetActor().Children().at(4);
+    onCursorAudioActor = GetWorld().GetActor("AudioTitleHover");
+    clickAudioActor = GetWorld().GetActor("AudioTitleButton");
 
     //一枚絵表示中はゲーム時間を止める
     GetWorld().GetService<SeedCore::GameTimer>()->TimeScale(0.0f);
@@ -25,6 +27,9 @@ void InfoController::OnStart()
 
     startButtonDefaultSize = startButtonActor.WorldMatrix().Scale().x;
     startButtonTargetSize = startButtonDefaultSize;
+
+    rightButtonTargetSize = rightLeftButtonDefaultSize;
+    leftButtonTargetSize = rightLeftButtonHoverSize;
 }
 
 void InfoController::OnTick(float elapsedTime)
@@ -33,6 +38,8 @@ void InfoController::OnTick(float elapsedTime)
 
     if (isGameStart)return;
 
+    SeedCore::Input::RevealCursor();
+
     SeedCore::Image* pictureImage = pictureActor.GetComponent<SeedCore::Image>();
     SeedCore::Image* rightButtonImage = rightButtonActor.GetComponent<SeedCore::Image>();
     SeedCore::Image* leftButtonImage = leftButtonActor.GetComponent<SeedCore::Image>();
@@ -40,9 +47,13 @@ void InfoController::OnTick(float elapsedTime)
     SeedCore::Position* rightButtonPosition = rightButtonActor.GetComponent<SeedCore::Position>();
     SeedCore::Position* leftButtonPosition = leftButtonActor.GetComponent<SeedCore::Position>();
     SeedCore::Scale* startButtonScale = startButtonActor.GetComponent<SeedCore::Scale>();
+    SeedCore::Scale* rightButtonScale = rightButtonActor.GetComponent<SeedCore::Scale>();
+    SeedCore::Scale* leftButtonScale = leftButtonActor.GetComponent<SeedCore::Scale>();
     Button* rightButton = rightButtonActor.GetComponent<Button>();
     Button* leftButton = leftButtonActor.GetComponent<Button>();
     Button* startButton = startButtonActor.GetComponent<Button>();
+    SeedCore::AudioSource* clickAudio = clickAudioActor.GetComponent<SeedCore::AudioSource>();
+    SeedCore::AudioSource* onCursorAudio = onCursorAudioActor.GetComponent<SeedCore::AudioSource>();
 
     if (currentPictureNum < pictureCount - 1)
     {
@@ -56,15 +67,21 @@ void InfoController::OnTick(float elapsedTime)
         {
             //次のページ
             currentPictureNum++;
+            if (clickAudio)clickAudio->Play();
         }
 
         if (rightButton->IsOnCursor())
         {
-            rightButtonImage->color_ = SeedCore::Color::Yellow;
+            rightButtonTargetSize = rightLeftButtonHoverSize;
         }
         else
         {
-            rightButtonImage->color_ = SeedCore::Color::White;
+            rightButtonTargetSize = rightLeftButtonDefaultSize;
+        }
+
+        if (rightButton->IsBecomeOnCursor())
+        {
+            if (onCursorAudio)onCursorAudio->Play();
         }
     }
     else
@@ -84,15 +101,21 @@ void InfoController::OnTick(float elapsedTime)
         {
             //前のページ
             currentPictureNum--;
+            if (clickAudio)clickAudio->Play();
         }
 
         if (leftButton->IsOnCursor())
         {
-            leftButtonImage->color_ = SeedCore::Color::Yellow;
+            leftButtonTargetSize = rightLeftButtonHoverSize;
         }
         else
         {
-            leftButtonImage->color_ = SeedCore::Color::White;
+            leftButtonTargetSize = rightLeftButtonDefaultSize;
+        }
+
+        if (leftButton->IsBecomeOnCursor())
+        {
+            if (onCursorAudio)onCursorAudio->Play();
         }
     }
     else
@@ -123,6 +146,21 @@ void InfoController::OnTick(float elapsedTime)
     startButtonScale->x_ = startButtonSize;
     startButtonScale->y_ = startButtonSize;
 
+    float rightButtonSize = rightButtonScale->x_;
+    rightButtonSize = SeedCore::Lerp(rightButtonSize, rightButtonTargetSize, rightLeftButtonSizeChangeSpeed * unscaledElapsedTime);
+    rightButtonScale->x_ = rightButtonSize;
+    rightButtonScale->y_ = rightButtonSize;
+
+    float leftButtonSize = leftButtonScale->x_;
+    leftButtonSize = SeedCore::Lerp(leftButtonSize, leftButtonTargetSize, rightLeftButtonSizeChangeSpeed * unscaledElapsedTime);
+    leftButtonScale->x_ = leftButtonSize;
+    leftButtonScale->y_ = leftButtonSize;
+
+    if (startButton->IsBecomeOnCursor())
+    {
+        if (onCursorAudio)onCursorAudio->Play();
+    }
+
     if (startButton->IsClick())
     {
         //ゲームスタート
@@ -134,6 +172,7 @@ void InfoController::OnTick(float elapsedTime)
         crossHairActor.Active(true);
         SeedCore::Input::HideCursor();
         isGameStart = true;
+        if (clickAudio)clickAudio->Play();
         GetWorld().GetService<SeedCore::GameTimer>()->TimeScale(1.0f);
     }
 }

@@ -24,6 +24,9 @@ private:
 	SeedCore::Actor rightButtonActor;
 	SeedCore::Actor leftButtonActor;
 
+	SeedCore::AudioSource* onCursorAudio;
+	SeedCore::AudioSource* clickAudio;
+
 	int chapterNum = 0;
 
 	float leftButtonTargetSize = minButtonSize;

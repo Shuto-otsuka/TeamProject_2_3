@@ -15,10 +15,18 @@ void StageSelectButtonController::OnStart()
 
     defaultSize = scale->x_;
     targetSize = defaultSize;
+
+    SeedCore::Actor onCursorAudioActor = GetWorld().GetActor("AudioTitleHover");
+    if (onCursorAudioActor)onCursorAudio = onCursorAudioActor.GetComponent<SeedCore::AudioSource>();
 }
 
 void StageSelectButtonController::OnTick(float elapsedTime)
 {
+    if (myButton->IsBecomeOnCursor())
+    {
+        if (onCursorAudio)onCursorAudio->Play();
+    }
+
     if (isClicked)
     {
         //クリックされたときターゲットの色を変える

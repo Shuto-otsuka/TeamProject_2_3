@@ -432,8 +432,8 @@
 							"string": "",
 							"type": 4,
 							"vector2": {
-								"x": 0.0,
-								"y": 0.0
+								"x": 250.0,
+								"y": 80.0
 							},
 							"vector3": {
 								"x": 0.0,
@@ -856,6 +856,10 @@
 							}
 						}
 					]
+				},
+				{
+					"component": "Button",
+					"fields": []
 				}
 			],
 			"layer": "Default",
@@ -905,8 +909,8 @@
 							"string": "",
 							"type": 4,
 							"vector2": {
-								"x": 0.0,
-								"y": 0.0
+								"x": 300.0,
+								"y": 100.0
 							},
 							"vector3": {
 								"x": 0.0,
@@ -1329,6 +1333,10 @@
 							}
 						}
 					]
+				},
+				{
+					"component": "Button",
+					"fields": []
 				}
 			],
 			"layer": "Default",
@@ -1378,8 +1386,8 @@
 							"string": "",
 							"type": 4,
 							"vector2": {
-								"x": 0.0,
-								"y": 0.0
+								"x": 250.0,
+								"y": 80.0
 							},
 							"vector3": {
 								"x": 0.0,
@@ -1802,6 +1810,14 @@
 							}
 						}
 					]
+				},
+				{
+					"component": "Button",
+					"fields": []
+				},
+				{
+					"component": "Selected",
+					"fields": []
 				}
 			],
 			"layer": "Default",
@@ -1809,7 +1825,7 @@
 			"nestedPrefabAssetID": 0,
 			"overrides": [],
 			"parentIndex": 0,
-			"persistentId": 10900,
+			"persistentId": 61439,
 			"position": {
 				"x": 38.83941650390625,
 				"y": 253.79010009765625,

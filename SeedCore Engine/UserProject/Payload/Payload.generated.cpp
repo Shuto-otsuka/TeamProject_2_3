@@ -44,6 +44,8 @@ namespace SeedCore
 					outInfo.push_back({ String("breakeWallImage"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.breakeWallImage) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Int, PayloadType::Texture });
 					outInfo.push_back({ String("switchOnImage"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.switchOnImage) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Int, PayloadType::Texture });
 					outInfo.push_back({ String("noScaffoldImage"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.noScaffoldImage) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Int, PayloadType::Texture });
+					outInfo.push_back({ String("bulletDestroyImage"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.bulletDestroyImage) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Int, PayloadType::Texture });
+					outInfo.push_back({ String("saveImage"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.saveImage) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Int, PayloadType::Texture });
 				});
 			}
 		};

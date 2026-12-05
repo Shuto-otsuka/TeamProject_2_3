@@ -1,5 +1,6 @@
 #include "GoalSystem.h"
 #include "PlayerController.h"
+#include "Button.h"
 
 #include <SeedCore/ScPhysics.h>
 #include <SeedCore/ScLog.h>
@@ -45,12 +46,22 @@ void GoalSystem::OnStart()
 
 	SeedCore::Actor clearAudioActor = GetWorld().GetActor("AudioClear");
 	if (clearAudioActor)clearAudio = clearAudioActor.GetComponent<SeedCore::AudioSource>();
+
+	SeedCore::Actor onCursorAudioActor = GetWorld().GetActor("AudioTitleHover");
+	if (onCursorAudioActor)onCursorAudio = onCursorAudioActor.GetComponent<SeedCore::AudioSource>();
+
+	SeedCore::Actor clickAudioActor = GetWorld().GetActor("AudioTitleButton");
+	if (clickAudioActor)clickAudio = clickAudioActor.GetComponent<SeedCore::AudioSource>();
 }
 
 void GoalSystem::OnTick(float elapsedTime)
 {
 	World& world = GetWorld();
 	Actor actor = GetActor();
+
+	Button* toNextSceneButton = toNextSceneActor_.GetComponent<Button>();
+	Button* toTitleSceneButton = toTitleSceneActor_.GetComponent<Button>();
+	Button* toRetrySceneButton = toRetrySceneActor_.GetComponent<Button>();
 
 	if (!isGoal_)
 	{
@@ -90,6 +101,40 @@ void GoalSystem::OnTick(float elapsedTime)
 	}
 	else
 	{
+		if (toNextSceneButton)
+		{
+			if (toNextSceneButton->IsBecomeOnCursor())
+			{
+				if (onCursorAudio)onCursorAudio->Play();
+			}
+			if (toNextSceneButton->IsClick())
+			{
+				if (clickAudio)clickAudio->Play();
+			}
+		}
+		if (toTitleSceneButton)
+		{
+			if (toTitleSceneButton->IsBecomeOnCursor())
+			{
+				if (onCursorAudio)onCursorAudio->Play();
+			}
+			if (toTitleSceneButton->IsClick())
+			{
+				if (clickAudio)clickAudio->Play();
+			}
+		}
+		if (toRetrySceneButton)
+		{
+			if (toRetrySceneButton->IsBecomeOnCursor())
+			{
+				if (onCursorAudio)onCursorAudio->Play();
+			}
+			if (toRetrySceneButton->IsClick())
+			{
+				if (clickAudio)clickAudio->Play();
+			}
+		}
+
 		// リザルト時はゲームは止まってほしいのでタイムスケール0
 		// これより先はタイムスケールに関係ないタイマーを使う
 		world.GetService<GameTimer>()->TimeScale(0.0f);

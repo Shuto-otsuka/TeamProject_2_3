@@ -37,7 +37,7 @@ void PlayerController::OnStart()
     firstPersonCameraBrainComp = firstPersonCameraBrain.GetComponent<SeedCore::CameraBrain>();
     firstPersonCameraBrainRotate = firstPersonCameraBrain.GetComponent<SeedCore::Rotation>();
     cameraController = cameraBrain.GetComponent<CameraController>();
-    if(announceActor)announceController = announceActor.GetComponent<AnnounceController>();
+    if (announceActor)announceController = announceActor.GetComponent<AnnounceController>();
 
     normalMaterial = SeedCore::Scene::AssetID("player_M.material");
     transparentMaterial = SeedCore::Scene::AssetID("player_M_T.material");
@@ -63,6 +63,7 @@ void PlayerController::OnStart()
     //最初はチェックポイントの位置をスタート地点にする
     checkPointPosition = SeedCore::Transform::Vector(*position);
 }
+    
 
 void PlayerController::OnTick(float elapsedTime)
 {
@@ -112,6 +113,8 @@ void PlayerController::OnTriggerEnter(SeedCore::Actor other)
                 checkPointEffectPosition->y_ = checkPointPosition.y;
                 checkPointEffectPosition->z_ = checkPointPosition.z;
             }
+
+            announceController->StartAnnounce(AnnounceController::Type::SAVE);
         }
 
         //if (checkPointAreaController->GetStep() > beforeCheckPointStep)
