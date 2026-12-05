@@ -312,7 +312,7 @@ namespace SeedCore
 		}
 		if (criAtomExPlayer_GetStatus(player) == CRIATOMEXPLAYER_STATUS_STOP)
 		{
-			criAtomExPlayer_SetDataRequestCallback(player, nullptr, nullptr);
+			criAtomExPlayer_SetDataRequestCallback(player, loop ? static_cast<CriAtomExPlayerDataRequestCbFunc>([](void* obj, CriAtomExPlaybackId playbackID, CriAtomPlayerHn atomPlayer) { criAtomPlayer_SetPreviousDataAgain(atomPlayer); }) : nullptr, nullptr);
 		}
 
 		criAtomExPlayer_Start(player);
