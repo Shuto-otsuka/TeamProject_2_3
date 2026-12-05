@@ -58,6 +58,7 @@
     <ClCompile Include="Script\InfoController.cpp" />
     <ClCompile Include="Script\SynchroMarkerController.cpp" />
     <ClCompile Include="Script\TitleChapterChangeSystem.cpp" />
+    <ClCompile Include="Script\TitleControlSystem.cpp" />
     <ClCompile Include="Script\WiperController.cpp" />
     <ClCompile Include="Tutorial\ScTutorial.cpp" />
     <ClCompile Include="Script\AnnounceController.cpp" />
@@ -99,6 +100,7 @@
     <ClInclude Include="Script\InfoController.h" />
     <ClInclude Include="Script\SynchroMarkerController.h" />
     <ClInclude Include="Script\TitleChapterChangeSystem.h" />
+    <ClInclude Include="Script\TitleControlSystem.h" />
     <ClInclude Include="Script\WiperController.h" />
     <ClInclude Include="Tutorial\ScTutorial.h" />
     <ClInclude Include="Script\AnnounceController.h" />
