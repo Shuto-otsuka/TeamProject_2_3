@@ -502,11 +502,13 @@ namespace SeedCore
 			world_ = nullptr;
 		}
 
+		criManager_->Finalize();
+		joltManager_->Finalize();
+
 		resource_.Finalize();
+
 		fontManager_->Finalize();
 		effekseerManager_->Finalize();
-		joltManager_->Finalize();
-		criManager_->Finalize();
 		dlssManager_->Finalize();
 		graphics_.Finalize();
 	}

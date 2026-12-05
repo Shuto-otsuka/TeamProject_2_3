@@ -1,5 +1,4 @@
 #include <External/CRI/Include/cri_adx2le.h>
-#include <cstdlib>
 #include <AudioEngine/CRI/CriManager.h>
 #include <AudioEngine/Audio/AudioByteStream.h>
 #include <FoundationEngine/Utility/FlatMap.h>
@@ -464,10 +463,11 @@ namespace SeedCore
 		if (!acfData_.empty())
 		{
 			criAtomEx_UnregisterAcf();
-			acfData_.clear();
 		}
 
 		criAtomEx_Finalize_WASAPI();
+
+		acfData_.clear();
 
 		AudioByteStream::Uninstall();
 	}
