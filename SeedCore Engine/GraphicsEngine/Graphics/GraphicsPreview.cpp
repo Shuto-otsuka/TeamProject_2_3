@@ -44,12 +44,9 @@ namespace SeedCore
 		view = RenderView{};
 		view.kind_ = RenderViewKind::Editor;
 		view.output_ = RenderViewOutput::Texture;
-		view.renderWidth_ = width;
-		view.renderHeight_ = height;
-		view.displayWidth_ = width;
-		view.displayHeight_ = height;
+		view.renderSize_ = Uvector2(width, height);
+		view.displaySize_ = Uvector2(width, height);
 		view.outputRect_ = Vector4(0.0f, 0.0f, static_cast<Float>(width), static_cast<Float>(height));
-		view.hasActiveCamera_ = true;
 
 		SceneConstantBuffer& scene = view.scene_;
 		scene = SceneConstantBuffer{};
@@ -87,10 +84,8 @@ namespace SeedCore
 		view = RenderView{};
 		view.kind_ = RenderViewKind::Editor;
 		view.output_ = RenderViewOutput::Texture;
-		view.renderWidth_ = width;
-		view.renderHeight_ = height;
-		view.displayWidth_ = width;
-		view.displayHeight_ = height;
+		view.renderSize_ = Uvector2(width, height);
+		view.displaySize_ = Uvector2(width, height);
 		view.outputRect_ = Vector4(0.0f, 0.0f, static_cast<Float>(width), static_cast<Float>(height));
 	}
 
@@ -114,25 +109,25 @@ namespace SeedCore
 
 			const RenderView& view = slot.view_;
 			RenderGraphAllocation& output = slot.output_;
-			if (!output.resource_ || output.width_ != view.displayWidth_ || output.height_ != view.displayHeight_)
+			if (!output.resource_ || output.width_ != view.displaySize_.x || output.height_ != view.displaySize_.y)
 			{
 				RenderGraphMemory::Release(device_, output);
 
 				RenderGraphResource resource;
-				resource.resourceName_ = String(PreviewFeature::Output.Name());
+				resource.resourceName_ = String(PreviewFeature::Output.ResourceName());
 				resource.desc_.shape_ = RenderResourceShape::Texture2D;
 				resource.desc_.scale_ = RenderResourceScale::Fixed;
 				resource.desc_.format_ = RenderFormat::RGBA8Unorm;
 				resource.shaderResource_ = true;
 				resource.renderTarget_ = true;
 				RenderGraphInstance instance;
-				instance.width_ = view.displayWidth_;
-				instance.height_ = view.displayHeight_;
+				instance.width_ = view.displaySize_.x;
+				instance.height_ = view.displaySize_.y;
 				output = RenderGraphMemory::Create(device_, resource, instance);
 
-				StaticArray<Float, 4> clear = { 0.0f, 0.0f, 0.0f, 0.0f };
+				Color clear = Color::Clear;
 				cmdList.Barrier(output.resource_.Get(), D3D12_RESOURCE_STATE_COMMON, D3D12_RESOURCE_STATE_RENDER_TARGET);
-				cmdList.Get()->ClearRenderTargetView(device_.RenderTargetHeap().CPUHandle(output.renderTargetView_), clear.data(), 0, nullptr);
+				cmdList.Get()->ClearRenderTargetView(device_.RenderTargetHeap().CPUHandle(output.renderTargetView_), &clear.r, 0, nullptr);
 				cmdList.Barrier(output.resource_.Get(), D3D12_RESOURCE_STATE_RENDER_TARGET, D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE);
 				output.state_ = D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE;
 			}
@@ -142,13 +137,13 @@ namespace SeedCore
 			scene.resource_ = &module_.Resources();
 			if (boot)
 			{
-				imports.push_back(RenderGraphImport{ String(BootFeature::Output.Name()), view.kind_, output });
-				imports.push_back(RenderGraphImport{ String(SplashFeature::Output.Name()), view.kind_, output });
+				imports.push_back(RenderGraphImport{ String(BootFeature::Output.ResourceName()), view.kind_, output });
+				imports.push_back(RenderGraphImport{ String(SplashFeature::Output.ResourceName()), view.kind_, output });
 				scene.Set(slot.boot_);
 			}
 			else
 			{
-				imports.push_back(RenderGraphImport{ String(PreviewFeature::Output.Name()), view.kind_, output });
+				imports.push_back(RenderGraphImport{ String(PreviewFeature::Output.ResourceName()), view.kind_, output });
 				scene.Set(slot.request_);
 			}
 			scene.views_ = std::span<const RenderView>(&view, 1);

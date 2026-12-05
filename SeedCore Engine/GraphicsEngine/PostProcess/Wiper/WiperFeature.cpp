@@ -62,7 +62,7 @@ namespace SeedCore
 				constants_.ruleTexture_ = wiper.rule_ == WiperRule::Texture ? textureIndex(wiper.ruleTextureID_) : SC_INVALID;
 				constants_.patternTexture_ = wiper.cell_ > 0.0f && wiper.pattern_ == WiperPattern::Texture ? textureIndex(wiper.patternTextureID_) : SC_INVALID;
 				constants_.coverTexture_ = textureIndex(wiper.coverTextureID_);
-				constants_.color_ = { wiper.color_.r, wiper.color_.g, wiper.color_.b, wiper.color_.a };
+				constants_.color_ = wiper.color_;
 			});
 	}
 

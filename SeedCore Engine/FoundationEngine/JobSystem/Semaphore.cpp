@@ -1,5 +1,5 @@
 #include <FoundationEngine/JobSystem/Semaphore.h>
-#include <FoundationEngine/Log/Exeption.h>
+#include <FoundationEngine/Log/Exception.h>
 
 namespace SeedCore
 {

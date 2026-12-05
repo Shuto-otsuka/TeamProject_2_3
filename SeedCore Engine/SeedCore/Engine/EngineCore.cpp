@@ -496,14 +496,13 @@ namespace SeedCore
 
 		InputSystem::Finalize();
 
-		resource_.Finalize();
-
 		if (world_)
 		{
 			world_.reset();
 			world_ = nullptr;
 		}
 
+		resource_.Finalize();
 		fontManager_->Finalize();
 		effekseerManager_->Finalize();
 		joltManager_->Finalize();

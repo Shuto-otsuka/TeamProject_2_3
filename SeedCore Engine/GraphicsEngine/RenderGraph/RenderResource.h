@@ -130,6 +130,7 @@ namespace SeedCore
 		Contract,
 		Internal,
 		Accumulation,
+		Fallback,
 		Debug,
 	};
 
@@ -141,18 +142,10 @@ namespace SeedCore
 		Upload,
 	};
 
-	enum class RenderFallback :Uint8
-	{
-		None,
-		Zero,
-		One,
-		Alpha,
-	};
-
 	class RenderResource
 	{
 	public:
-		consteval RenderResource(std::string_view featureName, std::string_view name, RenderResourceKind kind, const RenderResourceDesc& desc, RenderResourceScope scope, RenderResourceLifetime lifetime, RenderFallback fallback = RenderFallback::None, const RenderResource* passThrough = nullptr) :featureName_(featureName), name_(name), desc_(desc), scope_(scope), kind_(kind), lifetime_(lifetime), fallback_(fallback), passThrough_(passThrough)
+		consteval RenderResource(std::string_view featureName, std::string_view resourceName, RenderResourceKind kind, const RenderResourceDesc& desc, RenderResourceScope scope, RenderResourceLifetime lifetime, const RenderResource* fallback = nullptr) :featureName_(featureName), resourceName_(resourceName), desc_(desc), scope_(scope), kind_(kind), lifetime_(lifetime), fallback_(fallback)
 		{
 			/// No Code
 		}
@@ -162,9 +155,9 @@ namespace SeedCore
 			return featureName_;
 		}
 
-		NODISCARD constexpr std::string_view Name()const
+		NODISCARD constexpr std::string_view ResourceName()const
 		{
-			return name_;
+			return resourceName_;
 		}
 
 		NODISCARD constexpr const RenderResourceDesc& Desc()const
@@ -187,19 +180,15 @@ namespace SeedCore
 			return lifetime_;
 		}
 
-		NODISCARD constexpr RenderFallback Fallback()const
+		NODISCARD constexpr const RenderResource* Fallback()const
 		{
 			return fallback_;
 		}
 
-		NODISCARD constexpr const RenderResource* PassThrough()const
-		{
-			return passThrough_;
-		}
-
+	public:
 		constexpr Bool operator==(const RenderResource& other)const
 		{
-			return name_ == other.name_;
+			return resourceName_ == other.resourceName_;
 		}
 
 		constexpr Bool operator!=(const RenderResource& other)const
@@ -210,7 +199,7 @@ namespace SeedCore
 	private:
 		std::string_view featureName_;
 
-		std::string_view name_;
+		std::string_view resourceName_;
 
 		RenderResourceDesc desc_;
 
@@ -220,8 +209,6 @@ namespace SeedCore
 
 		RenderResourceLifetime lifetime_ = RenderResourceLifetime::Transient;
 
-		RenderFallback fallback_ = RenderFallback::None;
-
-		const RenderResource* passThrough_ = nullptr;
+		const RenderResource* fallback_ = nullptr;
 	};
 }

@@ -27,22 +27,22 @@ namespace SeedCore
 		Float lineSpacing_ = 1.0f;
 
 		SC_REFLECTION_FIELD_EX("中心点")
-		Vector2 pivot_ = { 0,0 };
+		Vector2 pivot_ = Vector2::Zero;
 
 		SC_REFLECTION_FIELD_EX("色")
-		Color color_ = { 1,1,1,1 };
+		Color color_ = Color::White;
 
 		SC_REFLECTION_CLAMPED_EX("アウトライン幅", 0.0f, 28.0f)
 		Float outlineWidth_ = 0.0f;
 
 		SC_REFLECTION_FIELD_EX("アウトライン色")
-		Color outlineColor_ = { 0,0,0,1 };
+		Color outlineColor_ = Color::Black;
 
 		SC_REFLECTION_CLAMPED_EX("発光量", 0.0f, 8.0f)
 		Float glowPower_ = 0.0f;
 
 		SC_REFLECTION_FIELD_EX("発光色")
-		Color glowColor_ = { 1,1,1,1 };
+		Color glowColor_ = Color::White;
 
 		SC_REFLECTION_FIELD_EX("表示形式")
 		ViewType viewType_ = ViewType::Sprite;
@@ -60,11 +60,11 @@ namespace SeedCore
 
 		SC_REFLECTION_FIELD_CONDITION(shadowEnable_)
 		SC_REFLECTION_FIELD_EX("影オフセット")
-		Vector2 shadowOffset_ = { 2,2 };
+		Vector2 shadowOffset_ = Vector2(2.0f, 2.0f);
 
 		SC_REFLECTION_FIELD_CONDITION(shadowEnable_)
 		SC_REFLECTION_FIELD_EX("影色")
-		Color shadowColor_ = { 0,0,0,0.5f };
+		Color shadowColor_ = Color(0.0f, 0.0f, 0.0f, 0.5f);
 	};
 	REGISTER_COMPONENT(Text, "Texture", ComponentStorage::Archetype);
 }

@@ -136,7 +136,7 @@
     <ClCompile Include="World\ECS\System\SystemGraph.cpp" />
     <ClCompile Include="World\ECS\System\SystemScheduler.cpp" />
     <ClCompile Include="World\ECS\System\TransformSystem.cpp" />
-    <ClCompile Include="World\Layer\LayerCollisionMatrix.cpp" />
+    <ClCompile Include="World\Layer\LayerMatrix.cpp" />
     <ClCompile Include="World\Layer\LayerRegistry.cpp" />
     <ClCompile Include="World\Service.cpp" />
     <ClCompile Include="World\Tag\TagRegistry.cpp" />
@@ -328,7 +328,7 @@
     <ClInclude Include="World\ECS\System\SystemGraph.h" />
     <ClInclude Include="World\ECS\System\SystemScheduler.h" />
     <ClInclude Include="World\ECS\System\TransformSystem.h" />
-    <ClInclude Include="World\Layer\LayerCollisionMatrix.h" />
+    <ClInclude Include="World\Layer\LayerMatrix.h" />
     <ClInclude Include="World\Layer\LayerRegistry.h" />
     <ClInclude Include="World\Service.h" />
     <ClInclude Include="World\Tag\TagRegistry.h" />
@@ -359,7 +359,7 @@
     <ClInclude Include="JobSystem\WorkerQueue.h" />
     <ClInclude Include="Log\Assert.h" />
     <ClInclude Include="Log\DxFail.h" />
-    <ClInclude Include="Log\Exeption.h" />
+    <ClInclude Include="Log\Exception.h" />
     <ClInclude Include="Math\Algorithm.h" />
     <ClInclude Include="Memory\ChunkAllocator.h" />
     <ClInclude Include="Payload\PayloadRegistry.h" />
@@ -547,6 +547,7 @@
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
       <AdditionalOptions>/utf-8 /Zc:preprocessor %(AdditionalOptions)</AdditionalOptions>
       <EnableEnhancedInstructionSet>AdvancedVectorExtensions2</EnableEnhancedInstructionSet>
+      <ExceptionHandling>Async</ExceptionHandling>
     </ClCompile>
     <Link>
       <SubSystem>
@@ -574,8 +575,9 @@
       <IntrinsicFunctions>true</IntrinsicFunctions>
       <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
       <FunctionLevelLinking>true</FunctionLevelLinking>
-      <PreprocessorDefinitions>NDEBUG;_LIB;%(PreprocessorDefinitions);SEEDCORE_EXPORTS</PreprocessorDefinitions>
+      <PreprocessorDefinitions>NDEBUG;_LIB;%(PreprocessorDefinitions);SEEDCORE_EXPORTS;SC_DEVELOP=1</PreprocessorDefinitions>
       <EnableEnhancedInstructionSet>AdvancedVectorExtensions2</EnableEnhancedInstructionSet>
+      <ExceptionHandling>Async</ExceptionHandling>
     </ClCompile>
     <Link>
       <SubSystem>

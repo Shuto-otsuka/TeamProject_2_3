@@ -29,7 +29,7 @@ public:
 	SC_REFLECTION_FIELD()
 		bool startX = true;
 	SC_REFLECTION_FIELD()
-		SeedCore::Vector3 timerOffset = {0,0,0};
+		SeedCore::Vector3 timerOffset = SeedCore::Vector3::Zero;
 
 private:
 	SeedCore::Vector3 targetPoints[4];

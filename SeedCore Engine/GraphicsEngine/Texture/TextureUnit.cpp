@@ -205,7 +205,7 @@ namespace SeedCore
 					while (std::getline(stream, line))
 					{
 						Float baseline = lineTop + font->GetAscender() * scaleFactor;
-						Vector2 pen = { 0.0f, 0.0f };
+						Vector2 pen = Vector2::Zero;
 						for (const ShapedGlyph& shaped : font->Shape(line))
 						{
 							const GlyphAtlasEntry* entry = font->FindGlyph(shaped.glyphIndex_);

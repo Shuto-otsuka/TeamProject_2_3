@@ -1497,6 +1497,21 @@
     <ClInclude Include="PostProcess\Wiper\WiperStage.h">
       <Filter>PostProcess\Wiper</Filter>
     </ClInclude>
+    <ClInclude Include="Decal\Sticker.h">
+      <Filter>Decal</Filter>
+    </ClInclude>
+    <ClInclude Include="Decal\DecalShader.h">
+      <Filter>Decal</Filter>
+    </ClInclude>
+    <ClInclude Include="Decal\DecalFeature.h">
+      <Filter>Decal</Filter>
+    </ClInclude>
+    <ClInclude Include="Decal\DecalStage.h">
+      <Filter>Decal</Filter>
+    </ClInclude>
+    <ClInclude Include="RenderGraph\RenderFallback.h">
+      <Filter>RenderGraph</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="D3D12\Context\D3D12Adapter.cpp">
@@ -2295,6 +2310,12 @@
     <ClCompile Include="PostProcess\Wiper\WiperStage.cpp">
       <Filter>PostProcess\Wiper</Filter>
     </ClCompile>
+    <ClCompile Include="Decal\DecalFeature.cpp">
+      <Filter>Decal</Filter>
+    </ClCompile>
+    <ClCompile Include="Decal\DecalStage.cpp">
+      <Filter>Decal</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <None Include="Shader\Sampler.hlsli">
@@ -2488,6 +2509,9 @@
     </None>
     <None Include="Effect\Zephyr\Module\EffekseerModule.hlsli">
       <Filter>Effect\Zephyr\Module</Filter>
+    </None>
+    <None Include="Decal\Decal.hlsli">
+      <Filter>Decal</Filter>
     </None>
   </ItemGroup>
   <ItemGroup>
@@ -2802,6 +2826,9 @@
     </Text>
     <Text Include="PostProcess\Wiper\WiperCS.hlsl">
       <Filter>PostProcess\Wiper</Filter>
+    </Text>
+    <Text Include="Decal\DecalResolveCS.hlsl">
+      <Filter>Decal</Filter>
     </Text>
   </ItemGroup>
 </Project>

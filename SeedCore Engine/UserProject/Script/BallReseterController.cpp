@@ -16,7 +16,7 @@ void BallReseterController::OnTick(float elapsedTime)
 {
     //子オブジェクトを回転させる処理
     SeedCore::Rotation* spinRot = spinActor.GetComponent<SeedCore::Rotation>();
-    SeedCore::Quaternion quaternion = SeedCore::Quaternion::CreateFromAxisAngle(SeedCore::Vector3(0.0f, 1.0f, 0.0f), turnSpeed * elapsedTime);
+    SeedCore::Quaternion quaternion = SeedCore::Quaternion::CreateFromAxisAngle(SeedCore::Vector3::UnitY, turnSpeed * elapsedTime);
     quaternion = SeedCore::Transform::Quat(*spinRot) * quaternion;
     spinRot->x_ = quaternion.x;
     spinRot->y_ = quaternion.y;

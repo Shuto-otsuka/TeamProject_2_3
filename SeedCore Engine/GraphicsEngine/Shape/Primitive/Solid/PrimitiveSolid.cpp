@@ -37,6 +37,7 @@ namespace SeedCore
 		defaults.texture_.metallicRoughnessTextureIndex_ = SC_INVALID;
 		defaults.texture_.emissiveTextureIndex_ = SC_INVALID;
 		defaults.texture_.occlusionTextureIndex_ = SC_INVALID;
+		defaults.texture_.maskTextureIndex_ = SC_INVALID;
 		defaults.extension_.specularFactor_ = surface.khr_.specular_.specularFactor_;
 		defaults.extension_.specularColor_ = Vector3(surface.khr_.specular_.specularColorFactor_[0], surface.khr_.specular_.specularColorFactor_[1], surface.khr_.specular_.specularColorFactor_[2]);
 		defaults.extension_.volumeAttenuationDistance_ = surface.khr_.volume_.attenuationDistance_;
@@ -105,6 +106,7 @@ namespace SeedCore
 				material.texture_.baseColor_ = shape.color_;
 				material.texture_.baseColorTextureIndex_ = shape.textureID_ != 0 ? textureStreaming.GetID(shape.textureID_, frame_) : SC_INVALID;
 				material.shading_.doubleSided_ = shape.doubleSided_ ? 1 : 0;
+				material.shading_.layer_ = shape.layer_;
 				material.shading_.blend_ = shape.color_.a < 1.0f ? 1 : 0;
 
 				if (!state.sent_ || std::memcmp(&solid, &state.solid_, sizeof(PrimitiveSolidStructuredBuffer)) != 0)

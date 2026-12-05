@@ -31,7 +31,7 @@ namespace SeedCore
 		/// [JP] 動ける向き（自分から見た向き）
 		/// [EN] The direction it can move in, seen from this actor
 		SC_REFLECTION_FIELD_EX("スライド軸(ローカル)")
-		Vector3 axis_ = { 1.0f, 0.0f, 0.0f };
+		Vector3 axis_ = Vector3::UnitX;
 
 		/// [JP] 動ける範囲を決めるか
 		/// [EN] Whether to limit how far it can move

@@ -65,6 +65,7 @@ namespace SeedCore
 		instance.shading_ = material.shading_;
 		instance.shading_.selected_ = selected ? 1 : 0;
 		instance.shading_.actor_ = slot;
+		instance.shading_.layer_ = static_cast<Uint>(actor.Layer());
 		instance.texture_ = material.texture_;
 		instance.extension_ = material.extension_;
 		instance.geometry_.vertexBufferIndex_ = mesh->VertexBufferIndex();

@@ -74,7 +74,7 @@ namespace SeedCore
 			}
 		}
 
-		jointHeads_.assign(model_->BoneCount(), Vector3(0.0f, 0.0f, 0.0f));
+		jointHeads_.assign(model_->BoneCount(), Vector3::Zero);
 		for (Uint32 boneIndex = 0; boneIndex < model_->BoneCount(); boneIndex++)
 		{
 			std::span<const Uint32> group = model_->JointGroup(boneIndex);
@@ -92,7 +92,7 @@ namespace SeedCore
 			jointHeads_[boneIndex] = sum / static_cast<Float>(group.size());
 		}
 
-		normals_.assign(positions_.size(), Vector3(0.0f, 0.0f, 0.0f));
+		normals_.assign(positions_.size(), Vector3::Zero);
 		std::span<const Uint32> triangles = model_->Triangles();
 		for (Size triangleStart = 0; triangleStart + 2 < triangles.size(); triangleStart += 3)
 		{

@@ -56,11 +56,11 @@ namespace SeedCore
 		Bool autoPlay_ = true;
 
 		Float zoom_ = 1.0f;
-		Vector2 pan_ = Vector2(0.0f, 0.0f);
+		Vector2 pan_ = Vector2::Zero;
 
 		GizmoDrag dragHandle_ = GizmoDrag::None;
-		Vector2 dragStartMouse_ = { 0.0f, 0.0f };
-		Vector2 dragStartOffset_ = { 0.0f, 0.0f };
-		Vector4 dragStartRect_ = { 0.0f, 0.0f, 0.0f, 0.0f };
+		Vector2 dragStartMouse_ = Vector2::Zero;
+		Vector2 dragStartOffset_ = Vector2::Zero;
+		Vector4 dragStartRect_ = Vector4::Zero;
 	};
 }

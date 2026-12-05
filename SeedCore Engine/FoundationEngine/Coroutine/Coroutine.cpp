@@ -1,6 +1,6 @@
 #include <FoundationEngine/Coroutine/Coroutine.h>
 #include <FoundationEngine/Coroutine/CoroutineSystem.h>
-#include <FoundationEngine/Log/Exeption.h>
+#include <FoundationEngine/Log/Exception.h>
 
 namespace SeedCore
 {

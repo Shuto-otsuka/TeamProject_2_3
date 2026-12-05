@@ -10,17 +10,17 @@ namespace SeedCore
 
 		SC_REFLECTION_FIELD_CONDITION(textureID_ != 0)
 		SC_REFLECTION_FIELD_EX("UVの繰り返し")
-		Vector2 uvScale_ = { 1.0f,1.0f };
+		Vector2 uvScale_ = Vector2::One;
 
 		SC_REFLECTION_FIELD_CONDITION(textureID_ != 0)
 		SC_REFLECTION_FIELD_EX("UVのずらし")
-		Vector2 uvOffset_ = { 0.0f,0.0f };
+		Vector2 uvOffset_ = Vector2::Zero;
 
 		SC_REFLECTION_FIELD_EX("色")
-		Color color_ = { 1.0f,1.0f,1.0f,1.0f };
+		Color color_ = Color::White;
 
 		SC_REFLECTION_CLAMPED_EX("サイズ", 0.001f, 10000.0f)
-		Vector3 size_ = { 1.0f,1.0f,1.0f };
+		Vector3 size_ = Vector3::One;
 	};
 	REGISTER_COMPONENT(RampShape, "Geometry/Shape", ComponentStorage::Archetype);
 }

@@ -132,7 +132,7 @@ namespace SeedCore
 			}
 			else
 			{
-				bound.coneAxis_ = Vector3(0.0f, 0.0f, 1.0f);
+				bound.coneAxis_ = Vector3::UnitZ;
 				bound.coneCutoff_ = 0.0f;
 			}
 		}
@@ -144,7 +144,7 @@ namespace SeedCore
 		positions.reserve(points.size());
 		for (const Point& point : points)
 		{
-			Vector3 reference = Abs(point.normal_.y) < 0.99f ? Vector3(0.0f, 1.0f, 0.0f) : Vector3(1.0f, 0.0f, 0.0f);
+			Vector3 reference = Abs(point.normal_.y) < 0.99f ? Vector3::UnitY : Vector3::UnitX;
 			Vector3 tangent = reference.Cross(point.normal_);
 			tangent.Normalize();
 
@@ -153,7 +153,7 @@ namespace SeedCore
 			vertex.normal_ = point.normal_;
 			vertex.tangent_ = Vector4(tangent, 1.0f);
 			vertex.texcoord_ = point.texcoord_;
-			vertices.push_back(quantizer.EncodeVertex(vertex, Vector3(-1.0f, -1.0f, -1.0f), Vector3(2.0f, 2.0f, 2.0f), Vector2(0.0f, 0.0f), Vector2(1.0f, 1.0f)));
+			vertices.push_back(quantizer.EncodeVertex(vertex, Vector3(-1.0f, -1.0f, -1.0f), Vector3(2.0f, 2.0f, 2.0f), Vector2::Zero, Vector2::One));
 			positions.push_back(point.position_);
 		}
 
@@ -259,26 +259,26 @@ namespace SeedCore
 	{
 		const Vector3 normals[6] =
 		{
-			{ 1.0f, 0.0f, 0.0f },{ -1.0f, 0.0f, 0.0f },
-			{ 0.0f, 1.0f, 0.0f },{  0.0f,-1.0f, 0.0f },
-			{ 0.0f, 0.0f, 1.0f },{  0.0f, 0.0f,-1.0f }
+			Vector3::Right, Vector3::Left,
+			Vector3::Up, Vector3::Down,
+			Vector3::Forward, Vector3::Backward
 		};
 		const Vector3 rights[6] =
 		{
-			{ 0.0f, 0.0f,-1.0f },{  0.0f, 0.0f, 1.0f },
-			{ 1.0f, 0.0f, 0.0f },{  1.0f, 0.0f, 0.0f },
-			{ 1.0f, 0.0f, 0.0f },{ -1.0f, 0.0f, 0.0f }
+			Vector3::Backward, Vector3::Forward,
+			Vector3::Right, Vector3::Right,
+			Vector3::Right, Vector3::Left
 		};
 		const Vector3 ups[6] =
 		{
-			{ 0.0f, 1.0f, 0.0f },{ 0.0f, 1.0f, 0.0f },
-			{ 0.0f, 0.0f,-1.0f },{ 0.0f, 0.0f, 1.0f },
-			{ 0.0f, 1.0f, 0.0f },{ 0.0f, 1.0f, 0.0f }
+			Vector3::Up, Vector3::Up,
+			Vector3::Backward, Vector3::Forward,
+			Vector3::Up, Vector3::Up
 		};
 		const Vector2 corners[4] =
 		{
-			{ -1.0f,-1.0f },{  1.0f,-1.0f },
-			{  1.0f, 1.0f },{ -1.0f, 1.0f }
+			Vector2(-1.0f, -1.0f), Vector2(1.0f, -1.0f),
+			Vector2::One, Vector2(-1.0f, 1.0f)
 		};
 
 		for (Uint32 faceIndex = 0;faceIndex < 6;++faceIndex)
@@ -410,7 +410,7 @@ namespace SeedCore
 			Float phi = (static_cast<Float>(segmentIndex) + 0.5f) / 32.0f * Pi<Float>::Two;
 
 			Point point;
-			point.position_ = Vector3(0.0f, 1.0f, 0.0f);
+			point.position_ = Vector3::UnitY;
 			point.normal_ = Vector3(2.0f * Cos(phi), 1.0f, 2.0f * Sin(phi));
 			point.normal_.Normalize();
 			point.texcoord_ = Vector2((static_cast<Float>(segmentIndex) + 0.5f) / 32.0f, 0.0f);
@@ -437,8 +437,8 @@ namespace SeedCore
 
 		Uint32 centerIndex = static_cast<Uint32>(points.size());
 		Point center;
-		center.position_ = Vector3(0.0f, -1.0f, 0.0f);
-		center.normal_ = Vector3(0.0f, -1.0f, 0.0f);
+		center.position_ = Vector3::Down;
+		center.normal_ = Vector3::Down;
 		center.texcoord_ = Vector2(0.5f, 0.5f);
 		points.push_back(center);
 
@@ -448,7 +448,7 @@ namespace SeedCore
 
 			Point point;
 			point.position_ = Vector3(Cos(phi), -1.0f, Sin(phi));
-			point.normal_ = Vector3(0.0f, -1.0f, 0.0f);
+			point.normal_ = Vector3::Down;
 			point.texcoord_ = Vector2(Cos(phi) * 0.5f + 0.5f, 0.5f + Sin(phi) * 0.5f);
 			points.push_back(point);
 		}

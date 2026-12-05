@@ -475,11 +475,11 @@ namespace SeedCore
 
 		/// [JP] 最後に速さの部品と合わせた速さ。変わったかを見るのに使う
 		/// [EN] The speed last matched with the velocity part, to spot changes
-		Vector3 syncedLinearVelocity_ = { 0.0f, 0.0f, 0.0f };
+		Vector3 syncedLinearVelocity_ = Vector3::Zero;
 
 		/// [JP] 最後に回る速さの部品と合わせた回る速さ
 		/// [EN] The spin last matched with the spin part
-		Vector3 syncedAngularVelocity_ = { 0.0f, 0.0f, 0.0f };
+		Vector3 syncedAngularVelocity_ = Vector3::Zero;
 
 		/// [JP] MoveTo で動いている最中か
 		/// [EN] Whether a MoveTo is in progress
@@ -487,11 +487,11 @@ namespace SeedCore
 
 		/// [JP] MoveTo の目標の位置
 		/// [EN] The MoveTo target position
-		Vector3 moveTargetPosition_ = { 0.0f, 0.0f, 0.0f };
+		Vector3 moveTargetPosition_ = Vector3::Zero;
 
 		/// [JP] MoveTo の目標の向き
 		/// [EN] The MoveTo target facing
-		Quaternion moveTargetRotation_ = { 0.0f, 0.0f, 0.0f, 1.0f };
+		Quaternion moveTargetRotation_ = Quaternion::Identity;
 
 		/// [JP] MoveTo の残り時間
 		/// [EN] Time left for the MoveTo
@@ -499,11 +499,11 @@ namespace SeedCore
 
 		/// [JP] 足場から受け取っている速さ
 		/// [EN] The speed taken from the foothold
-		Vector3 inheritedLinearVelocity_ = { 0.0f, 0.0f, 0.0f };
+		Vector3 inheritedLinearVelocity_ = Vector3::Zero;
 
 		/// [JP] 足場から受け取っている回る速さ
 		/// [EN] The spin taken from the foothold
-		Vector3 inheritedAngularVelocity_ = { 0.0f, 0.0f, 0.0f };
+		Vector3 inheritedAngularVelocity_ = Vector3::Zero;
 	};
 	REGISTER_COMPONENT(Rigidbody, "Physics");
 }

@@ -6,7 +6,7 @@ namespace SeedCore
 	struct PointLight
 	{
 		SC_REFLECTION_FIELD_EX("色")
-		Color color_ = { 1,1,1,1 };
+		Color color_ = Color::White;
 
 		SC_REFLECTION_FIELD_EX("範囲")
 		Float range_ = 1.0f;

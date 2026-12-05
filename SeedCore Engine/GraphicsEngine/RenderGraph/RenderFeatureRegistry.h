@@ -73,6 +73,7 @@ namespace SeedCore
 			SC_STATIC_ASSERT(RenderStageRules::HasUniqueStageAccesses<Stages...>(), "同じ Stage が同じリソースを2回宣言している");
 			SC_STATIC_ASSERT((RenderStageRules::HasOwnedContractWrites<Feature, Stages...>()), "他の Feature の契約のリソースに書いている");
 			SC_STATIC_ASSERT(RenderStageRules::HasAccumulationAppends<Stages...>(), "Append できるのは蓄積（SC_RENDER_ACCUMULATION）のリソースだけ");
+			SC_STATIC_ASSERT(RenderStageRules::HasNoFallbackAccesses<Stages...>(), "RenderFallback はフォールバックの指定にだけ使うこと");
 			SC_STATIC_ASSERT((RenderStageRules::HasWrittenContracts<Feature, Stages...>()), "自分の契約のリソースを書く Stage が無い");
 			entries_.push_back(RenderFeatureEntry{ RenderName::FeatureName<Feature>(), Feature::set_, []() -> ResourcePtr<RenderFeatureInstance> { return MakePtr<RenderFeatureInstanceOf<Feature, Stages...>>(); } });
 			return true;

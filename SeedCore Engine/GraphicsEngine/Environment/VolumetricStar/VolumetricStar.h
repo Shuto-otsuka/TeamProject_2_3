@@ -30,7 +30,7 @@ namespace SeedCore
 
 		SC_REFLECTION_FIELD_CONDITION(enable_)
 		SC_REFLECTION_FIELD_EX("星の色")
-		Color color_ = { 0.9f, 0.95f, 1.0f, 1.0f };
+		Color color_ = Color(0.9f, 0.95f, 1.0f, 1.0f);
 
 		SC_REFLECTION_FIELD_CONDITION(enable_)
 		SC_REFLECTION_CLAMPED_EX("最小サイズ", 0.005f, 0.2f)

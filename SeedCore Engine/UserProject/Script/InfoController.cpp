@@ -60,11 +60,11 @@ void InfoController::OnTick(float elapsedTime)
 
         if (rightButton->IsOnCursor())
         {
-            rightButtonImage->color_ = SeedCore::Color(1.0f, 1.0f, 0.0f, 1.0f);
+            rightButtonImage->color_ = SeedCore::Color::Yellow;
         }
         else
         {
-            rightButtonImage->color_ = SeedCore::Color(1.0f, 1.0f, 1.0f, 1.0f);
+            rightButtonImage->color_ = SeedCore::Color::White;
         }
     }
     else
@@ -88,11 +88,11 @@ void InfoController::OnTick(float elapsedTime)
 
         if (leftButton->IsOnCursor())
         {
-            leftButtonImage->color_ = SeedCore::Color(1.0f, 1.0f, 0.0f, 1.0f);
+            leftButtonImage->color_ = SeedCore::Color::Yellow;
         }
         else
         {
-            leftButtonImage->color_ = SeedCore::Color(1.0f, 1.0f, 1.0f, 1.0f);
+            leftButtonImage->color_ = SeedCore::Color::White;
         }
     }
     else

@@ -1,5 +1,6 @@
 #pragma once
 #include <GraphicsEngine/RenderGraph/RenderFeature.h>
+#include <GraphicsEngine/RenderGraph/RenderFallback.h>
 #include <GraphicsEngine/Environment/VolumetricStar/VolumetricStarShader.h>
 
 namespace SeedCore
@@ -10,7 +11,7 @@ namespace SeedCore
 		SC_RENDER_RESOURCES
 		(
 			SC_RENDER_INTERNAL(Constants, RenderResourceDesc::Constant(sizeof(VolumetricStarConstantBuffer)), RenderResourceScope::Frame, RenderResourceLifetime::Upload),
-			SC_RENDER_CONTRACT(Radiance, RenderResourceDesc::ScaledTexture(RenderFormat::RGBA16Float), RenderResourceScope::View, RenderResourceLifetime::Transient, RenderFallback::Zero)
+			SC_RENDER_CONTRACT(Radiance, RenderResourceDesc::ScaledTexture(RenderFormat::RGBA16Float), RenderResourceScope::View, RenderResourceLifetime::Transient, &RenderFallback::Zero)
 		);
 
 	public:

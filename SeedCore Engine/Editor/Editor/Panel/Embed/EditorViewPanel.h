@@ -34,8 +34,8 @@ namespace SeedCore
 		struct ViewIcon
 		{
 			Actor actor_;
-			Vector2 center_ = { 0.0f,0.0f };
-			Color color_ = { 1.0f,1.0f,1.0f,1.0f };
+			Vector2 center_ = Vector2::Zero;
+			Color color_ = Color::White;
 			Float depth_ = 0.0f;
 			String type_ = String("Hierarchy/Actor");
 		};

@@ -30,12 +30,12 @@ namespace SeedCore
 
 	Uint32 RenderPass::Width()const
 	{
-		return view_ ? view_->renderWidth_ : 0;
+		return view_ ? view_->renderSize_.x : 0;
 	}
 
 	Uint32 RenderPass::Height()const
 	{
-		return view_ ? view_->renderHeight_ : 0;
+		return view_ ? view_->renderSize_.y : 0;
 	}
 
 	Uint32 RenderPass::Iteration()const
@@ -50,11 +50,11 @@ namespace SeedCore
 		const RenderGraphAccess* found = nullptr;
 		for (const RenderGraphAccess& access : stage.accesses_)
 		{
-			if (access.index_ == SC_INVALID || std::string_view(access.resourceName_) != resource.Name())
+			if (access.index_ == SC_INVALID || std::string_view(access.resourceName_) != resource.ResourceName())
 			{
 				continue;
 			}
-			if (!found || found->type_ == RenderAccessType::History)
+			if (!found || found->version_ == RenderAccessVersion::Previous)
 			{
 				found = &access;
 			}
@@ -63,10 +63,10 @@ namespace SeedCore
 		{
 			Uint32 view = graph_.resources_[found->index_].scope_ == RenderResourceScope::View && pass.view_ != SC_INVALID ? pass.view_ : 0;
 			const RenderGraphInstance& instance = graph_.instances_[found->index_ * RenderViewCount + view];
-			const RenderGraphAllocation* memory = found->type_ == RenderAccessType::History && instance.history_ != SC_INVALID ? &graph_.persistent_[instance.history_] : instance.memory_;
+			const RenderGraphAllocation* memory = found->version_ == RenderAccessVersion::Previous && instance.history_ != SC_INVALID ? &graph_.persistent_[instance.history_] : instance.memory_;
 			return memory ? memory->resource_.Get() : nullptr;
 		}
-		SC_LOG_ERROR("RenderPass: {} は {} を宣言していません", stage.stageName_.c_str(), resource.Name());
+		SC_LOG_ERROR("RenderPass: {} は {} を宣言していません", stage.stageName_.c_str(), resource.ResourceName());
 		return nullptr;
 	}
 
@@ -76,7 +76,7 @@ namespace SeedCore
 		const RenderGraphStage& stage = graph_.stages_[pass.stage_];
 		for (const RenderGraphAccess& access : stage.accesses_)
 		{
-			if (access.index_ == SC_INVALID || access.type_ != RenderAccessType::DepthWrite || std::string_view(access.resourceName_) != resource.Name())
+			if (access.index_ == SC_INVALID || access.type_ != RenderAccessType::DepthWrite || std::string_view(access.resourceName_) != resource.ResourceName())
 			{
 				continue;
 			}
@@ -89,21 +89,21 @@ namespace SeedCore
 			cmdList_.Get()->ClearDepthStencilView(graph_.device_.DepthStencilHeap().CPUHandle(memory->depthStencilView_), D3D12_CLEAR_FLAG_DEPTH, 0.0f, 0, 0, nullptr);
 			return;
 		}
-		SC_LOG_ERROR("RenderPass: {} は {} を DepthWrite で宣言していません", stage.stageName_.c_str(), resource.Name());
+		SC_LOG_ERROR("RenderPass: {} は {} を DepthWrite で宣言していません", stage.stageName_.c_str(), resource.ResourceName());
 	}
 
 	void RenderPass::ClearTarget(const RenderResource& resource)
 	{
-		ClearTarget(resource, { 0.0f, 0.0f, 0.0f, 0.0f });
+		ClearTarget(resource, Color::Clear);
 	}
 
-	void RenderPass::ClearTarget(const RenderResource& resource, const StaticArray<Float, 4>& color)
+	void RenderPass::ClearTarget(const RenderResource& resource, const Color& color)
 	{
 		const RenderGraphPass& pass = graph_.passes_[pass_];
 		const RenderGraphStage& stage = graph_.stages_[pass.stage_];
 		for (const RenderGraphAccess& access : stage.accesses_)
 		{
-			if (access.index_ == SC_INVALID || access.type_ != RenderAccessType::Target || std::string_view(access.resourceName_) != resource.Name())
+			if (access.index_ == SC_INVALID || access.type_ != RenderAccessType::RenderTarget || std::string_view(access.resourceName_) != resource.ResourceName())
 			{
 				continue;
 			}
@@ -113,10 +113,10 @@ namespace SeedCore
 			{
 				return;
 			}
-			cmdList_.Get()->ClearRenderTargetView(graph_.device_.RenderTargetHeap().CPUHandle(memory->renderTargetView_), color.data(), 0, nullptr);
+			cmdList_.Get()->ClearRenderTargetView(graph_.device_.RenderTargetHeap().CPUHandle(memory->renderTargetView_), &color.r, 0, nullptr);
 			return;
 		}
-		SC_LOG_ERROR("RenderPass: {} は {} を Target で宣言していません", stage.stageName_.c_str(), resource.Name());
+		SC_LOG_ERROR("RenderPass: {} は {} を Target で宣言していません", stage.stageName_.c_str(), resource.ResourceName());
 	}
 
 #if SC_DEBUG
@@ -203,7 +203,7 @@ namespace SeedCore
 		Size expectedCount = 0;
 		for (const RenderGraphAccess& access : stage.accesses_)
 		{
-			if (access.type_ != RenderAccessType::Target && access.type_ != RenderAccessType::DepthWrite && access.type_ != RenderAccessType::DepthTest)
+			if (access.type_ != RenderAccessType::RenderTarget && access.type_ != RenderAccessType::DepthWrite && access.type_ != RenderAccessType::DepthTest)
 			{
 				++expectedCount;
 			}
@@ -224,7 +224,7 @@ namespace SeedCore
 		Uint32 memberIndex = 0;
 		for (const RenderGraphAccess& access : stage.accesses_)
 		{
-			if (access.type_ == RenderAccessType::Target || access.type_ == RenderAccessType::DepthWrite || access.type_ == RenderAccessType::DepthTest)
+			if (access.type_ == RenderAccessType::RenderTarget || access.type_ == RenderAccessType::DepthWrite || access.type_ == RenderAccessType::DepthTest)
 			{
 				continue;
 			}
@@ -246,7 +246,7 @@ namespace SeedCore
 				}
 				expected += static_cast<Char>(std::tolower(static_cast<Uchar>(name[index])));
 			}
-			if (access.type_ == RenderAccessType::History)
+			if (access.version_ == RenderAccessVersion::Previous)
 			{
 				expected += "_history";
 			}

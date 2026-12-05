@@ -72,7 +72,7 @@ struct ModelShading
 
 	uint actor_;
 
-	uint model_shading_padding_0_;
+	uint layer_;
 };
 
 struct ModelSkining
@@ -113,7 +113,8 @@ struct ModelTexture
 	uint emissive_texture_index_;
 
 	uint occlusion_texture_index_;
-	uint3 model_texture_padding_0_;
+	uint mask_texture_index_;
+	uint2 model_texture_padding_0_;
 };
 
 struct ModelExtension
@@ -279,8 +280,8 @@ struct ModelUnitStructuredBuffer
     uint flags_;
     uint bone_offset_;
     uint morph_weight_offset_;
-    uint model_unit_structured_buffer_padding_0_;
-    uint model_unit_structured_buffer_padding_1_;
+    uint layer_;
+    float model_unit_structured_buffer_padding_0_;
 };
 
 struct ModelMeshStructuredBuffer

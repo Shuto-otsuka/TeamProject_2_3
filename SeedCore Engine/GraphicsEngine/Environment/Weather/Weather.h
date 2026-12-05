@@ -37,7 +37,7 @@ namespace SeedCore
 		Float volumeHeight_ = 10.0f;
 
 		SC_REFLECTION_FIELD_EX("色")
-		Color color_ = { 0.75f, 0.8f, 0.9f, 1.0f };
+		Color color_ = Color(0.75f, 0.8f, 0.9f, 1.0f);
 	};
 
 	struct Snow
@@ -64,7 +64,7 @@ namespace SeedCore
 		Float volumeHeight_ = 9.0f;
 
 		SC_REFLECTION_FIELD_EX("色")
-		Color color_ = { 1.0f, 1.0f, 1.0f, 1.0f };
+		Color color_ = Color::White;
 	};
 
 	struct Weather

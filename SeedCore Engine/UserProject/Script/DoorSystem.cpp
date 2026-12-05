@@ -129,14 +129,14 @@ void DoorSystem::OnTick(float elapsedTime)
 				//必要数に達していたら色を変更
 				if (onCount >= needCount)
 				{
-					switchCountText->color_ = SeedCore::Color(1.0f, 1.0f, 0.0f, 1.0f);
+					switchCountText->color_ = SeedCore::Color::Yellow;
 					clearTimer += elapsedTime;
 					if (clearTimer >= textDeleteClearTime)
 						textDisplay = false;
 				}
 				else
 				{
-					switchCountText->color_ = SeedCore::Color(0.0f, 0.0f, 0.0f, 1.0f);
+					switchCountText->color_ = SeedCore::Color::Black;
 				}
 			}
 		}

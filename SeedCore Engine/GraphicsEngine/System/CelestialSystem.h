@@ -4,16 +4,16 @@ namespace SeedCore
 {
 	struct CelestialResult
 	{
-		Vector3 sunDirection_ = { 0.0f, -1.0f, 0.0f };
-		Color sunColor_ = { 1.0f, 1.0f, 1.0f, 1.0f };
+		Vector3 sunDirection_ = Vector3::Down;
+		Color sunColor_ = Color::White;
 		Float sunIntensity_ = 0.0f;
 
 		Bool sunEnabled_ = false;
 
 		Float sunAngularRadius_ = 0.03f;
 
-		Vector3 moonDirection_ = { 0.0f, 1.0f, 0.0f };
-		Color moonColor_ = { 1.0f, 1.0f, 1.0f, 1.0f };
+		Vector3 moonDirection_ = Vector3::Up;
+		Color moonColor_ = Color::White;
 		Float moonIntensity_ = 0.0f;
 
 		Float moonPhase_ = 0.0f;

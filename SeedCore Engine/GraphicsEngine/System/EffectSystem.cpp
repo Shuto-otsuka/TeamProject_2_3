@@ -155,20 +155,20 @@ namespace SeedCore
 										effekseerManager.Stop(playback.current_, EffectStopFlag::Finish);
 										playback.previous_ = playback.current_;
 									}
-									playback.current_ = effekseerManager.Play(source->Effect(), Vector3(0.0f, 0.0f, 0.0f));
+									playback.current_ = effekseerManager.Play(source->Effect(), Vector3::Zero);
 									playback.cycle_ = cycle + 1;
 								}
 							}
 							else if (playback.current_ < 0)
 							{
-								playback.current_ = effekseerManager.Play(source->Effect(), Vector3(0.0f, 0.0f, 0.0f));
+								playback.current_ = effekseerManager.Play(source->Effect(), Vector3::Zero);
 							}
 						}
 
 						Vector4 offset = node.Value(String("Offset"));
 						Vector4 rotation = node.Value(String("Rotation"));
 						Vector4 scale = node.Value(String("Scale"));
-						Vector4 color = node.Value(String("Color"));
+						Color color = Color(node.Value(String("Color")));
 						Matrix matrix = Matrix::CreateTranslationRotationScale(offset.xyz, Quaternion::CreateFromYawPitchRoll(ToRadians(rotation.y), ToRadians(rotation.x), ToRadians(rotation.z)), scale.xyz) * worldMatrix;
 						Float speed = node.Value(String("Speed")).x;
 
@@ -180,7 +180,7 @@ namespace SeedCore
 								}
 								effekseerManager.Transform(handle, matrix);
 								effekseerManager.Speed(handle, speed);
-								effekseerManager.Color(handle, Color(color));
+								effekseerManager.Color(handle, color);
 								effekseerManager.Time(handle, effect.time_);
 							};
 						apply(playback.current_);

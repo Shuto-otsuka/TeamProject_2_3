@@ -50,13 +50,13 @@ namespace SeedCore
 
 		ShapeScope scope_ = ShapeScope::Editor;
 
-		Vector3 position_ = { 0.0f, 0.0f, 0.0f };
+		Vector3 position_ = Vector3::Zero;
 
 		Quaternion rotation_ = Quaternion::Identity;
 
-		Vector3 dimensions_ = { 0.0f, 0.0f, 0.0f };
+		Vector3 dimensions_ = Vector3::Zero;
 
-		Color color_ = { 1.0f, 1.0f, 1.0f, 1.0f };
+		Color color_ = Color::White;
 
 		Float headLength_ = 0.0f;
 
@@ -64,11 +64,13 @@ namespace SeedCore
 
 		Uint32 textureID_ = 0;
 
-		Vector2 uvScale_ = { 1.0f, 1.0f };
+		Vector2 uvScale_ = Vector2::One;
 
-		Vector2 uvOffset_ = { 0.0f, 0.0f };
+		Vector2 uvOffset_ = Vector2::Zero;
 
 		Bool doubleSided_ = false;
+
+		Uint32 layer_ = 0;
 	};
 
 	struct ShapeList

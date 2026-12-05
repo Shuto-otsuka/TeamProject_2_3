@@ -62,7 +62,7 @@ namespace SeedCore
 	{
 		if (!InputSystem::gameInput_)
 		{
-			return Vector2(0.0f, 0.0f);
+			return Vector2::Zero;
 		}
 
 		return InputSystem::MouseMotion();
@@ -93,7 +93,7 @@ namespace SeedCore
 		auto iterator = InputSystem::actionBindings_.find(action);
 		if (iterator == InputSystem::actionBindings_.end())
 		{
-			return Vector2(0.0f, 0.0f);
+			return Vector2::Zero;
 		}
 
 		Vector2 keyboardVector(0.0f, 0.0f);
@@ -132,7 +132,7 @@ namespace SeedCore
 			}
 		}
 
-		return Vector2(0.0f, 0.0f);
+		return Vector2::Zero;
 	}
 
 	void Input::RumbleBody(Uint16 lowFrequency, Uint16 highFrequency, Uint32 durationMs)

@@ -23,9 +23,9 @@ namespace SeedCore
 
 	struct MeshletBound
 	{
-		Vector3 center_ = { 0,0,0 };
+		Vector3 center_ = Vector3::Zero;
 		Float radius_ = 0.0f;
-		Vector3 coneAxis_ = { 0,0,1 };
+		Vector3 coneAxis_ = Vector3::UnitZ;
 		Float coneCutoff_ = 1.0f;
 
 		template<class Archive>

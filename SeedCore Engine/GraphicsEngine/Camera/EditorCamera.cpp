@@ -101,7 +101,7 @@ namespace SeedCore
 		Float currentDistance = offset.Length();
 		if (currentDistance < 1e-6f)
 		{
-			offset = Vector3(0.0f, 0.0f, -1.0f);
+			offset = Vector3::Backward;
 			currentDistance = 1.0f;
 		}
 		Vector3 direction = offset / currentDistance;

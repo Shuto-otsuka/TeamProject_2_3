@@ -33,7 +33,7 @@ namespace SeedCore
 
 		/// [JP] 前のフレームからの動きで速さを出す
 		/// [EN] Work out the speed from how far it moved since last frame
-		Vector3 velocity = { 0.0f, 0.0f, 0.0f };
+		Vector3 velocity = Vector3::Zero;
 		if (deltaTime > 0.0f)
 		{
 			velocity = (position - previousPosition_) / deltaTime;

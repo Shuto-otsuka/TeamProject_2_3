@@ -13,7 +13,7 @@ namespace SeedCore
 
 		Float attenuation_ = 0.0f;
 
-		StaticArray<Float, 4> tint_ = { 0.0f, 0.0f, 0.0f, 0.0f };
+		Color tint_ = Color::Clear;
 	};
 	SC_STATIC_ASSERT(AnamorphicFlareConstantBuffer, 32, "PostProcess/AnamorphicFlare/AnamorphicFlareCS.hlsl");
 

@@ -82,12 +82,9 @@ namespace SeedCore
 		view.debugSource_ = debugSource;
 		view.showFlags_ = showFlags;
 		view.output_ = RenderViewOutput::Texture;
-		view.renderWidth_ = nativeWidth_;
-		view.renderHeight_ = nativeHeight_;
-		view.displayWidth_ = outputWidth_;
-		view.displayHeight_ = outputHeight_;
+		view.renderSize_ = Uvector2(nativeWidth_, nativeHeight_);
+		view.displaySize_ = Uvector2(outputWidth_, outputHeight_);
 		view.outputRect_ = Vector4(0.0f, 0.0f, static_cast<Float>(outputWidth_), static_cast<Float>(outputHeight_));
-		view.hasActiveCamera_ = true;
 
 		SceneConstantBuffer& scene = view.scene_;
 		scene = SceneConstantBuffer{};
@@ -137,12 +134,9 @@ namespace SeedCore
 		view.debugSource_ = RenderDebugSource::Reflection;
 		view.showFlags_ = static_cast<Uint64>(RenderShowFlag::All);
 		view.output_ = output;
-		view.renderWidth_ = nativeWidth_;
-		view.renderHeight_ = nativeHeight_;
-		view.displayWidth_ = outputWidth_;
-		view.displayHeight_ = outputHeight_;
+		view.renderSize_ = Uvector2(nativeWidth_, nativeHeight_);
+		view.displaySize_ = Uvector2(outputWidth_, outputHeight_);
 		view.outputRect_ = outputRect;
-		view.hasActiveCamera_ = cameraSystem.ActiveCamera();
 
 		view.scene_ = cameraSystem.GetSceneConstantBuffer();
 		view.scene_.displaySize_ = Vector2(static_cast<Float>(outputWidth_), static_cast<Float>(outputHeight_));
@@ -169,12 +163,9 @@ namespace SeedCore
 		view.debugSource_ = RenderDebugSource::Reflection;
 		view.showFlags_ = static_cast<Uint64>(RenderShowFlag::All);
 		view.output_ = RenderViewOutput::Texture;
-		view.renderWidth_ = nativeWidth_;
-		view.renderHeight_ = nativeHeight_;
-		view.displayWidth_ = nativeWidth_;
-		view.displayHeight_ = nativeHeight_;
+		view.renderSize_ = Uvector2(nativeWidth_, nativeHeight_);
+		view.displaySize_ = Uvector2(nativeWidth_, nativeHeight_);
 		view.outputRect_ = Vector4(0.0f, 0.0f, static_cast<Float>(nativeWidth_), static_cast<Float>(nativeHeight_));
-		view.hasActiveCamera_ = true;
 
 		SceneConstantBuffer& scene = view.scene_;
 		scene = SceneConstantBuffer{};
@@ -234,17 +225,17 @@ namespace SeedCore
 				screenOutput.height_ = screenDesc.Height;
 				screenOutput.renderTarget_ = true;
 				screenOutput.renderTargetView_ = screenView_;
-				imports.push_back(RenderGraphImport{ String(HUDFeature::Output.Name()), view.kind_, screenOutput });
+				imports.push_back(RenderGraphImport{ String(HUDFeature::Output.ResourceName()), view.kind_, screenOutput });
 				continue;
 			}
 
 			RenderGraphAllocation& output = outputs_[static_cast<Size>(view.kind_)];
-			if (!output.resource_ || output.width_ != view.displayWidth_ || output.height_ != view.displayHeight_)
+			if (!output.resource_ || output.width_ != view.displaySize_.x || output.height_ != view.displaySize_.y)
 			{
 				RenderGraphMemory::Release(device_, output);
 
 				RenderGraphResource resource;
-				resource.resourceName_ = String(HUDFeature::Output.Name());
+				resource.resourceName_ = String(HUDFeature::Output.ResourceName());
 				resource.desc_.shape_ = RenderResourceShape::Texture2D;
 				resource.desc_.scale_ = RenderResourceScale::Fixed;
 				resource.desc_.format_ = RenderFormat::RGBA8Unorm;
@@ -252,17 +243,17 @@ namespace SeedCore
 				resource.unorderedAccess_ = true;
 				resource.renderTarget_ = true;
 				RenderGraphInstance instance;
-				instance.width_ = view.displayWidth_;
-				instance.height_ = view.displayHeight_;
-				output = RenderGraphMemory::Create(device_, resource, instance, { 0.0f, 0.0f, 0.0f, 1.0f });
+				instance.width_ = view.displaySize_.x;
+				instance.height_ = view.displaySize_.y;
+				output = RenderGraphMemory::Create(device_, resource, instance, Color::Black);
 
-				StaticArray<Float, 4> black = { 0.0f, 0.0f, 0.0f, 1.0f };
+				Color black = Color::Black;
 				cmdList.Barrier(output.resource_.Get(), D3D12_RESOURCE_STATE_COMMON, D3D12_RESOURCE_STATE_RENDER_TARGET);
-				cmdList.Get()->ClearRenderTargetView(device_.RenderTargetHeap().CPUHandle(output.renderTargetView_), black.data(), 0, nullptr);
+				cmdList.Get()->ClearRenderTargetView(device_.RenderTargetHeap().CPUHandle(output.renderTargetView_), &black.r, 0, nullptr);
 				cmdList.Barrier(output.resource_.Get(), D3D12_RESOURCE_STATE_RENDER_TARGET, D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE);
 				output.state_ = D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE;
 			}
-			imports.push_back(RenderGraphImport{ String(HUDFeature::Output.Name()), view.kind_, output });
+			imports.push_back(RenderGraphImport{ String(HUDFeature::Output.ResourceName()), view.kind_, output });
 			display_.views_[static_cast<Size>(view.kind_)] = device_.ResourceHeap().GPUHandle(output.shaderResourceView_);
 		}
 

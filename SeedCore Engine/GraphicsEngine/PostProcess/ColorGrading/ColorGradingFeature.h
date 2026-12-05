@@ -10,7 +10,7 @@ namespace SeedCore
 	public:
 		SC_RENDER_RESOURCES
 		(
-			SC_RENDER_CONTRACT(Color, RenderResourceDesc::ScaledTexture(RenderFormat::RGBA16Float, RenderResourceScale::Display), RenderResourceScope::View, RenderResourceLifetime::Transient, RenderFallback::None, &PostProcessFeature::Color),
+			SC_RENDER_CONTRACT(Color, RenderResourceDesc::ScaledTexture(RenderFormat::RGBA16Float, RenderResourceScale::Display), RenderResourceScope::View, RenderResourceLifetime::Transient, &PostProcessFeature::Color),
 			SC_RENDER_INTERNAL(Constants, RenderResourceDesc::Constant(sizeof(ColorGradingConstantBuffer)), RenderResourceScope::Frame, RenderResourceLifetime::Upload)
 		);
 

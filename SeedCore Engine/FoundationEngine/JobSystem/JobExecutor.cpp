@@ -2,7 +2,6 @@
 #include <FoundationEngine/Benchmark/Benchmark.h>
 #include <FoundationEngine/JobSystem/JobTaskflow.h>
 #include <FoundationEngine/JobSystem/JobTopology.h>
-#include <FoundationEngine/Log/Exeption.h>
 
 namespace SeedCore
 {

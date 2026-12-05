@@ -27,10 +27,10 @@ public:
 	Shape shape_ = Shape::Sphere;
 
 	SC_REFLECTION_FIELD_EX("判定サイズ")
-	SeedCore::Vector3 detectSize_ = { 1.0f,1.0f,1.0f };
+	SeedCore::Vector3 detectSize_ = SeedCore::Vector3::One;
 
 	SC_REFLECTION_FIELD_EX("判定オフセット")
-	SeedCore::Vector3 detectOffset_ = { 0.0f,0.0f,0.0f };
+	SeedCore::Vector3 detectOffset_ = SeedCore::Vector3::Zero;
 
 	SC_REFLECTION_FIELD_EX("対象タグ")
 	SeedCore::DynamicArray<SeedCore::String> targetTags_;

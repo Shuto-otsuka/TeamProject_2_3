@@ -24,13 +24,13 @@ namespace SeedCore
 		Vector2 textureSize_;
 
 		SC_REFLECTION_FIELD_EX("テクスチャ位置")
-		Vector2 texturePosition_ = { 0,0 };
+		Vector2 texturePosition_ = Vector2::Zero;
 
 		SC_REFLECTION_FIELD_EX("中心点")
-		Vector2 pivot_ = { 0,0 };
+		Vector2 pivot_ = Vector2::Zero;
 
 		SC_REFLECTION_FIELD_EX("色")
-		Color color_ = { 1,1,1,1 };
+		Color color_ = Color::White;
 
 		SC_REFLECTION_FIELD_EX("表示形式")
 		ViewType viewType_ = ViewType::Sprite;

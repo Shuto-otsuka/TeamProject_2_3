@@ -278,7 +278,7 @@ namespace SeedCore
 		if (ImGui::Button("表示を合わせる"))
 		{
 			zoom_ = 1.0f;
-			pan_ = Vector2(0.0f, 0.0f);
+			pan_ = Vector2::Zero;
 		}
 		ImGui::TextDisabled("画面サイズ: %u x %u (ゲーム設定のウィンドウサイズ)", screenWidth_, screenHeight_);
 		ImGui::TextDisabled("ホイール: 拡大縮小 / 中・右ドラッグ: 移動");

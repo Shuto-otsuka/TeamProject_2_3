@@ -30,7 +30,7 @@ namespace SeedCore
 				enabled_ = postProcess.vignette_.enabled_;
 				constants_.intensity_ = postProcess.vignette_.intensity_;
 				constants_.exponent_ = postProcess.vignette_.exponent_;
-				constants_.color_ = { postProcess.vignette_.color_.r, postProcess.vignette_.color_.g, postProcess.vignette_.color_.b, postProcess.vignette_.color_.a };
+				constants_.color_ = postProcess.vignette_.color_;
 			});
 	}
 

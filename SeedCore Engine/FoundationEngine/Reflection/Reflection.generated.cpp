@@ -17,6 +17,7 @@
 #include <GraphicsEngine/Constraint/ParentConstraint.h>
 #include <GraphicsEngine/Constraint/PositionConstraint.h>
 #include <GraphicsEngine/Constraint/RotationConstraint.h>
+#include <GraphicsEngine/Decal/Sticker.h>
 #include <GraphicsEngine/Effect/Effect.h>
 #include <GraphicsEngine/Environment/Celestial/Celestial.h>
 #include <GraphicsEngine/Environment/VolumetricCloud/VolumetricCloudScapes.h>
@@ -87,6 +88,7 @@ extern "C" int _force_reflection_LookAtConstraint = 0;
 extern "C" int _force_reflection_ParentConstraint = 0;
 extern "C" int _force_reflection_PositionConstraint = 0;
 extern "C" int _force_reflection_RotationConstraint = 0;
+extern "C" int _force_reflection_Sticker = 0;
 extern "C" int _force_reflection_Effect = 0;
 extern "C" int _force_reflection_SunSettings = 0;
 extern "C" int _force_reflection_MoonSettings = 0;
@@ -806,6 +808,75 @@ namespace SeedCore
 			}
 		};
 		static Register_RotationConstraint global_RotationConstraint_register;
+
+		// ---- GraphicsEngine/Decal/Sticker.h ----
+		struct Register_Sticker
+		{
+			Register_Sticker()
+			{
+				ReflectionRegistry::Register(String("Sticker"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
+					Sticker& obj = *static_cast<Sticker*>(ptr);
+					outInfo.push_back({ String("色"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.color_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Color });
+					{
+						FieldInfo fi;
+						fi.name_ = String("不透明度");
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.opacity_) - reinterpret_cast<const Byte*>(&obj));
+						fi.type_ = AttributeType::Float;
+						fi.clampMin_ = 0.0f;
+						fi.clampMax_ = 1.0f;
+						outInfo.push_back(std::move(fi));
+					}
+					{
+						FieldInfo fi;
+						fi.name_ = String("マッピング");
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.mapping_) - reinterpret_cast<const Byte*>(&obj));
+						fi.type_ = AttributeType::Enum;
+						fi.enum_.typeName_ = String("Sticker::Mapping");
+						outInfo.push_back(std::move(fi));
+					}
+					{
+						FieldInfo fi;
+						fi.name_ = String("タイリング");
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.tiling_) - reinterpret_cast<const Byte*>(&obj));
+						fi.type_ = AttributeType::Float;
+						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<Sticker*>(p); return o.mapping_ != Sticker::Mapping::Stretch; };
+						fi.clampMin_ = 0.01f;
+						fi.clampMax_ = 16.0f;
+						outInfo.push_back(std::move(fi));
+					}
+					{
+						FieldInfo fi;
+						fi.name_ = String("ブレンドの鋭さ");
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.sharpness_) - reinterpret_cast<const Byte*>(&obj));
+						fi.type_ = AttributeType::Float;
+						fi.enableIf_ = [](void* p) -> Bool { auto& o = *static_cast<Sticker*>(p); return o.mapping_ == Sticker::Mapping::TriplanarObject || o.mapping_ == Sticker::Mapping::TriplanarWorld; };
+						fi.clampMin_ = 1.0f;
+						fi.clampMax_ = 16.0f;
+						outInfo.push_back(std::move(fi));
+					}
+					{
+						FieldInfo fi;
+						fi.name_ = String("角度フェード");
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.fade_) - reinterpret_cast<const Byte*>(&obj));
+						fi.type_ = AttributeType::Float;
+						fi.clampMin_ = 0.0f;
+						fi.clampMax_ = 180.0f;
+						outInfo.push_back(std::move(fi));
+					}
+					{
+						FieldInfo fi;
+						fi.name_ = String("奥行き");
+						fi.offset_ = static_cast<Size>(reinterpret_cast<const Byte*>(&obj.depth_) - reinterpret_cast<const Byte*>(&obj));
+						fi.type_ = AttributeType::Float;
+						fi.clampMin_ = 0.01f;
+						fi.clampMax_ = 1000.0f;
+						outInfo.push_back(std::move(fi));
+					}
+					outInfo.push_back({ String("描画順"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.order_) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Int });
+				});
+			}
+		};
+		static Register_Sticker global_Sticker_register;
 
 		// ---- GraphicsEngine/Effect/Effect.h ----
 		struct Register_Effect
@@ -6266,6 +6337,20 @@ namespace SeedCore
 			}
 		};
 		static RegisterEnum_ShadowTechnique global_ShadowTechnique_enum_register;
+
+		struct RegisterEnum_Sticker_Mapping
+		{
+			RegisterEnum_Sticker_Mapping()
+			{
+				EnumRegistry::Register(String("Sticker::Mapping"), {
+					{ static_cast<Int>(Sticker::Mapping::Stretch), String("Stretch") },
+					{ static_cast<Int>(Sticker::Mapping::Tile), String("Tile") },
+					{ static_cast<Int>(Sticker::Mapping::TriplanarObject), String("TriplanarObject") },
+					{ static_cast<Int>(Sticker::Mapping::TriplanarWorld), String("TriplanarWorld") },
+				});
+			}
+		};
+		static RegisterEnum_Sticker_Mapping global_Sticker_Mapping_enum_register;
 
 		struct RegisterEnum_SubsurfaceScatteringTechnique
 		{

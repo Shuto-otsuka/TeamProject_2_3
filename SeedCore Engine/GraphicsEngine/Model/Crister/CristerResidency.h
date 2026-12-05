@@ -244,9 +244,9 @@ namespace SeedCore
 
 		DynamicArray<DynamicArray<Matrix>> subMeshPlacement_;
 
-		Vector3 placedPositionMin_ = { 0,0,0 };
+		Vector3 placedPositionMin_ = Vector3::Zero;
 
-		Vector3 placedPositionExtent_ = { 1,1,1 };
+		Vector3 placedPositionExtent_ = Vector3::One;
 
 		static inline DynamicArray<CristerResidency*> streamingRegistry_;
 

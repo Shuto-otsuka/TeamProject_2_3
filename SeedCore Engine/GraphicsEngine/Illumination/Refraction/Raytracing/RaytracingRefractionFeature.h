@@ -1,5 +1,6 @@
 #pragma once
 #include <GraphicsEngine/RenderGraph/RenderFeature.h>
+#include <GraphicsEngine/RenderGraph/RenderFallback.h>
 #include <GraphicsEngine/Illumination/Refraction/Raytracing/RaytracingRefractionShader.h>
 
 namespace SeedCore
@@ -9,7 +10,7 @@ namespace SeedCore
 	public:
 		SC_RENDER_RESOURCES
 		(
-			SC_RENDER_CONTRACT(Radiance, RenderResourceDesc::ScaledTexture(RenderFormat::RGBA16Float), RenderResourceScope::View, RenderResourceLifetime::Transient, RenderFallback::Zero),
+			SC_RENDER_CONTRACT(Radiance, RenderResourceDesc::ScaledTexture(RenderFormat::RGBA16Float), RenderResourceScope::View, RenderResourceLifetime::Transient, &RenderFallback::Zero),
 			SC_RENDER_INTERNAL(Constants, RenderResourceDesc::Constant(sizeof(RaytracingRefractionConstantBuffer)), RenderResourceScope::Frame, RenderResourceLifetime::Upload)
 		);
 

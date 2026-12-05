@@ -6,13 +6,13 @@ namespace SeedCore
 	void DebugViewFeature::UpdateStage::Execute(DebugViewFeature& feature, RenderPass& pass)
 	{
 		const RenderView* view = pass.View();
-		feature.clearPipeline_.Dispatch(pass, view->renderWidth_, view->renderHeight_);
+		feature.clearPipeline_.Dispatch(pass, view->renderSize_.x, view->renderSize_.y);
 	}
 
 	void DebugViewFeature::DrawStage::WireframeStep::Execute(DebugViewFeature& feature, RenderPass& pass)
 	{
 		Uint32 replay = feature.mesh_ ? 0x100u : 0u;
-		pass.ClearTarget(HUDFeature::Display, { 0.3f, 0.3f, 0.3f, 1.0f });
+		pass.ClearTarget(HUDFeature::Display, Color(0.3f, 0.3f, 0.3f, 1.0f));
 		feature.wireframePipeline_.DrawIndirect(pass, 1, 0, 0, 0, replay);
 		feature.wireframePipeline_.DrawIndirect(pass, 1, 1, 0, 0, replay | 1);
 		if (feature.mesh_)
@@ -35,7 +35,7 @@ namespace SeedCore
 	void DebugViewFeature::ResolveStage::Execute(DebugViewFeature& feature, RenderPass& pass)
 	{
 		const RenderView* view = pass.View();
-		feature.resolvePipeline_.Dispatch(pass, view->displayWidth_, view->displayHeight_, 1, static_cast<Uint32>(view->mode_));
+		feature.resolvePipeline_.Dispatch(pass, view->displaySize_.x, view->displaySize_.y, 1, static_cast<Uint32>(view->mode_));
 	}
 
 	void DebugViewFeature::ComposeStage::Execute(DebugViewFeature& feature, RenderPass& pass)

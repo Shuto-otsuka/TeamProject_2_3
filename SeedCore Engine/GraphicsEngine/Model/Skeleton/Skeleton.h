@@ -7,9 +7,9 @@ namespace SeedCore
 	{
 		std::string name_;
 		std::string parentBoneName_;
-		Vector3 positionOffset_ = { 0.0f, 0.0f, 0.0f };
-		Vector3 rotationOffset_ = { 0.0f, 0.0f, 0.0f };
-		Vector3 scale_ = { 1.0f, 1.0f, 1.0f };
+		Vector3 positionOffset_ = Vector3::Zero;
+		Vector3 rotationOffset_ = Vector3::Zero;
+		Vector3 scale_ = Vector3::One;
 
 		template<class Archive>
 		void Serialize(Archive& archive)

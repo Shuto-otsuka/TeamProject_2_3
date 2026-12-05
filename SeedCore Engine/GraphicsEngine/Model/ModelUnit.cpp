@@ -130,6 +130,7 @@ namespace SeedCore
 				unit.materialOffset_ = materialOffset;
 				unit.boneOffset_ = SC_INVALID;
 				unit.morphWeightOffset_ = SC_INVALID;
+				unit.layer_ = static_cast<Uint>(actor.Layer());
 				if (materialOffset != SC_INVALID && !softbodies.Write(index, reset, actor, *crister, worldMatrix, previousWorldMatrix, materials.Materials(index)[0], selected))
 				{
 					Bool historyValid = skins.Advance(index, reset, actor.GetComponent<Animator>());
@@ -215,7 +216,7 @@ namespace SeedCore
 			{
 				Vector4 plane = planes[planeIndex];
 				Float length = plane.xyz.Length();
-				constants_.planes_[viewIndex * 6 + planeIndex] = length > 0.0f ? plane / length : Vector4(0.0f, 0.0f, 0.0f, 0.0f);
+				constants_.planes_[viewIndex * 6 + planeIndex] = length > 0.0f ? plane / length : Vector4::Zero;
 			}
 			constants_.cameras_[viewIndex] = Vector4(sceneConstants.cameraPosition_.xyz, sceneConstants.projection_._22 * sceneConstants.screenSize_.y * 0.5f);
 		}

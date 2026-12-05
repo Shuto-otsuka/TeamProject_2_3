@@ -27,8 +27,8 @@ namespace SeedCore
 		const BootConfig& config = *request->config_;
 		const BootTexture& texture = *request->texture_;
 		const RenderView& view = scene.views_[0];
-		Float width = static_cast<Float>(view.displayWidth_);
-		Float height = static_cast<Float>(view.displayHeight_);
+		Float width = static_cast<Float>(view.displaySize_.x);
+		Float height = static_cast<Float>(view.displaySize_.y);
 
 		constants_ = BootConstantBuffer{};
 		constants_.screenSize_ = Vector2(width, height);
@@ -43,10 +43,10 @@ namespace SeedCore
 		constants_.useBackgroundImage_ = config.useBackgroundImage_ ? 1 : 0;
 		constants_.useFrame_ = config.useFrame_ ? 1 : 0;
 		constants_.barRect_ = texture.BarRect(config, width, height);
-		constants_.backgroundColor_ = Vector4(config.backgroundColor_);
-		constants_.backgroundTint_ = Vector4(config.backgroundTint_);
-		constants_.barTint_ = Vector4(config.barTint_);
-		constants_.frameTint_ = Vector4(config.frameTint_);
+		constants_.backgroundColor_ = config.backgroundColor_;
+		constants_.backgroundTint_ = config.backgroundTint_;
+		constants_.barTint_ = config.barTint_;
+		constants_.frameTint_ = config.frameTint_;
 		constants_.backgroundTexture_ = texture.BackgroundIndex();
 		constants_.barTexture_ = texture.BarIndex();
 		constants_.frameTexture_ = texture.FrameIndex();

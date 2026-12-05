@@ -52,7 +52,7 @@ MaterialMappingCoordinate ResolveMaterialMapping(uint material_mapping, float ti
     return coordinate;
 }
 
-float4 SampleMaterialMappingGrad(Texture2D source_texture, SamplerState texture_sampler, MaterialMappingCoordinate coordinate)
+float4 SampleMaterialMappingGrad(Texture2D<float4> source_texture, SamplerState texture_sampler, MaterialMappingCoordinate coordinate)
 {
     float2 ddx_x = ddx(coordinate.texcoord_x_);
     float2 ddy_x = ddy(coordinate.texcoord_x_);
@@ -77,7 +77,7 @@ float4 SampleMaterialMappingGrad(Texture2D source_texture, SamplerState texture_
     return color;
 }
 
-float4 SampleMaterialMappingGrad(Texture2D source_texture, SamplerState texture_sampler, MaterialMappingCoordinate coordinate, MaterialMappingCoordinate coordinate_x, MaterialMappingCoordinate coordinate_y)
+float4 SampleMaterialMappingGrad(Texture2D<float4> source_texture, SamplerState texture_sampler, MaterialMappingCoordinate coordinate, MaterialMappingCoordinate coordinate_x, MaterialMappingCoordinate coordinate_y)
 {
 	float4 color = float4(0.0, 0.0, 0.0, 0.0);
 	if (coordinate.weight_.x > 0.0)
@@ -95,7 +95,7 @@ float4 SampleMaterialMappingGrad(Texture2D source_texture, SamplerState texture_
 	return color;
 }
 
-float3 SampleNormalMappingGrad(Texture2D normal_texture, SamplerState texture_sampler, MaterialMappingCoordinate coordinate)
+float3 SampleNormalMappingGrad(Texture2D<float4> normal_texture, SamplerState texture_sampler, MaterialMappingCoordinate coordinate)
 {
     float2 ddx_x = ddx(coordinate.texcoord_x_);
     float2 ddy_x = ddy(coordinate.texcoord_x_);
@@ -127,7 +127,7 @@ float3 SampleNormalMappingGrad(Texture2D normal_texture, SamplerState texture_sa
     return normalize(result);
 }
 
-float3 SampleNormalMappingGrad(Texture2D normal_texture, SamplerState texture_sampler, MaterialMappingCoordinate coordinate, MaterialMappingCoordinate coordinate_x, MaterialMappingCoordinate coordinate_y)
+float3 SampleNormalMappingGrad(Texture2D<float4> normal_texture, SamplerState texture_sampler, MaterialMappingCoordinate coordinate, MaterialMappingCoordinate coordinate_x, MaterialMappingCoordinate coordinate_y)
 {
 	float3 normal = coordinate.projection_normal_;
 	float3 result = float3(0.0, 0.0, 0.0);
@@ -152,7 +152,7 @@ float3 SampleNormalMappingGrad(Texture2D normal_texture, SamplerState texture_sa
 	return normalize(result);
 }
 
-float4 SampleMaterialMappingLevel(Texture2D source_texture, SamplerState texture_sampler, MaterialMappingCoordinate coordinate, float level)
+float4 SampleMaterialMappingLevel(Texture2D<float4> source_texture, SamplerState texture_sampler, MaterialMappingCoordinate coordinate, float level)
 {
     float4 color = float4(0.0, 0.0, 0.0, 0.0);
     if (coordinate.weight_.x > 0.0)
@@ -170,7 +170,7 @@ float4 SampleMaterialMappingLevel(Texture2D source_texture, SamplerState texture
     return color;
 }
 
-float3 SampleNormalMappingLevel(Texture2D normal_texture, SamplerState texture_sampler, MaterialMappingCoordinate coordinate, float level)
+float3 SampleNormalMappingLevel(Texture2D<float4> normal_texture, SamplerState texture_sampler, MaterialMappingCoordinate coordinate, float level)
 {
     float3 normal = coordinate.projection_normal_;
     float3 result = float3(0.0, 0.0, 0.0);

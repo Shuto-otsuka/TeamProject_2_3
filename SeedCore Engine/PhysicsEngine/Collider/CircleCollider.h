@@ -32,7 +32,7 @@ namespace SeedCore
 		/// [EN] How far it sits from the actor's center
 		SC_REFLECTION_FIELD_REVISION()
 		SC_REFLECTION_FIELD_EX("中心オフセット")
-		Vector2 center_ = { 0.0f, 0.0f };
+		Vector2 center_ = Vector2::Zero;
 
 		/// [JP] ぶつからずに、重なったことだけを知らせるか
 		/// [EN] Whether it only reports overlaps instead of blocking
@@ -137,7 +137,7 @@ namespace SeedCore
 
 		/// [JP] 形を作ったときの大きさ。変わったら作り直す
 		/// [EN] The scale the shape was made at; remake it if this changes
-		Vector3 shapeScale_ = { 0.0f, 0.0f, 0.0f };
+		Vector3 shapeScale_ = Vector3::Zero;
 	};
 	REGISTER_COMPONENT(CircleCollider, "Physics/Collider");
 }

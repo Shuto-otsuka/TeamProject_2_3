@@ -168,7 +168,7 @@ namespace SeedCore
 		MeshletBound bound;
 		bound.center_ = (positionMin_ + positionMax) * 0.5f;
 		bound.radius_ = (positionMax - positionMin_).Length() * 0.5f;
-		bound.coneAxis_ = Vector3(0.0f, 0.0f, 1.0f);
+		bound.coneAxis_ = Vector3::UnitZ;
 		bound.coneCutoff_ = -1.0f;
 		std::ranges::fill(scratchBounds_, bound);
 

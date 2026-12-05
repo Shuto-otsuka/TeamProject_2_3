@@ -26,7 +26,7 @@ namespace SeedCore
 
 		const RenderView& view = scene.views_[0];
 		constants_ = SplashConstantBuffer{};
-		constants_.screenSize_ = Vector2(static_cast<Float>(view.displayWidth_), static_cast<Float>(view.displayHeight_));
+		constants_.screenSize_ = Vector2(static_cast<Float>(view.displaySize_.x), static_cast<Float>(view.displaySize_.y));
 		constants_.alpha_ = request->alpha_;
 		constants_.aspect_ = request->texture_->Aspect(request->phase_);
 		constants_.texture_ = request->texture_->Index(request->phase_);

@@ -6,10 +6,10 @@ namespace SeedCore
 	struct SpotLight
 	{
 		SC_REFLECTION_FIELD_EX("色")
-		Color color_ = { 1,1,1,1 };
+		Color color_ = Color::White;
 
 		SC_REFLECTION_CLAMPED_EX("向き", -1.0f, 1.0f)
-		Vector3 direction_ = { 0.0f, -1.0f, 0.0f };
+		Vector3 direction_ = Vector3::Down;
 
 		SC_REFLECTION_FIELD_EX("範囲")
 		Float range_ = 1.0f;

@@ -13,7 +13,7 @@ namespace SeedCore
 
 		Float strength_ = 1.0f;
 
-		Vector3 subsurfaceColor_ = { 1.0f, 0.35f, 0.25f };
+		Vector3 subsurfaceColor_ = Vector3(1.0f, 0.35f, 0.25f);
 
 		Float raytracingSubsurfaceScatteringConstantBufferPadding0_ = 0.0f;
 	};

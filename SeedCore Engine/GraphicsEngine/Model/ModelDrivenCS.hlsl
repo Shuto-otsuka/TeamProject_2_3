@@ -313,6 +313,7 @@ void Expand(uint3 id : SV_DispatchThreadID)
         instance.shading_ = material.shading_;
         instance.shading_.selected_ = (unit.flags_ & MODEL_UNIT_SELECTED) != 0 ? 1 : 0;
         instance.shading_.actor_ = id.x;
+        instance.shading_.layer_ = unit.layer_;
         instance.texture_ = material.texture_;
         instance.extension_ = material.extension_;
 

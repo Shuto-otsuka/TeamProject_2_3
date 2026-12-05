@@ -15,7 +15,7 @@ namespace SeedCore
 		Float weight_ = 1.0f;
 
 		SC_REFLECTION_FIELD_EX("上方向")
-		Vector3 upVector_ = { 0.0f, 1.0f, 0.0f };
+		Vector3 upVector_ = Vector3::Up;
 	};
 	REGISTER_COMPONENT(LookAtConstraint, "Animation");
 }

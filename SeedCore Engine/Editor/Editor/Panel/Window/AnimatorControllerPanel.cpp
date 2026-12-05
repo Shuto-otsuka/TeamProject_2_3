@@ -9,7 +9,7 @@
 
 namespace SeedCore
 {
-	AnimatorControllerPanel::AnimatorControllerPanel(EditorContext& context, ImGuiTexture& imguiTexture) : context_(context), imguiTexture_(imguiTexture), canvas_({ 0.0f, 0.0f, 0.0f, 0.0f }, NodeLinkShape::Straight)
+	AnimatorControllerPanel::AnimatorControllerPanel(EditorContext& context, ImGuiTexture& imguiTexture) : context_(context), imguiTexture_(imguiTexture), canvas_(Vector4::Zero, NodeLinkShape::Straight)
 	{
 		/// No Code
 	}

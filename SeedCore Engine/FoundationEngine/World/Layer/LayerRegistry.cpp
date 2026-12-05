@@ -1,5 +1,5 @@
 #include <FoundationEngine/World/Layer/LayerRegistry.h>
-#include <FoundationEngine/World/Layer/LayerCollisionMatrix.h>
+#include <FoundationEngine/World/Layer/LayerMatrix.h>
 #include <FoundationEngine/Serialization/Binary/BinaryArchive.h>
 
 namespace SeedCore
@@ -71,7 +71,7 @@ namespace SeedCore
 			}
 		}
 
-		LayerCollisionMatrix::Load(archive);
+		LayerMatrix::Load(archive);
 	}
 
 	void LayerRegistry::Save(const std::filesystem::path& path)
@@ -83,7 +83,7 @@ namespace SeedCore
 
 		BinaryOutputArchive archive;
 		archive.Field("names", Storage());
-		LayerCollisionMatrix::Save(archive);
+		LayerMatrix::Save(archive);
 
 		archive.Write(String(path.string()));
 	}

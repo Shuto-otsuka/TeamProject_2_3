@@ -31,7 +31,7 @@ namespace SeedCore
 		/// [JP] つなぐ点（自分から見た位置）
 		/// [EN] The joining point, seen from this actor
 		SC_REFLECTION_FIELD_EX("アンカー(ローカル)")
-		Vector3 anchor_ = { 0.0f, 0.0f, 0.0f };
+		Vector3 anchor_ = Vector3::Zero;
 
 		/// [JP] 一番近づける距離
 		/// [EN] The closest it can get

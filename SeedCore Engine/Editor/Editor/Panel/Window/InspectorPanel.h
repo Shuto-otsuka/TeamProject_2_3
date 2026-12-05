@@ -76,7 +76,7 @@
 
 		std::variant<Int, Float, Vector2, Vector3, Vector4, Quaternion, Color, String> pendingOld_;
 
-		Vector3 pendingRotationDegrees_ = { 0.0f, 0.0f, 0.0f };
+		Vector3 pendingRotationDegrees_ = Vector3::Zero;
 		EntityID pendingRotationEntity_;
 		Quaternion pendingRotationQuaternion_ = Quaternion::Identity;
 		Bool pendingRotationValid_ = false;

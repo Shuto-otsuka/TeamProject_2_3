@@ -9,18 +9,18 @@ namespace SeedCore
 			switch (axis)
 			{
 			case SignedAxis::PositiveX:
-				return Vector3(1.0f, 0.0f, 0.0f);
+				return Vector3::Right;
 			case SignedAxis::NegativeX:
-				return Vector3(-1.0f, 0.0f, 0.0f);
+				return Vector3::Left;
 			case SignedAxis::PositiveY:
-				return Vector3(0.0f, 1.0f, 0.0f);
+				return Vector3::Up;
 			case SignedAxis::NegativeY:
-				return Vector3(0.0f, -1.0f, 0.0f);
+				return Vector3::Down;
 			case SignedAxis::PositiveZ:
-				return Vector3(0.0f, 0.0f, 1.0f);
+				return Vector3::Forward;
 			case SignedAxis::NegativeZ:
 			default:
-				return Vector3(0.0f, 0.0f, -1.0f);
+				return Vector3::Backward;
 			}
 		}
 

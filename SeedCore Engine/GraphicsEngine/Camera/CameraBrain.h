@@ -20,7 +20,7 @@ namespace SeedCore
 		CameraBrainMode mode_ = CameraBrainMode::Free;
 
 		SC_REFLECTION_FIELD_EX("カメラ向き")
-		Vector3 direction_ = { 0.0f, 0.0f, 1.0f };
+		Vector3 direction_ = Vector3::Forward;
 
 		SC_REFLECTION_CLAMPED_EX("重み", 1, 500)
 		Int weight_ = 10;
@@ -59,7 +59,7 @@ namespace SeedCore
 	private:
 		friend class CameraSystem;
 
-		Vector3 syncedDirection_ = { 0.0f, 0.0f, 1.0f };
+		Vector3 syncedDirection_ = Vector3::Forward;
 
 		Quaternion syncedRotation_ = Quaternion::Identity;
 
@@ -69,7 +69,7 @@ namespace SeedCore
 
 		Float aspectRatio_ = 16.0f / 9.0f;
 
-		Vector3 shakeAngles_ = { 0.0f, 0.0f, 0.0f };
+		Vector3 shakeAngles_ = Vector3::Zero;
 
 		Float shakeAmplitude_ = 0.0f;
 
@@ -83,7 +83,7 @@ namespace SeedCore
 
 		Float orbitPitch_ = 0.0f;
 
-		Vector3 orbitCenter_ = { 0.0f, 0.0f, 0.0f };
+		Vector3 orbitCenter_ = Vector3::Zero;
 
 		Float lockonAxisYaw_ = 0.0f;
 

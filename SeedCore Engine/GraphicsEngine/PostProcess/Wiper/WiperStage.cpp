@@ -10,6 +10,6 @@ namespace SeedCore
 		{
 			return;
 		}
-		wiperFeature.resolvePipeline_.Dispatch(renderPass, renderView->displayWidth_, renderView->displayHeight_);
+		wiperFeature.resolvePipeline_.Dispatch(renderPass, renderView->displaySize_.x, renderView->displaySize_.y);
 	}
-}
+}

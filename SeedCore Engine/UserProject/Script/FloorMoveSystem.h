@@ -37,6 +37,12 @@ public:
 	SC_REFLECTION_FIELD_EX("デバッグアローを描画するか")
 	bool isDebugArrowDraw_ = true;
 
+	SC_REFLECTION_FIELD_EX("点線を描画するか")
+	bool isDotDraw_ = true;
+
+	SC_REFLECTION_CLAMPED_EX("点線の間隔", 0.01f, 10000.0f)
+	float dotSpacing_ = 0.5f;
+
 public:
 	void OnStart();
 
@@ -47,9 +53,9 @@ public:
 private:
 	StopController* stopController_ = nullptr;
 
-	SeedCore::Vector3 currentTarget_ = { 0.0f,0.0f,0.0f };
+	SeedCore::Vector3 currentTarget_ = SeedCore::Vector3::Zero;
 
-	SeedCore::Vector3 cachePosition_ = { 0.0f,0.0f,0.0f };
+	SeedCore::Vector3 cachePosition_ = SeedCore::Vector3::Zero;
 
 	SeedCore::Quaternion cacheRotation_ = SeedCore::Quaternion::Identity;
 

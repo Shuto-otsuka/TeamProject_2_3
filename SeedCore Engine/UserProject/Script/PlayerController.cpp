@@ -454,7 +454,7 @@ void PlayerController::UpdateTurn(float elapsedTime)
         //カーソルの横の動きからプレイヤーのyawをクォータニオンで回転させる
         SeedCore::Vector3 front = GetActor().WorldMatrix().Forward();
         cursorMove = SeedCore::Input::MouseMotion();
-        SeedCore::Vector3 axis = SeedCore::Vector3(0.0f,1.0f,0.0f);
+        SeedCore::Vector3 axis = SeedCore::Vector3::UnitY;
         float angle = cursorMove.x * firstPersonSensitivity;
         SeedCore::Quaternion quaternion = SeedCore::Quaternion::CreateFromAxisAngle(axis, angle);
         front = SeedCore::Vector3::Transform(front, quaternion);
@@ -544,7 +544,7 @@ void PlayerController::UpdateTurn(float elapsedTime)
                 if (!gravityShot)
                 {
                     SeedCore::Vector3 targetPosition = ray.origin_ + ray.direction_ * hit.distance_;
-                    SeedCore::DynamicArray<SeedCore::EntityID> hitEntities = GetActor().GetService<SeedCore::Physics>()->Overlap(SeedCore::OverlapShapeKind::Sphere, { 0.1f,0.1f,0.1f }, targetPosition, SeedCore::Quaternion::Identity);
+                    SeedCore::DynamicArray<SeedCore::EntityID> hitEntities = GetActor().GetService<SeedCore::Physics>()->Overlap(SeedCore::OverlapShapeKind::Sphere, SeedCore::Vector3(0.1f, 0.1f, 0.1f), targetPosition, SeedCore::Quaternion::Identity);
                     for (auto entity : hitEntities)
                     {
                         SeedCore::Actor hitActor = GetWorld().GetActor(entity);

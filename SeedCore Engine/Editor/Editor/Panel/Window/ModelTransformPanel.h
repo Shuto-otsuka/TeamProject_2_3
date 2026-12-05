@@ -44,10 +44,10 @@ namespace SeedCore
 
 		AxisConvention editConvention_;
 
-		Vector3 baseTransformPosition_ = { 0.0f, 0.0f, 0.0f };
-		Vector3 baseTransformRotation_ = { 0.0f, 0.0f, 0.0f };
-		Vector3 baseTransformScale_ = { 1.0f, 1.0f, 1.0f };
-		Vector3 baseTransformPivot_ = { 0.0f, 0.0f, 0.0f };
+		Vector3 baseTransformPosition_ = Vector3::Zero;
+		Vector3 baseTransformRotation_ = Vector3::Zero;
+		Vector3 baseTransformScale_ = Vector3::One;
+		Vector3 baseTransformPivot_ = Vector3::Zero;
 
 		ImGuizmo::OPERATION baseTransformGizmoOperation_ = ImGuizmo::TRANSLATE;
 	};

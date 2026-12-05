@@ -154,8 +154,8 @@ private:
 	SeedCore::Uint32 normalMaterial;
 	SeedCore::Uint32 transparentMaterial;
 
-	SeedCore::Vector3 lookDirection = { 0.0f,0.0f,1.0f };
-	SeedCore::Vector3 shotDirection = { 0.0f,0.0f,1.0f };
+	SeedCore::Vector3 lookDirection = SeedCore::Vector3::Forward;
+	SeedCore::Vector3 shotDirection = SeedCore::Vector3::Forward;
 	SeedCore::Vector3 bulletPosition;
 	SeedCore::Vector3 bulletTargetPosition;
 	SeedCore::Vector3 checkPointPosition;

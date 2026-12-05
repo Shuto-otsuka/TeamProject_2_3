@@ -35,7 +35,7 @@ namespace SeedCore
 	struct VolumetricCloudLightingSettings
 	{
 		SC_REFLECTION_FIELD_EX("雲の色")
-		Color albedo_ = { 1.0f, 1.0f, 1.0f, 1.0f };
+		Color albedo_ = Color::White;
 
 		SC_REFLECTION_CLAMPED_EX("濃さ", 0.0f, 1.0f)
 		Float density_ = 0.5f;
@@ -89,10 +89,10 @@ namespace SeedCore
 	struct VolumetricCloudSkySettings
 	{
 		SC_REFLECTION_FIELD_EX("天頂の色")
-		Color zenithColor_ = { 0.15f, 0.35f, 0.75f, 1.0f };
+		Color zenithColor_ = Color(0.15f, 0.35f, 0.75f, 1.0f);
 
 		SC_REFLECTION_FIELD_EX("地平線の色")
-		Color horizonColor_ = { 0.65f, 0.75f, 0.9f, 1.0f };
+		Color horizonColor_ = Color(0.65f, 0.75f, 0.9f, 1.0f);
 
 		SC_REFLECTION_CLAMPED_EX("空の明るさ", 0.0f, 4.0f)
 		Float brightness_ = 1.0f;
@@ -104,7 +104,7 @@ namespace SeedCore
 		Float sunEmissive_ = 1.0f;
 
 		SC_REFLECTION_FIELD_EX("地面の色")
-		Color groundColor_ = { 0.25f, 0.22f, 0.2f, 1.0f };
+		Color groundColor_ = Color(0.25f, 0.22f, 0.2f, 1.0f);
 	};
 
 	struct VolumetricCloudScapes

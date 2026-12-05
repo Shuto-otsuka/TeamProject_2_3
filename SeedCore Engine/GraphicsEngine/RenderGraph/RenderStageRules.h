@@ -5,8 +5,8 @@ namespace SeedCore
 {
 	struct RenderScene;
 
-	class RenderFrame;
 	class RenderDevice;
+	class RenderFrame;
 	class RenderUpload;
 
 	class RenderStageRules
@@ -84,7 +84,7 @@ namespace SeedCore
 					{
 						for (Size otherIndex = index + 1;otherIndex < std::size(Stages::accesses_);++otherIndex)
 						{
-							if (Stages::accesses_[index].Resource() == Stages::accesses_[otherIndex].Resource() && (Stages::accesses_[index].Type() == RenderAccessType::History) == (Stages::accesses_[otherIndex].Type() == RenderAccessType::History))
+							if (Stages::accesses_[index].Resource() == Stages::accesses_[otherIndex].Resource() && (Stages::accesses_[index].Version() == RenderAccessVersion::Previous) == (Stages::accesses_[otherIndex].Version() == RenderAccessVersion::Previous))
 							{
 								unique = false;
 							}
@@ -102,7 +102,7 @@ namespace SeedCore
 				{
 					for (const RenderAccess& access : Stages::accesses_)
 					{
-						Bool write = access.Type() == RenderAccessType::Write || access.Type() == RenderAccessType::Target || access.Type() == RenderAccessType::DepthWrite;
+						Bool write = access.Version() == RenderAccessVersion::Define;
 						if (write && access.Resource().Kind() == RenderResourceKind::Contract && access.Resource().FeatureName() != RenderName::FeatureName<Feature>())
 						{
 							owned = false;
@@ -120,7 +120,7 @@ namespace SeedCore
 				{
 					for (const RenderAccess& access : Stages::accesses_)
 					{
-						if (access.Type() == RenderAccessType::Append && access.Resource().Kind() != RenderResourceKind::Accumulation)
+						if (access.Version() == RenderAccessVersion::Accumulate && access.Resource().Kind() != RenderResourceKind::Accumulation)
 						{
 							accumulation = false;
 						}
@@ -129,12 +129,29 @@ namespace SeedCore
 			return accumulation;
 		}
 
+		template<class... Stages>
+		static consteval Bool HasNoFallbackAccesses()
+		{
+			Bool clean = true;
+			([&]()
+				{
+					for (const RenderAccess& access : Stages::accesses_)
+					{
+						if (access.Resource().Kind() == RenderResourceKind::Fallback)
+						{
+							clean = false;
+						}
+					}
+				}(), ...);
+			return clean;
+		}
+
 		template<class Feature, class... Stages>
 		static consteval Bool HasWrittenContracts()
 		{
 			for (const RenderResource* resource : std::span<const RenderResource* const>(Feature::resources_))
 			{
-				if (resource->Kind() != RenderResourceKind::Contract || resource->Fallback() != RenderFallback::None || resource->Lifetime() == RenderResourceLifetime::Imported || resource->Lifetime() == RenderResourceLifetime::Upload || resource->PassThrough())
+				if (resource->Kind() != RenderResourceKind::Contract || resource->Fallback() != nullptr || resource->Lifetime() == RenderResourceLifetime::Imported || resource->Lifetime() == RenderResourceLifetime::Upload)
 				{
 					continue;
 				}
@@ -143,7 +160,7 @@ namespace SeedCore
 					{
 						for (const RenderAccess& access : Stages::accesses_)
 						{
-							Bool write = access.Type() == RenderAccessType::Write || access.Type() == RenderAccessType::Target || access.Type() == RenderAccessType::DepthWrite;
+							Bool write = access.Version() == RenderAccessVersion::Define;
 							if (write && access.Resource() == *resource)
 							{
 								written = true;

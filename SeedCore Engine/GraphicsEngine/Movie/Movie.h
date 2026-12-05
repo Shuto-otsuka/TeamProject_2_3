@@ -25,15 +25,15 @@ namespace SeedCore
 		Bool loop_ = true;
 
 		SC_REFLECTION_FIELD_EX("色")
-		Color color_ = { 1,1,1,1 };
+		Color color_ = Color::White;
 
 		SC_REFLECTION_FIELD_CONDITION(displayMode_ != DisplayMode::Fullscreen)
 		SC_REFLECTION_FIELD_EX("サイズ")
-		Vector2 size_ = { 0,0 };
+		Vector2 size_ = Vector2::Zero;
 
 		SC_REFLECTION_FIELD_CONDITION(displayMode_ != DisplayMode::Fullscreen)
 		SC_REFLECTION_FIELD_EX("中心点")
-		Vector2 pivot_ = { 0,0 };
+		Vector2 pivot_ = Vector2::Zero;
 
 		SC_REFLECTION_FIELD_CONDITION(displayMode_ == DisplayMode::Sprite)
 		SC_REFLECTION_FIELD_EX("描画順")

@@ -5,11 +5,11 @@ namespace SeedCore
 {
 	struct VolumetricStarMeteor
 	{
-		Vector3 startDirection_ = { 0.0f, 1.0f, 0.0f };
+		Vector3 startDirection_ = Vector3::Up;
 
 		Float progress_ = 0.0f;
 
-		Vector3 endDirection_ = { 0.0f, 1.0f, 0.0f };
+		Vector3 endDirection_ = Vector3::Up;
 
 		Float brightness_ = 0.0f;
 	};
@@ -25,7 +25,7 @@ namespace SeedCore
 
 		Float twinkleSpeed_ = 2.0f;
 
-		Vector3 color_ = { 0.9f, 0.95f, 1.0f };
+		Vector3 color_ = Vector3(0.9f, 0.95f, 1.0f);
 
 		Float sizeMin_ = 0.02f;
 

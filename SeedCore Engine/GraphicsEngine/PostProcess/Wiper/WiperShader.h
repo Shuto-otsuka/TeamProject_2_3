@@ -13,7 +13,7 @@ namespace SeedCore
 
 		Float cell_ = 0.0f;
 
-		Vector2 center_ = { 0.5f, 0.5f };
+		Vector2 center_ = Vector2(0.5f, 0.5f);
 
 		Uint rule_ = 0;
 
@@ -27,7 +27,7 @@ namespace SeedCore
 
 		Uint coverTexture_ = SC_INVALID;
 
-		StaticArray<Float, 4> color_ = { 0.0f, 0.0f, 0.0f, 0.0f };
+		Color color_ = Color::Clear;
 	};
 	SC_STATIC_ASSERT(WiperConstantBuffer, 64, "PostProcess/Wiper/WiperCS.hlsl");
 

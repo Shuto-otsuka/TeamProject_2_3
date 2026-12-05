@@ -16,6 +16,7 @@ namespace SeedCore
 		Uint32 errorCount = 0;
 		Uint32 warningCount = 0;
 		Uint32 noticeCount = 0;
+		Uint32 exceptionCount = 0;
 		for (const LogEntry& entry : logs)
 		{
 			switch (entry.level_)
@@ -29,8 +30,19 @@ namespace SeedCore
 			case LogLevel::Notice:
 				noticeCount++;
 				break;
+			case LogLevel::Exception:
+				exceptionCount++;
+				break;
 			}
 		}
+
+#if SC_DEBUG
+		if (exceptionCount > exceptionCount_)
+		{
+			context_.world_.timer_->Pause();
+		}
+#endif
+		exceptionCount_ = exceptionCount;
 
 		if (ImGui::Button("クリア"))
 		{
@@ -43,7 +55,7 @@ namespace SeedCore
 
 		ImVec2 iconSize(14, 14);
 
-		auto FilterButton = [&](const Char* id, const String& icon, Bool& flag, Uint32 count, const ImVec4& color)
+		auto filterButton = [&](const Char* id, const String& icon, Bool& flag, Uint32 count, const ImVec4& color)
 		{
 			ImGui::PushStyleColor(ImGuiCol_Button, flag ? ImGui::GetStyleColorVec4(ImGuiCol_ButtonActive) : ImVec4(0, 0, 0, 0));
 			ImGui::PushStyleColor(ImGuiCol_ButtonHovered, ImGui::GetStyleColorVec4(ImGuiCol_HeaderHovered));
@@ -81,11 +93,13 @@ namespace SeedCore
 			ImGui::PopStyleColor(2);
 		};
 
-		FilterButton("##WarningFilter", String("Log/Warning"), showWarning_, warningCount, ImVec4(1.0f, 0.8f, 0.2f, 1.0f));
+		filterButton("##WarningFilter", String("Log/Warning"), showWarning_, warningCount, ImVec4(1.0f, 0.8f, 0.2f, 1.0f));
 		ImGui::SameLine();
-		FilterButton("##ErrorFilter",   String("Log/Error"),   showError_,   errorCount,   ImVec4(1.0f, 0.4f, 0.4f, 1.0f));
+		filterButton("##ErrorFilter",   String("Log/Error"),   showError_,   errorCount,   ImVec4(1.0f, 0.4f, 0.4f, 1.0f));
 		ImGui::SameLine();
-		FilterButton("##NoticeFilter",  String("Log/Notice"),  showNotice_,  noticeCount,  ImVec4(0.8f, 0.8f, 0.8f, 1.0f));
+		filterButton("##NoticeFilter",  String("Log/Notice"),  showNotice_,  noticeCount,  ImVec4(0.8f, 0.8f, 0.8f, 1.0f));
+		ImGui::SameLine();
+		filterButton("##ExceptionFilter", String("Log/Exception"), showException_, exceptionCount, ImVec4(1.0f, 0.2f, 0.45f, 1.0f));
 
 		ImGui::Separator();
 
@@ -109,6 +123,10 @@ namespace SeedCore
 			{
 				continue;
 			}
+			if (logs[index].level_ == LogLevel::Exception && !showException_)
+			{
+				continue;
+			}
 			visibleIndices.push_back(index);
 		}
 
@@ -116,7 +134,7 @@ namespace SeedCore
 		{
 			const auto& entry = logs[visibleIndices[row]];
 
-			std::string rowText = std::format("{}  ({}:{})", entry.message_.str(), entry.file_.str(), entry.line_);
+			std::string rowText = entry.level_ == LogLevel::Exception ? std::format("{}  ({}+0x{:X})", entry.message_.str(), entry.file_.str(), entry.line_) : std::format("{}  ({}:{})", entry.message_.str(), entry.file_.str(), entry.line_);
 
 			Float textOffsetX = 4.0f + 14.0f + 6.0f;
 			ImVec2 textSize = ImGui::CalcTextSize(rowText.c_str(), rowText.c_str() + rowText.size(), false, rowWidth - textOffsetX);
@@ -126,6 +144,10 @@ namespace SeedCore
 			String icon;
 			switch (entry.level_)
 			{
+			case LogLevel::Exception:
+				color = ImVec4(1.0f, 0.2f, 0.45f, 1.0f);
+				icon = String("Log/Exception");
+				break;
 			case LogLevel::Error:
 				color = ImVec4(1.0f, 0.4f, 0.4f, 1.0f);
 				icon = String("Log/Error");

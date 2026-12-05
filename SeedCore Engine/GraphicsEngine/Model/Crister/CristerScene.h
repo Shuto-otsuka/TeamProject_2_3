@@ -30,11 +30,11 @@ namespace SeedCore
 
 		Int parentIndex_ = -1;
 
-		Quaternion rotation_ = { 0,0,0,1 };
+		Quaternion rotation_ = Quaternion::Identity;
 
-		Vector3 scale_ = { 1,1,1 };
+		Vector3 scale_ = Vector3::One;
 
-		Vector3 translation_ = { 0,0,0 };
+		Vector3 translation_ = Vector3::Zero;
 
 		Matrix globalTransform_ = Matrix::Identity;
 
@@ -78,9 +78,9 @@ namespace SeedCore
 
 		Type type_ = Type::Point;
 
-		Vector3 position_ = { 0,0,0 };
+		Vector3 position_ = Vector3::Zero;
 
-		Vector3 direction_ = { 0,0,-1 };
+		Vector3 direction_ = Vector3::Backward;
 
 		Float colorRGB_[3] = { 1,1,1 };
 

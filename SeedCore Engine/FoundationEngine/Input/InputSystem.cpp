@@ -52,22 +52,22 @@ namespace SeedCore
 	Bool InputSystem::previousKeyState_[KEY_COUNT] = {};
 	Bool InputSystem::currentMouseState_[MOUSE_BUTTON_COUNT] = {};
 	Bool InputSystem::previousMouseState_[MOUSE_BUTTON_COUNT] = {};
-	Vector2 InputSystem::gameMousePoint_ = Vector2(0.0f, 0.0f);
-	Vector2 InputSystem::desktopMousePoint_ = Vector2(0.0f, 0.0f);
-	Vector2 InputSystem::mouseMotion_ = Vector2(0.0f, 0.0f);
+	Vector2 InputSystem::gameMousePoint_ = Vector2::Zero;
+	Vector2 InputSystem::desktopMousePoint_ = Vector2::Zero;
+	Vector2 InputSystem::mouseMotion_ = Vector2::Zero;
 	Float InputSystem::currentMouseWheel_ = 0.0f;
 	Float InputSystem::pendingMouseWheel_ = 0.0f;
 	Bool InputSystem::mouseCaptured_ = false;
-	Vector2 InputSystem::mouseCaptureAnchor_ = Vector2(0.0f, 0.0f);
-	Vector2 InputSystem::mouseCaptureReturn_ = Vector2(0.0f, 0.0f);
+	Vector2 InputSystem::mouseCaptureAnchor_ = Vector2::Zero;
+	Vector2 InputSystem::mouseCaptureReturn_ = Vector2::Zero;
 	Bool InputSystem::cursorLocked_ = false;
-	Vector2 InputSystem::cursorLockPoint_ = Vector2(0.0f, 0.0f);
+	Vector2 InputSystem::cursorLockPoint_ = Vector2::Zero;
 	Bool InputSystem::cursorLockPointFixed_ = false;
 	Bool InputSystem::cursorLockAnchored_ = false;
 	Bool InputSystem::cursorHidden_ = false;
 	Bool InputSystem::currentGamepadState_[GAMEPAD_BUTTON_COUNT] = {};
 	Bool InputSystem::previousGamepadState_[GAMEPAD_BUTTON_COUNT] = {};
-	Vector2 InputSystem::gamepadStickAxis_[2] = { Vector2(0.0f, 0.0f), Vector2(0.0f, 0.0f) };
+	Vector2 InputSystem::gamepadStickAxis_[2] = { Vector2::Zero, Vector2::Zero };
 	Float InputSystem::gamepadTriggerAxis_[2] = {};
 	void* InputSystem::gamepad_ = nullptr;
 	FlatMap<String, InputSystem::ActionBinding> InputSystem::actionBindings_;
@@ -136,7 +136,7 @@ namespace SeedCore
 
 		if (!active)
 		{
-			mouseMotion_ = Vector2(0.0f, 0.0f);
+			mouseMotion_ = Vector2::Zero;
 		}
 
 		if (mouseCaptured_ && active)
@@ -186,8 +186,8 @@ namespace SeedCore
 			}
 			Vector2& leftStick = gamepadStickAxis_[static_cast<Int>(GamepadStick::Left)];
 			Vector2& rightStick = gamepadStickAxis_[static_cast<Int>(GamepadStick::Right)];
-			leftStick = active ? Vector2(Clamp(static_cast<Float>(SDL_GetGamepadAxis(static_cast<SDL_Gamepad*>(gamepad_), SDL_GAMEPAD_AXIS_LEFTX)) / 32768.0f, -1.0f, 1.0f), -Clamp(static_cast<Float>(SDL_GetGamepadAxis(static_cast<SDL_Gamepad*>(gamepad_), SDL_GAMEPAD_AXIS_LEFTY)) / 32768.0f, -1.0f, 1.0f)) : Vector2(0.0f, 0.0f);
-			rightStick = active ? Vector2(Clamp(static_cast<Float>(SDL_GetGamepadAxis(static_cast<SDL_Gamepad*>(gamepad_), SDL_GAMEPAD_AXIS_RIGHTX)) / 32768.0f, -1.0f, 1.0f), -Clamp(static_cast<Float>(SDL_GetGamepadAxis(static_cast<SDL_Gamepad*>(gamepad_), SDL_GAMEPAD_AXIS_RIGHTY)) / 32768.0f, -1.0f, 1.0f)) : Vector2(0.0f, 0.0f);
+			leftStick = active ? Vector2(Clamp(static_cast<Float>(SDL_GetGamepadAxis(static_cast<SDL_Gamepad*>(gamepad_), SDL_GAMEPAD_AXIS_LEFTX)) / 32768.0f, -1.0f, 1.0f), -Clamp(static_cast<Float>(SDL_GetGamepadAxis(static_cast<SDL_Gamepad*>(gamepad_), SDL_GAMEPAD_AXIS_LEFTY)) / 32768.0f, -1.0f, 1.0f)) : Vector2::Zero;
+			rightStick = active ? Vector2(Clamp(static_cast<Float>(SDL_GetGamepadAxis(static_cast<SDL_Gamepad*>(gamepad_), SDL_GAMEPAD_AXIS_RIGHTX)) / 32768.0f, -1.0f, 1.0f), -Clamp(static_cast<Float>(SDL_GetGamepadAxis(static_cast<SDL_Gamepad*>(gamepad_), SDL_GAMEPAD_AXIS_RIGHTY)) / 32768.0f, -1.0f, 1.0f)) : Vector2::Zero;
 
 			gamepadTriggerAxis_[static_cast<Int>(GamepadTrigger::Left)] = active ? Clamp(static_cast<Float>(SDL_GetGamepadAxis(static_cast<SDL_Gamepad*>(gamepad_), SDL_GAMEPAD_AXIS_LEFT_TRIGGER)) / 32768.0f, 0.0f, 1.0f) : 0.0f;
 			gamepadTriggerAxis_[static_cast<Int>(GamepadTrigger::Right)] = active ? Clamp(static_cast<Float>(SDL_GetGamepadAxis(static_cast<SDL_Gamepad*>(gamepad_), SDL_GAMEPAD_AXIS_RIGHT_TRIGGER)) / 32768.0f, 0.0f, 1.0f) : 0.0f;

@@ -132,6 +132,7 @@ namespace SeedCore
 		material.texture_.metallicRoughnessTextureIndex_ = surface.metallicRoughnessTextureAssetID_ != 0 ? textureStreaming.GetID(surface.metallicRoughnessTextureAssetID_, frame) : residency.TextureBindlessIndex(surface.metallicRoughnessTextureIndex_);
 		material.texture_.emissiveTextureIndex_ = surface.emissiveTextureAssetID_ != 0 ? textureStreaming.GetID(surface.emissiveTextureAssetID_, frame) : residency.TextureBindlessIndex(surface.emissiveTextureIndex_);
 		material.texture_.occlusionTextureIndex_ = surface.occlusionTextureAssetID_ != 0 ? textureStreaming.GetID(surface.occlusionTextureAssetID_, frame) : residency.TextureBindlessIndex(surface.occlusionTextureIndex_);
+		material.texture_.maskTextureIndex_ = surface.alphaMode_ == 1 && surface.maskTextureAssetID_ != 0 ? textureStreaming.GetID(surface.maskTextureAssetID_, frame) : SC_INVALID;
 
 		material.extension_.specularFactor_ = surface.khr_.specular_.specularFactor_;
 		material.extension_.specularColor_ = Vector3(surface.khr_.specular_.specularColorFactor_[0], surface.khr_.specular_.specularColorFactor_[1], surface.khr_.specular_.specularColorFactor_[2]);

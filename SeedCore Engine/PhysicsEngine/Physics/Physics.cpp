@@ -852,7 +852,7 @@ namespace SeedCore
 		const JPH::BodyID physicsBodyID(bodyID);
 		if (physicsBodyID.IsInvalid())
 		{
-			return { 0.0f, 0.0f, 0.0f };
+			return Vector3::Zero;
 		}
 
 		JPH::Vec3 linearVelocity = joltManager_.BodyInterface().GetLinearVelocity(physicsBodyID);
@@ -998,7 +998,7 @@ namespace SeedCore
 		const JPH::BodyID physicsBodyID(bodyID);
 		if (physicsBodyID.IsInvalid())
 		{
-			return { 0.0f, 0.0f, 0.0f };
+			return Vector3::Zero;
 		}
 
 		JPH::Vec3 angularVelocity = joltManager_.BodyInterface().GetAngularVelocity(physicsBodyID);

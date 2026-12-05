@@ -5,8 +5,8 @@ namespace SeedCore
 {
 	struct Bounds
 	{
-		Vector3 center_ = { 0.0f, 0.0f, 0.0f };
-		Vector3 extent_ = { 0.5f, 0.5f, 0.5f };
+		Vector3 center_ = Vector3::Zero;
+		Vector3 extent_ = Vector3(0.5f, 0.5f, 0.5f);
 	};
 	REGISTER_COMPONENT(Bounds, "Geometry", ComponentStorage::Archetype);
 }

@@ -81,7 +81,7 @@ bool RaytracingHitIsPassthrough(RaytracingHitTables tables, uint instance_id, ui
 	}
 
 	float alpha = material.texture_.base_color_.a;
-	if (material.texture_.base_color_texture_index_ != MODEL_INVALID)
+	if (material.texture_.base_color_texture_index_ != MODEL_INVALID || material.texture_.mask_texture_index_ != MODEL_INVALID)
 	{
 		StructuredBuffer<uint> triangle_indices = ResourceDescriptorHeap[NonUniformResourceIndex(geometry.index_buffer_index_)];
 		StructuredBuffer<CompressedVertex> vertices = ResourceDescriptorHeap[NonUniformResourceIndex(geometry.vertex_buffer_index_)];
@@ -94,8 +94,16 @@ bool RaytracingHitIsPassthrough(RaytracingHitTables tables, uint instance_id, ui
 			DecodeCompressedVertexTexcoord(vertex1, geometry.texcoord_min_, geometry.texcoord_extent_) * weights.y +
 			DecodeCompressedVertexTexcoord(vertex2, geometry.texcoord_min_, geometry.texcoord_extent_) * weights.z;
 		MaterialMappingCoordinate mapping = RaytracingHitMapping(material, vertex0, vertex1, vertex2, weights, texcoord, object_to_world, world_to_object, world_position);
-		Texture2D<float4> base_color_texture = ResourceDescriptorHeap[NonUniformResourceIndex(material.texture_.base_color_texture_index_)];
-		alpha *= SampleMaterialMappingLevel(base_color_texture, sampler_linear_wrap, mapping, 0).a;
+		if (material.texture_.base_color_texture_index_ != MODEL_INVALID)
+		{
+			Texture2D<float4> base_color_texture = ResourceDescriptorHeap[NonUniformResourceIndex(material.texture_.base_color_texture_index_)];
+			alpha *= SampleMaterialMappingLevel(base_color_texture, sampler_linear_wrap, mapping, 0).a;
+		}
+		if (material.texture_.mask_texture_index_ != MODEL_INVALID)
+		{
+			Texture2D<float4> mask_texture = ResourceDescriptorHeap[NonUniformResourceIndex(material.texture_.mask_texture_index_)];
+			alpha *= SampleMaterialMappingLevel(mask_texture, sampler_linear_wrap, mapping, 0).r;
+		}
 	}
 	return alpha < material.texture_.alpha_cutoff_;
 }

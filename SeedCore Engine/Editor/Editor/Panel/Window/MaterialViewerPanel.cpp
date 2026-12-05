@@ -459,6 +459,9 @@ namespace SeedCore
 		textureSlot("メタリック/ラフネス", surface.metallicRoughnessTextureAssetID_, surface.metallicRoughnessTextureIndex_);
 		textureSlot("オクルージョン", surface.occlusionTextureAssetID_, surface.occlusionTextureIndex_);
 		textureSlot("エミッシブ", surface.emissiveTextureAssetID_, surface.emissiveTextureIndex_);
+		ImGui::BeginDisabled(surface.alphaMode_ != 1);
+		textureSlot("マスク", surface.maskTextureAssetID_, SC_INVALID);
+		ImGui::EndDisabled();
 
 		if (ImGui::CollapsingHeader("拡張マテリアル", ImGuiTreeNodeFlags_DefaultOpen))
 		{

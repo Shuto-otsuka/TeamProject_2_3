@@ -11,13 +11,13 @@ namespace SeedCore
 
 		Float floatValue_ = 0.0f;
 
-		Vector2 vector2Value_ = Vector2(0.0f, 0.0f);
+		Vector2 vector2Value_ = Vector2::Zero;
 
-		Vector3 vector3Value_ = Vector3(0.0f, 0.0f, 0.0f);
+		Vector3 vector3Value_ = Vector3::Zero;
 
-		Vector4 vector4Value_ = Vector4(0.0f, 0.0f, 0.0f, 0.0f);
+		Vector4 vector4Value_ = Vector4::Zero;
 
-		Color colorValue_ = Color(1.0f, 1.0f, 1.0f, 1.0f);
+		Color colorValue_ = Color::White;
 
 		Bool boolValue_ = false;
 

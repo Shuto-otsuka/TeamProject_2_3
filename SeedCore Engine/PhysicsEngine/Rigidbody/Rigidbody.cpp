@@ -906,8 +906,8 @@ namespace SeedCore
 
 		/// [JP] 真下に足場があるかを探す
 		/// [EN] Look for a foothold right underneath
-		Vector3 nextLinearVelocity = { 0.0f, 0.0f, 0.0f };
-		Vector3 nextAngularVelocity = { 0.0f, 0.0f, 0.0f };
+		Vector3 nextLinearVelocity = Vector3::Zero;
+		Vector3 nextAngularVelocity = Vector3::Zero;
 
 		ScBodyID footholdID;
 		physics.BodyFoothold(bodyID_, ToRadians(footholdSlopeAngle_), 0.05f, footholdID);

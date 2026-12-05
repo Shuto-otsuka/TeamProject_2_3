@@ -155,17 +155,11 @@ namespace SeedCore
 
 		SceneConstantBuffer scene_;
 
-		Uint32 renderWidth_ = 0;
+		Uvector2 renderSize_ = Uvector2::Zero;
 
-		Uint32 renderHeight_ = 0;
+		Uvector2 displaySize_ = Uvector2::Zero;
 
-		Uint32 displayWidth_ = 0;
-
-		Uint32 displayHeight_ = 0;
-
-		Vector4 outputRect_ = { 0.0f, 0.0f, 0.0f, 0.0f };
-
-		Bool hasActiveCamera_ = false;
+		Vector4 outputRect_ = Vector4::Zero;
 	};
 
 	struct ViewBindings

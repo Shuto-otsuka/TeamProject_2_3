@@ -32,6 +32,6 @@ namespace SeedCore
 
 		Bool boxSelectActive_ = false;
 
-		ImVec2 boxSelectStart_ = ImVec2(0.0f, 0.0f);
+		Vector2 boxSelectStart_ = Vector2::Zero;
 	};
 }

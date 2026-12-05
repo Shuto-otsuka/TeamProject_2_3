@@ -5,7 +5,7 @@ namespace SeedCore
 {
 	struct BootConstantBuffer
 	{
-		Vector2 screenSize_ = { 1.0f, 1.0f };
+		Vector2 screenSize_ = Vector2::One;
 
 		Float alpha_ = 1.0f;
 
@@ -27,15 +27,15 @@ namespace SeedCore
 
 		Uint useFrame_ = 0;
 
-		Vector4 barRect_ = { 0.0f, 0.0f, 0.0f, 0.0f };
+		Vector4 barRect_ = Vector4::Zero;
 
-		Vector4 backgroundColor_ = { 0.0f, 0.0f, 0.0f, 1.0f };
+		Color backgroundColor_ = Color::Black;
 
-		Vector4 backgroundTint_ = { 1.0f, 1.0f, 1.0f, 1.0f };
+		Color backgroundTint_ = Color::White;
 
-		Vector4 barTint_ = { 1.0f, 1.0f, 1.0f, 1.0f };
+		Color barTint_ = Color::White;
 
-		Vector4 frameTint_ = { 1.0f, 1.0f, 1.0f, 1.0f };
+		Color frameTint_ = Color::White;
 
 		Uint backgroundTexture_ = SC_INVALID;
 

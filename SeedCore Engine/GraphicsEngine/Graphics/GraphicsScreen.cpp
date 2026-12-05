@@ -51,15 +51,13 @@ namespace SeedCore
 	{
 		D3D12_RESOURCE_DESC screenDesc = screen->GetDesc();
 		Uint32 width = static_cast<Uint32>(screenDesc.Width);
-		Uint32 height = screenDesc.Height;
+		Uint32 height = static_cast<Uint32>(screenDesc.Height);
 
 		RenderView view;
 		view.kind_ = RenderViewKind::Game;
 		view.output_ = RenderViewOutput::Screen;
-		view.renderWidth_ = width;
-		view.renderHeight_ = height;
-		view.displayWidth_ = width;
-		view.displayHeight_ = height;
+		view.renderSize_ = Uvector2(width, height);
+		view.displaySize_ = Uvector2(width, height);
 		view.outputRect_ = Vector4(0.0f, 0.0f, static_cast<Float>(width), static_cast<Float>(height));
 
 		device_.Context().GetDevice()->CreateRenderTargetView(screen, nullptr, device_.RenderTargetHeap().CPUHandle(screenView_));
@@ -73,8 +71,8 @@ namespace SeedCore
 		screenOutput.renderTargetView_ = screenView_;
 
 		DynamicArray<RenderGraphImport> imports;
-		imports.push_back(RenderGraphImport{ String(SplashFeature::Output.Name()), view.kind_, screenOutput });
-		imports.push_back(RenderGraphImport{ String(BootFeature::Output.Name()), view.kind_, screenOutput });
+		imports.push_back(RenderGraphImport{ String(SplashFeature::Output.ResourceName()), view.kind_, screenOutput });
+		imports.push_back(RenderGraphImport{ String(BootFeature::Output.ResourceName()), view.kind_, screenOutput });
 
 		RenderScene scene;
 		scene.views_ = std::span<const RenderView>(&view, 1);

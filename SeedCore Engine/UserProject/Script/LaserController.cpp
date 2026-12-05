@@ -51,7 +51,7 @@ void LaserController::OnTick(float elapsedTime)
         //シリンダーを描画
         SeedCore::RenderInstance& renderInstance = *GetWorld().GetService<SeedCore::RenderInstance>();
         SeedCore::DebugDraw debugDraw(renderInstance);
-        debugDraw.Cylinder(center, quaternion, tickness, len, { 1.0f,0.0f,0.0f,1.0f });
+        debugDraw.Cylinder(center, quaternion, tickness, len, SeedCore::Color::Red);
     }
 }
 

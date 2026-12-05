@@ -77,6 +77,7 @@ namespace SeedCore
 				instance.texture_.metallicRoughnessTextureIndex_ = SC_INVALID;
 				instance.texture_.emissiveTextureIndex_ = SC_INVALID;
 				instance.texture_.occlusionTextureIndex_ = SC_INVALID;
+				instance.texture_.maskTextureIndex_ = SC_INVALID;
 				instance.skining_.skinIndex_ = SC_INVALID;
 				instance.skining_.skinVertexBufferIndex_ = SC_INVALID;
 				instance.morph_.morphDeltaBufferIndex_ = SC_INVALID;
@@ -287,12 +288,12 @@ namespace SeedCore
 		{
 			Vector3 extent = crister->PositionExtent();
 			Float length = Max(Max(Max(extent.x, extent.y), extent.z) * 0.75f, 0.1f);
-			StaticArray<Vector3, 3> directions = { Vector3(1.0f, 0.0f, 0.0f), Vector3(0.0f, 1.0f, 0.0f), Vector3(0.0f, 0.0f, 1.0f) };
+			StaticArray<Vector3, 3> directions = { Vector3::UnitX, Vector3::UnitY, Vector3::UnitZ };
 			StaticArray<Color, 3> colors = { Color(1.0f, 0.25f, 0.25f, 1.0f), Color(0.25f, 1.0f, 0.25f, 1.0f), Color(0.3f, 0.5f, 1.0f, 1.0f) };
 			for (Size axis = 0;axis < directions.size();++axis)
 			{
 				PreviewLineStructuredBuffer line;
-				line.start_ = Vector3(0.0f, 0.0f, 0.0f);
+				line.start_ = Vector3::Zero;
 				line.end_ = directions[axis] * length;
 				line.color_ = colors[axis];
 				lines_.push_back(line);

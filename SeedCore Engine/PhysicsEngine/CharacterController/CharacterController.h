@@ -515,7 +515,7 @@ namespace SeedCore
 
 			/// [JP] 足場から見たキャラクターの位置
 			/// [EN] Where the character is, seen from the foothold
-			Vector3 position_ = { 0.0f, 0.0f, 0.0f };
+			Vector3 position_ = Vector3::Zero;
 
 			/// [JP] 足場の向き
 			/// [EN] Which way the foothold faces
@@ -529,11 +529,11 @@ namespace SeedCore
 
 		/// [JP] 動きたい向き
 		/// [EN] The direction to move in
-		Vector3 moveDirection_ = { 0.0f, 0.0f, 0.0f };
+		Vector3 moveDirection_ = Vector3::Zero;
 
 		/// [JP] 向きたい方向
 		/// [EN] The direction to face
-		Vector3 forwardDirection_ = { 0.0f, 0.0f, 1.0f };
+		Vector3 forwardDirection_ = Vector3::Forward;
 
 		/// [JP] 今しゃがんでいるか
 		/// [EN] Whether it is crouching right now
@@ -541,7 +541,7 @@ namespace SeedCore
 
 		/// [JP] 足場から受け取っている速さ
 		/// [EN] The speed taken from the foothold
-		Vector3 inheritedVelocity_ = { 0.0f, 0.0f, 0.0f };
+		Vector3 inheritedVelocity_ = Vector3::Zero;
 
 		/// [JP] 乗っている足場
 		/// [EN] The foothold it stands on

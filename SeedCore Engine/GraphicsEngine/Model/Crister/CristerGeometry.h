@@ -5,17 +5,17 @@ namespace SeedCore
 {
 	struct Vertex
 	{
-		Vector3 position_ = { 0,0,0 };
+		Vector3 position_ = Vector3::Zero;
 
-		Vector3 normal_ = { 0,0,1 };
+		Vector3 normal_ = Vector3::UnitZ;
 
-		Vector4 tangent_ = { 1,0,0,1 };
+		Vector4 tangent_ = Vector4(1.0f, 0.0f, 0.0f, 1.0f);
 
-		Vector2 texcoord_ = { 0,0 };
+		Vector2 texcoord_ = Vector2::Zero;
 
-		Uvector4 joints_ = { 0,0,0,0 };
+		Uvector4 joints_ = Uvector4::Zero;
 
-		Vector4 weights_ = { 1,0,0,0 };
+		Vector4 weights_ = Vector4::UnitX;
 	};
 
 	struct CompressedVertex
@@ -171,12 +171,12 @@ namespace SeedCore
 
 		DynamicArray<SubMesh> subMeshes_;
 
-		Vector3 positionMin_ = { 0,0,0 };
+		Vector3 positionMin_ = Vector3::Zero;
 
-		Vector3 positionExtent_ = { 1,1,1 };
+		Vector3 positionExtent_ = Vector3::One;
 
-		Vector2 texcoordMin_ = { 0,0 };
+		Vector2 texcoordMin_ = Vector2::Zero;
 
-		Vector2 texcoordExtent_ = { 1,1 };
+		Vector2 texcoordExtent_ = Vector2::One;
 	};
 }

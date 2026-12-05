@@ -63,7 +63,7 @@ namespace SeedCore
 
 		Uint actor_;
 
-		Uint modelShadingPadding0_;
+		Uint layer_;
 	};
 	SC_STATIC_ASSERT(ModelShading, 48, "Model/Model.hlsli");
 
@@ -107,7 +107,8 @@ namespace SeedCore
 		Uint emissiveTextureIndex_;
 
 		Uint occlusionTextureIndex_;
-		Vector3 modelTexturePadding0_;
+		Uint maskTextureIndex_;
+		Vector2 modelTexturePadding0_;
 	};
 	SC_STATIC_ASSERT(ModelTexture, 80, "Model/Model.hlsli");
 
@@ -176,9 +177,9 @@ namespace SeedCore
 
 		Uint morphWeightOffset_ = SC_INVALID;
 
-		Uint modelEntityStructuredBufferPadding0_ = 0;
+		Uint layer_ = 0;
 
-		Uint modelEntityStructuredBufferPadding1_ = 0;
+		Float modelEntityStructuredBufferPadding0_ = 0.0f;
 	};
 	SC_STATIC_ASSERT(ModelUnitStructuredBuffer, 160, "Model/Model.hlsli");
 
@@ -308,9 +309,9 @@ namespace SeedCore
 
 		Uint surfaceBufferIndex_ = SC_INVALID;
 		Uint modelRaytracingStructuredBufferPadding0_ = 0;
-		Vector2 texcoordMin_ = { 0.0f, 0.0f };
+		Vector2 texcoordMin_ = Vector2::Zero;
 
-		Vector2 texcoordExtent_ = { 0.0f, 0.0f };
+		Vector2 texcoordExtent_ = Vector2::Zero;
 		Uint modelRaytracingStructuredBufferPadding1_ = 0;
 		Uint modelRaytracingStructuredBufferPadding2_ = 0;
 	};
