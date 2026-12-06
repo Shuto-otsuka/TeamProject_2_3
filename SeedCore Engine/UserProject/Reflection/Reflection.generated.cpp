@@ -8,6 +8,7 @@
 #include <UserProject/Script/BombExplosionController.h>
 #include <UserProject/Script/BulletController.h>
 #include <UserProject/Script/BulletNaviController.h>
+#include <UserProject/Script/Button.h>
 #include <UserProject/Script/CameraController.h>
 #include <UserProject/Script/ChanceToUtanByRandom.h>
 #include <UserProject/Script/ChargeGaugeController.h>
@@ -40,6 +41,7 @@ extern "C" int _force_reflection_BombController = 0;
 extern "C" int _force_reflection_BombExplosionController = 0;
 extern "C" int _force_reflection_BulletController = 0;
 extern "C" int _force_reflection_BulletNaviController = 0;
+extern "C" int _force_reflection_Button = 0;
 extern "C" int _force_reflection_CameraController = 0;
 extern "C" int _force_reflection_ChanceToUtanByRandom = 0;
 extern "C" int _force_reflection_ChargeGaugeController = 0;
@@ -209,6 +211,21 @@ namespace SeedCore
 			}
 		};
 		static Register_BulletNaviController global_BulletNaviController_register;
+
+		// ---- UserProject/Script/Button.h ----
+		struct Register_Button
+		{
+			Register_Button()
+			{
+				ReflectionRegistry::Register(String("Button"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
+					Button& obj = *static_cast<Button*>(ptr);
+					outInfo.push_back({ String("ボタン判定の大きさの倍率"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.buttonScale) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("クリック時アニメーションするか"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.clickAnim) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Bool });
+					outInfo.push_back({ String("押されているときの大きさの倍率"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.pushButtonScale) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+				});
+			}
+		};
+		static Register_Button global_Button_register;
 
 		// ---- UserProject/Script/CameraController.h ----
 		struct Register_CameraController

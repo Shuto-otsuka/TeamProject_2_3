@@ -103,6 +103,7 @@ private:
 	void UpdateLand();
 	void FinishGun(float gunFinishTime);
 	void UpdateClearTimer(float elapsedTime);
+	void UpdateInputPause();
 
 	bool OnGroundOrCoyote();
 
@@ -131,6 +132,7 @@ private:
 	bool isGunFinishWait = false;
 	bool isGoal = false;
 	bool isNoScaffoldArea = false;
+	bool isPause = false;
 
 	float defaultGravity = 0.0f;
 	float jumpInputBufferTimer = 0.0f;
@@ -169,6 +171,16 @@ private:
 	SeedCore::Actor crossHair;
 	SeedCore::Actor chargeEffectActor;
 	SeedCore::Actor shotEffectActor;
+	SeedCore::Actor bgmActor;
+	SeedCore::Actor pauseUIActor;
+	SeedCore::Actor continueButtonActor;
+	SeedCore::Actor retryButtonActor;
+	SeedCore::Actor backTitleButtonActor;
+	SeedCore::Actor pauseSelectActor;
+	SeedCore::Actor clickAudioActor;
+	SeedCore::Actor openAudioActor;
+	SeedCore::Actor closeAudioActor;
+	SeedCore::Actor hoverAudioActor;
 	SeedCore::Position* position = nullptr;
 	SeedCore::Rotation* rotation = nullptr;
 	SeedCore::Rotation* firstPersonCameraBrainRotate;

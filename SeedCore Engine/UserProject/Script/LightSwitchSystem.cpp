@@ -3,6 +3,7 @@
 
 #include <SeedCore/ScPhysics.h>
 #include <SeedCore/ScScene.h>
+#include <SeedCore/ScPrefab.h>
 
 using namespace SeedCore;
 
@@ -56,6 +57,10 @@ void LightSwitchSystem::OnTick(float elapsedTime)
 				//アナウンス
 				AnnounceController* announceController = announceActor_.GetComponent<AnnounceController>();
 				announceController->StartAnnounce(AnnounceController::Type::SWITCH_ON);
+				//エフェクト
+				SeedCore::Actor effectActor = SeedCore::Prefab::Spawn("SwitchEffect.prefab");
+				SeedCore::Position* effectPosition = effectActor.GetComponent<SeedCore::Position>();
+				SeedCore::Transform::Vector(*effectPosition, position);
 			}
 			    
 			break;

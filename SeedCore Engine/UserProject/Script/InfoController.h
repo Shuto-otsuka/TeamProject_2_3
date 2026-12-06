@@ -50,5 +50,6 @@ private:
 	SeedCore::Actor backActor;
 	SeedCore::Actor onCursorAudioActor;
 	SeedCore::Actor clickAudioActor;
+	SeedCore::Actor bgmActor;
 };
 REGISTER_COMPONENT(InfoController);
