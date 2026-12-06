@@ -121,7 +121,16 @@ void BombController::OnTick(float elapsedTime)
         SeedCore::Uint32 layerMask = ~(1 << 1) & ~(1 << 4);//プレイヤーとエリアを除くレイヤーマスク
         if (GetActor().GetService<SeedCore::Physics>()->Raycast(start, direction, length, hit, layerMask))
         {
-            isBlocked = true;
+            SeedCore::Actor hitActor = GetWorld().GetActor(hit.entityID_);
+            blockActorName = hitActor.GetComponent<SeedCore::Name>()->name_;
+            if (hitActor == GetActor())
+            {
+                isBlocked = false;
+            }
+            else
+            {
+                isBlocked = true;
+            }
         }
         else
         {
@@ -298,6 +307,11 @@ void BombController::OnEditorTick(float elapsedTime)
 
     //爆発範囲のデバッグ描画
     GetActor().GetService<SeedCore::DebugDraw>()->Sphere(GetActor().WorldMatrix().Translation(), explosionRadius, SeedCore::Color(1.0f, 0.0f, 0.0f, 0.5f));
+}
+
+void BombController::OnInspectorGUI()
+{
+    
 }
 
 void BombController::UpdateMoveTarget()

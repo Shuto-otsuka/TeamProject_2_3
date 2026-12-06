@@ -39,12 +39,14 @@ private:
 
 	float resultTimer_ = 0.0f;
 	float textSizeXRate = 0.33f;
+	float resultScrollSpeed = 200.0f;
 
 	SeedCore::Actor resultActor_;
 	SeedCore::Actor toNextSceneActor_;
 	SeedCore::Actor toTitleSceneActor_;
 	SeedCore::Actor toRetrySceneActor_;
 	SeedCore::Actor player_;
+	SeedCore::Actor resultScrollActor_;
 
 	SeedCore::AudioSource* clearAudio;
 	SeedCore::AudioSource* onCursorAudio;

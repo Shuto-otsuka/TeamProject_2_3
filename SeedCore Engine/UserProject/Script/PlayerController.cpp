@@ -886,6 +886,7 @@ void PlayerController::UpdateInputPause()
         SeedCore::AudioSource* hoverAudio = hoverAudioActor.GetComponent<SeedCore::AudioSource>();
         SeedCore::AudioSource* openAudio = openAudioActor.GetComponent<SeedCore::AudioSource>();
         SeedCore::AudioSource* closeAudio = closeAudioActor.GetComponent<SeedCore::AudioSource>();
+        SeedCore::Image* selectImage = pauseSelectActor.GetComponent<SeedCore::Image>();
 
         if (continueButton->IsBecomeOnCursor())
         {
@@ -943,6 +944,10 @@ void PlayerController::UpdateInputPause()
             SeedCore::Scene::Change("Title.scene", "Loading.scene", 0.6f, 0.6f);
             return;
         }
+
+        pauseSelectFadeRadian += SeedCore::Pi<SeedCore::Float>().Two * GetWorld().GetService<SeedCore::GameTimer>()->Frame().unscaled_ / pauseSelectFadeTime;
+        float rate = sinf(pauseSelectFadeRadian) * 0.5f + 0.5f;
+        selectImage->color_.a = SeedCore::Lerp(0.3f,1.0f,rate);
     }
     else
     {

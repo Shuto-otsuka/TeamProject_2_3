@@ -31,6 +31,7 @@ public:
 	bool IsGoal() const { return isGoal; }
 	bool IsGravityArea() const { return isGravityArea; }
 	bool IsNoScaffoldArea() const { return isNoScaffoldArea; }
+	bool IsCharge() const { return shotReady; }
 	const SeedCore::Vector3& GetBulletPosition() const { return bulletPosition; }
 	const SeedCore::Vector3& GetBulletTargetPosition() const { return bulletTargetPosition; }
 	void Reset();
@@ -146,6 +147,8 @@ private:
 	float gunFinishTime = 0.0f;
 	float gunFinishTimer = 0.0f;
 	float clearTimer = 0.0f;
+	float pauseSelectFadeRadian = 0.0f;
+	float pauseSelectFadeTime = 2.0f;
 
 	int costGauge = 0;
 	int costGaugeAdd = 0;
