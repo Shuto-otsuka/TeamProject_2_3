@@ -205,36 +205,37 @@ void TitleControlSystem::OnTick(float elapsedTime)
 	{
 	case PlayerPhase::Intro:
 	{
-		if (!animator || !controller)
-		{
-			break;
-		}
+		//if (!animator || !controller)
+		//{
+		//	break;
+		//}
+		//
+		//// titleのアニメーションに合わせて動かす、エンジン側は秒なので30fpsでフレームに直してる
+		//float frame = animator->CurrentTime() * 30.0f;
+		//
+		//// ひょっこり(0~17)で横から滑り込んで、はける(67~102)でちょっと戻る
+		//Vector3 front = -controller->ForwardDirection();
+		//Vector3 right = Vector3(front.z, 0.0f, -front.x);
+		//if (frame < 17.0f)
+		//{
+		//	controller->MoveDirection(-right * 0.5f);
+		//}
+		//else if (frame >= 67.0f && frame < 102.0f)
+		//{
+		//	controller->MoveDirection(right * 0.15f);
+		//}
+		//else
+		//{
+		//	controller->MoveDirection(Vector3::Zero);
+		//}
+		//
+		//// 102フレームからジャンプで戻る
+		//if (frame >= 102.0f)
+		//{
+		//	playerPhase_ = PlayerPhase::Jump;
+		//}
 
-		// titleのアニメーションに合わせて動かす、エンジン側は秒なので30fpsでフレームに直してる
 		float frame = animator->CurrentTime() * 30.0f;
-
-		// ひょっこり(0~17)で横から滑り込んで、はける(67~102)でちょっと戻る
-		Vector3 front = -controller->ForwardDirection();
-		Vector3 right = Vector3(front.z, 0.0f, -front.x);
-		if (frame < 17.0f)
-		{
-			controller->MoveDirection(-right * 0.5f);
-		}
-		else if (frame >= 67.0f && frame < 102.0f)
-		{
-			controller->MoveDirection(right * 0.15f);
-		}
-		else
-		{
-			controller->MoveDirection(Vector3::Zero);
-		}
-
-		// 102フレームからジャンプで戻る
-		if (frame >= 102.0f)
-		{
-			playerPhase_ = PlayerPhase::Jump;
-		}
-
 		switch (titleStartAudioState_)
 		{
 		case 0:
@@ -436,42 +437,77 @@ void TitleControlSystem::OnTick(float elapsedTime)
 
 void TitleControlSystem::OnFixedTick(float elapsedTime)
 {
-	if (playerPhase_ != PlayerPhase::Intro)
-	{
-		return;
-	}
-
 	World& world = GetWorld();
 	Actor player = world.GetActor("Player");
-	CharacterController* controller = player.GetComponent<CharacterController>();
-
+	CharacterController* controller = player ? player.GetComponent<CharacterController>() : nullptr;
 	if (!controller)
 	{
 		return;
 	}
 
-	introTimer_ += elapsedTime;
-	float frame = introTimer_ * 30.0f;
+	switch (playerPhase_)
+	{
+	case PlayerPhase::Intro:
+	{
+		introTimer_ += elapsedTime;
+		float frame = introTimer_ * 30.0f;
 
-	// ひょっこり(0~17)で横から滑り込んで、はける(67~102)でちょっと戻る
-	Vector3 front = -controller->ForwardDirection();
-	Vector3 right = Vector3(front.z, 0.0f, -front.x);
-	if (frame < 17.0f)
-	{
-		controller->MoveDirection(-right * 0.5f);
-	}
-	else if (frame >= 67.0f && frame < 102.0f)
-	{
-		controller->MoveDirection(right * 0.15f);
-	}
-	else
-	{
-		controller->MoveDirection(Vector3::Zero);
-	}
+		// ひょっこり(0~17)で横から滑り込んで、はける(67~102)でちょっと戻る
+		Vector3 front = -controller->ForwardDirection();
+		Vector3 right = Vector3(front.z, 0.0f, -front.x);
+		if (frame < 17.0f)
+		{
+			controller->MoveDirection(-right * 0.5f);
+		}
+		else if (frame >= 67.0f && frame < 102.0f)
+		{
+			controller->MoveDirection(right * 0.15f);
+		}
+		else
+		{
+			controller->MoveDirection(Vector3::Zero);
+		}
 
-	if (frame >= 102.0f)
+		if (frame < 102.0f)
+		{
+			break;
+		}
+
+		// 102フレームになったステップでそのまま跳ぶ
+		Vector3 direction = front - right;
+		direction = Vector3::Transform(direction, Quaternion::CreateFromAxisAngle(Vector3::Up, ToRadians(-10.0f)));
+		controller->MoveDirection(direction);
+
+		float gravity = -player.GetService<Physics>()->Gravity().y * controller->gravityScale_;
+		float jumpPower = controller->jumpPower_;
+		controller->jumpPower_ = gravity * (121.0f - 102.0f) / 30.0f;
+		controller->Jump();
+		controller->jumpPower_ = jumpPower;
+
+		controller->ForwardDirection(Vector3::Backward);
+		playerPhase_ = PlayerPhase::Takeoff;
+		break;
+	}
+	case PlayerPhase::Takeoff:
 	{
-		playerPhase_ = PlayerPhase::Jump;
+		// Jumpしたステップはまだ地面判定が残ってるので、一回離れるのを待つ
+		if (!controller->OnGround())
+		{
+			playerPhase_ = PlayerPhase::Land;
+		}
+		break;
+	}
+	case PlayerPhase::Land:
+	{
+		// 着地したステップで止める、演出はOnTickのLandでやる
+		if (controller->OnGround())
+		{
+			controller->MoveDirection(Vector3::Zero);
+		}
+		break;
+	}
+	default:
+		break;
 	}
 }
 
