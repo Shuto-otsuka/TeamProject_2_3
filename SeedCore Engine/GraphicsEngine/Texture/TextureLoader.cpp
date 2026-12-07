@@ -26,13 +26,14 @@ namespace SeedCore
 		texture->filePath_ = filePath;
 
 		TextureCreator::CreateTexturePath(context_.GetDevice(), context_.GetCopyQueue(), context_.GetLoadTransferLane(thread), heap_.Heap(), filePath, texture->resource_, texture->textureIndex_);
-
-		if (texture->resource_)
+		if (!texture->resource_)
 		{
-			D3D12_RESOURCE_DESC desc = texture->resource_->GetDesc();
-			texture->sizeBytes_ = context_.GetDevice()->GetResourceAllocationInfo(0, 1, &desc).SizeInBytes;
+			Clear(handle);
+			return Handle<Texture>::null();
 		}
 
+		D3D12_RESOURCE_DESC desc = texture->resource_->GetDesc();
+		texture->sizeBytes_ = context_.GetDevice()->GetResourceAllocationInfo(0, 1, &desc).SizeInBytes;
 		return handle;
 	}
 

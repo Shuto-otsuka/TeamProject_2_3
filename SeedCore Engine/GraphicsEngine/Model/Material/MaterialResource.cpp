@@ -62,6 +62,7 @@ namespace SeedCore
 				{
 					continue;
 				}
+				texture.Pin();
 				textureResource_.Adopt(textureAssetID, loaders_.textureLoader_->Adopt(std::move(texture)));
 			}
 
