@@ -915,7 +915,7 @@ void PlayerController::UpdateInputPause()
             SeedCore::Transform::Vector(*selectPosition,targetPosition);
         }
 
-        if (continueButton->IsClick())
+        if (continueButton->IsClick() || SeedCore::Input::KeyState(SeedCore::Input::Key::Escape,SeedCore::Input::OnPressed))
         {
             isPause = false;
             GetWorld().GetService<SeedCore::GameTimer>()->TimeScale(1.0f);
