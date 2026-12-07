@@ -47,6 +47,7 @@ private:
 	SeedCore::Actor toRetrySceneActor_;
 	SeedCore::Actor player_;
 	SeedCore::Actor resultScrollActor_;
+	SeedCore::Actor crossHairActor_;
 
 	SeedCore::AudioSource* clearAudio;
 	SeedCore::AudioSource* onCursorAudio;

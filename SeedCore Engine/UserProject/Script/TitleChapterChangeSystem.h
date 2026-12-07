@@ -9,6 +9,8 @@ public:
 	void OnStart();
 	void OnTick(float elapsedTime);
 
+	int GetChapterNum() const { return chapterNum; }
+
 	SC_REFLECTION_FIELD_EX("最大チャプター数")
 		int maxChapterNum;
 	SC_REFLECTION_FIELD_EX("チャプタースクロール速度")

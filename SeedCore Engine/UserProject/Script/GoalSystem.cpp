@@ -44,6 +44,7 @@ void GoalSystem::OnStart()
 	toTitleSceneActor_ = world.GetActor("TitleButtonUI");
 	toRetrySceneActor_ = world.GetActor("RetryButtonUI");
 	resultScrollActor_ = world.GetActor("ResultMainScrollUI");
+	crossHairActor_ = world.GetActor("CrossHair");
 
 	SeedCore::Actor clearAudioActor = GetWorld().GetActor("AudioClear");
 	if (clearAudioActor)clearAudio = clearAudioActor.GetComponent<SeedCore::AudioSource>();
@@ -96,6 +97,7 @@ void GoalSystem::OnTick(float elapsedTime)
 					goalEffectPosition->y_ = position.y;
 					goalEffectPosition->z_ = position.z;
 				}
+				crossHairActor_.Active(false);
 				break;
 			}
 		}
