@@ -64,7 +64,10 @@ void StageSelectButtonController::OnTick(float elapsedTime)
     }
 
     //色とサイズをターゲットに向けてLerp
+    float alpha = myImage->color_.a;
     myImage->color_ = SeedCore::Color::Lerp(myImage->color_, targetColor, colorChangeSpeed * elapsedTime);
+    // さかちゃんへ追加したよん: アルファを守る
+    myImage->color_.a = alpha;
     scale->x_ = SeedCore::Lerp(scale->x_, targetSize, sizeChangeSpeed * elapsedTime);
     scale->y_ = SeedCore::Lerp(scale->y_, targetSize, sizeChangeSpeed * elapsedTime);
     

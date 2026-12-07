@@ -5,6 +5,7 @@
 
 void TitleChapterChangeSystem::OnStart()
 {
+    buttonsY_ = GetActor().WorldMatrix().Translation().y;
     rightButtonActor = GetWorld().GetActor("Right");
     leftButtonActor = GetWorld().GetActor("Left");
 
@@ -83,7 +84,8 @@ void TitleChapterChangeSystem::OnTick(float elapsedTime)
     }
 
     //表示チャプターの位置にLerp
-    SeedCore::Vector2 buttonsTargetPosition = SeedCore::Vector2(-1920.0f * chapterNum, 0.0f);
+    //SeedCore::Vector2 buttonsTargetPosition = SeedCore::Vector2(-1920.0f * chapterNum, 0.0f);
+    SeedCore::Vector2 buttonsTargetPosition = SeedCore::Vector2(-1920.0f * chapterNum, buttonsY_);
     SeedCore::Vector2 buttonsNowPosition = GetActor().WorldMatrix().Translation().xy;
     SeedCore::Vector2 buttonsPos = SeedCore::Vector2::Lerp(buttonsNowPosition, buttonsTargetPosition, chapterScrollSpeed * elapsedTime);
     SeedCore::Position* buttonsPosition = GetActor().GetComponent<SeedCore::Position>();

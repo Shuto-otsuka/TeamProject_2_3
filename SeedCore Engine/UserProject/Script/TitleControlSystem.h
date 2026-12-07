@@ -7,10 +7,7 @@ class TitleControlSystem :public SeedCore::SeedScript
 public:
 	enum class PlayerPhase
 	{
-		Tilt,
-		Hold,
-		Return,
-		Wait,
+		Intro,
 		Jump,
 		Takeoff,
 		Land,
@@ -29,10 +26,13 @@ public:
 
 	SeedCore::Coroutine Reveal();
 
-private:
-	PlayerPhase playerPhase_ = PlayerPhase::Tilt;
+	SeedCore::Coroutine Retreat();
 
-	float playerDegree_ = 0.0f;
+private:
+	void Fade(SeedCore::Actor actor, float alpha);
+
+private:
+	PlayerPhase playerPhase_ = PlayerPhase::Intro;
 
 	float phaseTimer_ = 0.0f;
 
@@ -41,7 +41,12 @@ private:
 	float startExitY_ = 0.0f;
 
 	inline static bool introPlayed_ = false;
+	//bool introPlayed_ = false; // Debug用
 
 	inline static SeedCore::Vector3 landPosition_ = SeedCore::Vector3::Zero;
+
+	float fade_ = 0.0f;
+
+	float fadeTarget_ = 0.0f;
 };
 REGISTER_COMPONENT(TitleControlSystem);

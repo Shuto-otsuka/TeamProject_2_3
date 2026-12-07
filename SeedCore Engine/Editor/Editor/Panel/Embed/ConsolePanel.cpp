@@ -1,6 +1,8 @@
 #include <Editor/Editor/Panel/Embed/ConsolePanel.h>
+#include <Editor/Editor/Context/EditorContext.h>
 #include <Editor/Editor/ImGui/ImGuiTexture.h>
 #include <FoundationEngine/Log/LogSystem.h>
+#include <FoundationEngine/Time/GameTimer.h>
 
 namespace SeedCore
 {
