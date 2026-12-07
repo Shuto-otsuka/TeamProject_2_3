@@ -113,6 +113,7 @@
 #pragma comment(linker, "/include:_force_reflection_SpringJoint")
 #pragma comment(linker, "/include:_force_reflection_Rigidbody")
 #pragma comment(linker, "/include:_force_reflection_Softbody")
+#pragma comment(linker, "/include:_force_reflection_TitleChapterChangeSystem")
 // [REFLECTION_AUTO_END]
 
 namespace SeedCore

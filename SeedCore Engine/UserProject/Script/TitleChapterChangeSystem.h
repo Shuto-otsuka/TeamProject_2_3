@@ -31,5 +31,7 @@ private:
 
 	float leftButtonTargetSize = minButtonSize;
 	float rightButtonTargetSize = minButtonSize;
+
+	float buttonsY_ = 0.0f;
 };
 REGISTER_COMPONENT(TitleChapterChangeSystem);

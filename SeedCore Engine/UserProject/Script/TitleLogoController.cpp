@@ -9,6 +9,13 @@ void TitleLogoController::OnStart()
 
 void TitleLogoController::OnTick(float elapsedTime)
 {
+    // 落ちたので念のため
+    position = GetActor().GetComponent<SeedCore::Position>();
+    if (!position)
+    {
+        return;
+    }
+
     //上下にsin波で移動
     rad += (elapsedTime * SeedCore::Pi<SeedCore::Float>::Two) / moveTime;
     float rate = sinf(rad);
