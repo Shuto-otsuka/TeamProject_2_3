@@ -28,6 +28,9 @@
     <Filter Include="Editor\Panel\Embed">
       <UniqueIdentifier>{82c1c051-428f-426b-9eaf-f1e20ebe4bdc}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Editor\Build\Exe">
+      <UniqueIdentifier>{7d4148ce-4e2d-4be3-b89b-779f2af40f1c}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Editor\ImGui\ImGuiRenderer.cpp">
@@ -49,9 +52,6 @@
       <Filter>Editor\ImGui</Filter>
     </ClCompile>
     <ClCompile Include="Prelude.cpp" />
-    <ClCompile Include="Editor\Build\RuntimeBuilder.cpp">
-      <Filter>Editor\Build</Filter>
-    </ClCompile>
     <ClCompile Include="Editor\Build\HotReload.cpp">
       <Filter>Editor\Build</Filter>
     </ClCompile>
@@ -181,6 +181,24 @@
     <ClCompile Include="Editor\Panel\Window\BenchmarkPanel.cpp">
       <Filter>Editor\Panel\Window</Filter>
     </ClCompile>
+    <ClCompile Include="Editor\Build\Exe\ExeCompiler.cpp">
+      <Filter>Editor\Build\Exe</Filter>
+    </ClCompile>
+    <ClCompile Include="Editor\Build\Exe\ExeProgress.cpp">
+      <Filter>Editor\Build\Exe</Filter>
+    </ClCompile>
+    <ClCompile Include="Editor\Build\Exe\ExePackager.cpp">
+      <Filter>Editor\Build\Exe</Filter>
+    </ClCompile>
+    <ClCompile Include="Editor\Build\Exe\ExeBuilder.cpp">
+      <Filter>Editor\Build\Exe</Filter>
+    </ClCompile>
+    <ClCompile Include="Editor\Build\BuildProcess.cpp">
+      <Filter>Editor\Build</Filter>
+    </ClCompile>
+    <ClCompile Include="Editor\Build\Exe\ExeBaker.cpp">
+      <Filter>Editor\Build\Exe</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Editor\ImGui\ImGuiCommon.h">
@@ -200,9 +218,6 @@
     </ClInclude>
     <ClInclude Include="Editor\ImGui\ImGuiTexture.h">
       <Filter>Editor\ImGui</Filter>
-    </ClInclude>
-    <ClInclude Include="Editor\Build\RuntimeBuilder.h">
-      <Filter>Editor\Build</Filter>
     </ClInclude>
     <ClInclude Include="Editor\Build\HotReload.h">
       <Filter>Editor\Build</Filter>
@@ -365,6 +380,24 @@
     </ClInclude>
     <ClInclude Include="Editor\Panel\Window\BenchmarkPanel.h">
       <Filter>Editor\Panel\Window</Filter>
+    </ClInclude>
+    <ClInclude Include="Editor\Build\Exe\ExeCompiler.h">
+      <Filter>Editor\Build\Exe</Filter>
+    </ClInclude>
+    <ClInclude Include="Editor\Build\Exe\ExePackager.h">
+      <Filter>Editor\Build\Exe</Filter>
+    </ClInclude>
+    <ClInclude Include="Editor\Build\Exe\ExeProgress.h">
+      <Filter>Editor\Build\Exe</Filter>
+    </ClInclude>
+    <ClInclude Include="Editor\Build\Exe\ExeBuilder.h">
+      <Filter>Editor\Build\Exe</Filter>
+    </ClInclude>
+    <ClInclude Include="Editor\Build\BuildProcess.h">
+      <Filter>Editor\Build</Filter>
+    </ClInclude>
+    <ClInclude Include="Editor\Build\Exe\ExeBaker.h">
+      <Filter>Editor\Build\Exe</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

@@ -240,8 +240,13 @@ xcopy /E /I /Y /D "$(SolutionDir)..\Platform\DotNET\Runtime" "$(OutDir)..\DotNET
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Editor\Build\AtomCraft.cpp" />
+    <ClCompile Include="Editor\Build\BuildProcess.cpp" />
+    <ClCompile Include="Editor\Build\Exe\ExeBaker.cpp" />
+    <ClCompile Include="Editor\Build\Exe\ExeBuilder.cpp" />
+    <ClCompile Include="Editor\Build\Exe\ExeCompiler.cpp" />
+    <ClCompile Include="Editor\Build\Exe\ExePackager.cpp" />
+    <ClCompile Include="Editor\Build\Exe\ExeProgress.cpp" />
     <ClCompile Include="Editor\Build\HotReload.cpp" />
-    <ClCompile Include="Editor\Build\RuntimeBuilder.cpp" />
     <ClCompile Include="Editor\Build\VisualStudioAutomation.cpp" />
     <ClCompile Include="Editor\Context\SelectionContext.cpp" />
     <ClCompile Include="Editor\Interaction\ActorEditing.cpp" />
@@ -318,8 +323,13 @@ xcopy /E /I /Y /D "$(SolutionDir)..\Platform\DotNET\Runtime" "$(OutDir)..\DotNET
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Editor\Build\AtomCraft.h" />
+    <ClInclude Include="Editor\Build\BuildProcess.h" />
+    <ClInclude Include="Editor\Build\Exe\ExeBaker.h" />
+    <ClInclude Include="Editor\Build\Exe\ExeBuilder.h" />
+    <ClInclude Include="Editor\Build\Exe\ExeCompiler.h" />
+    <ClInclude Include="Editor\Build\Exe\ExePackager.h" />
+    <ClInclude Include="Editor\Build\Exe\ExeProgress.h" />
     <ClInclude Include="Editor\Build\HotReload.h" />
-    <ClInclude Include="Editor\Build\RuntimeBuilder.h" />
     <ClInclude Include="Editor\Build\VisualStudioAutomation.h" />
     <ClInclude Include="Editor\Context\ApplicationContext.h" />
     <ClInclude Include="Editor\Context\ConfigContext.h" />

@@ -147,6 +147,9 @@ def collect(path, context):
             elif integer_match:
                 text = integer_match.group(1)
                 asset_id = (int(text, 16) if text[:2].lower() == "0x" else int(text, 10)) & 0xFFFFFFFF
+                if asset_id in context.cache_ids_:
+                    print(f"元ファイルを ID で指しています。キャッシュの ID に変えてください ({rel_source_path}:{line_number})")
+                    return None
                 if asset_id in context.guid_to_path:
                     referenced_ids.add(asset_id)
                 elif warn:
@@ -165,6 +168,9 @@ def collect(path, context):
 
             resolved = set()
             for name in names:
+                if os.path.splitext(name)[1].lower() in context.cache_extensions_:
+                    print(f"元ファイル {name} を指しています。キャッシュの名前に変えてください ({rel_source_path}:{line_number})")
+                    return None
                 resolved |= context.resolve(name)
 
             if resolved:

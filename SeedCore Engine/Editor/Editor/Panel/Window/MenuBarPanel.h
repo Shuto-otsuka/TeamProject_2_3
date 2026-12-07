@@ -1,7 +1,7 @@
 #pragma once
 #include <GraphicsEngine/RenderGraph/RenderView.h>
 #include <Editor/Editor/Panel/Embed/GraphicsMenuPanel.h>
-#include <Editor/Editor/Build/RuntimeBuilder.h>
+#include <Editor/Editor/Build/Exe/ExeBuilder.h>
 
 namespace SeedCore
 {
@@ -26,7 +26,7 @@ namespace SeedCore
 			Exit,
 		};
 
-		void BuildRuntime();
+		void BuildExe();
 
 		void RequestSceneSwitch(PendingSceneOp op, const std::filesystem::path& path, Uint32 assetID);
 
@@ -47,7 +47,7 @@ namespace SeedCore
 
 		GraphicsMenuPanel graphicsMenuPanel_;
 
-		RuntimeBuilder runtimeBuilder_;
+		ExeBuilder exeBuilder_;
 
 		PendingSceneOp pendingSceneOp_ = PendingSceneOp::None;
 		std::filesystem::path pendingScenePath_;
