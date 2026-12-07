@@ -17,5 +17,7 @@ def seed(context):
 
 
 def collect(path, context):
-    referenced_ids = SceneCollect.walk(path, context) if os.path.splitext(path)[1].lower() in EXTENSIONS else set()
-    return context.asset(path), referenced_ids
+    if os.path.splitext(path)[1].lower() not in EXTENSIONS:
+        return context.asset(path), set()
+    data, referenced_ids = SceneCollect.walk(path, context)
+    return SceneCollect.stage(path, data, context), referenced_ids

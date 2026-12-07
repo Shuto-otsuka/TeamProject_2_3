@@ -36,6 +36,15 @@ from Packager.Collect import NavmeshCollect
 # .meta ファイルを持たない拡張子（ResourceCache::noMetaExtensions_ と同じ）。
 NO_META_EXTENSIONS = {".h", ".cpp", ".cs", ".hlsli", ".hlsl", ".efkmodel", ".efkmat", ".efkcurve", ".scg"}
 
+CACHE_EXTENSIONS = {
+    ".png": ".texture", ".jpg": ".texture", ".jpeg": ".texture", ".dds": ".texture",
+    ".fbx": ".crister", ".gltf": ".crister", ".glb": ".crister",
+    ".efk": ".effekseer", ".efkefc": ".effekseer",
+    ".mp3": ".audio", ".wav": ".audio", ".acb": ".audio",
+    ".mp4": ".movie",
+    ".hdr": ".skymap",
+}
+
 COLLECTS = [
     IconCollect,
     PluginCollect,
@@ -379,6 +388,13 @@ class PackageContext:
         self.filename_to_guids = {}
         for rel_path, guid in self.relpath_to_guid.items():
             self.filename_to_guids.setdefault(os.path.basename(rel_path), set()).add(guid)
+        self.cache_extensions_ = CACHE_EXTENSIONS
+        self.cache_ids_ = {}
+        for rel_path, guid in self.relpath_to_guid.items():
+            stem, ext = os.path.splitext(rel_path)
+            cache_ext = CACHE_EXTENSIONS.get(ext.lower())
+            if cache_ext and stem + cache_ext in self.relpath_to_guid:
+                self.cache_ids_[guid] = self.relpath_to_guid[stem + cache_ext]
         self.payload_map = Payload.collect_payload_field_names(project_root)
         self.store = {}
 
@@ -423,6 +439,9 @@ class PackageContext:
         if exact:
             return {exact}
         return set(self.filename_to_guids.get(os.path.basename(name), ()))
+
+    def cache(self, asset_id):
+        return self.cache_ids_.get(asset_id, asset_id)
 
     def place(self, path):
         return os.path.relpath(path, self.project_root), path
@@ -504,9 +523,12 @@ def main():
                 jobs = []
                 for asset_id in ids - traced:
                     traced.add(asset_id)
-                    path = context.guid_to_path.get(asset_id)
+                    path = context.guid_to_path.get(context.cache(asset_id))
                     if not path or normalize(path) in visited:
                         continue
+                    if os.path.splitext(path)[1].lower() in CACHE_EXTENSIONS:
+                        print(f"キャッシュがありません: {os.path.relpath(path, project_root)}")
+                        return False
                     visited.add(normalize(path))
                     module = modules_by_extension.get(os.path.splitext(path)[1].lower())
                     if module is None:

@@ -68,7 +68,6 @@
 #include <PhysicsEngine/Joint/SpringJoint.h>
 #include <PhysicsEngine/Rigidbody/Rigidbody.h>
 #include <PhysicsEngine/Softbody/Softbody.h>
-#include <Runtime/enc_temp_folder/3a25e0a4d6d6c6a8c7539d395ac581/TitleChapterChangeSystem.h>
 
 extern "C" int _force_reflection_AudioListener = 0;
 extern "C" int _force_reflection_AudioSource = 0;
@@ -182,7 +181,6 @@ extern "C" int _force_reflection_SliderJoint = 0;
 extern "C" int _force_reflection_SpringJoint = 0;
 extern "C" int _force_reflection_Rigidbody = 0;
 extern "C" int _force_reflection_Softbody = 0;
-extern "C" int _force_reflection_TitleChapterChangeSystem = 0;
 
 namespace SeedCore
 {
@@ -6142,23 +6140,6 @@ namespace SeedCore
 			}
 		};
 		static Register_Softbody global_Softbody_register;
-
-		// ---- Runtime/enc_temp_folder/3a25e0a4d6d6c6a8c7539d395ac581/TitleChapterChangeSystem.h ----
-		struct Register_TitleChapterChangeSystem
-		{
-			Register_TitleChapterChangeSystem()
-			{
-				ReflectionRegistry::Register(String("TitleChapterChangeSystem"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
-					TitleChapterChangeSystem& obj = *static_cast<TitleChapterChangeSystem*>(ptr);
-					outInfo.push_back({ String("最大チャプター数"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.maxChapterNum) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Int });
-					outInfo.push_back({ String("チャプタースクロール速度"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.chapterScrollSpeed) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
-					outInfo.push_back({ String("左右ボタン最大サイズ"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.maxButtonSize) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
-					outInfo.push_back({ String("左右ボタン最小サイズ"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.minButtonSize) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
-					outInfo.push_back({ String("左右ボタンサイズ変更速度"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.sizeChangeSpeed) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
-				});
-			}
-		};
-		static Register_TitleChapterChangeSystem global_TitleChapterChangeSystem_register;
 
 		struct RegisterEnum_AmbientOcclusionTechnique
 		{

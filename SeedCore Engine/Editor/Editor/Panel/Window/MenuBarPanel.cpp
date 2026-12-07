@@ -106,9 +106,9 @@ namespace SeedCore
 			if (ImGui::BeginMenu("ファイル"))
 			{
 				ImGui::BeginDisabled(isPlaying);
-				if (ImGui::MenuItem("Runtimeビルドでexeを出力"))
+				if (ImGui::MenuItem("Runtimeでexeを出力"))
 				{
-					BuildRuntime();
+					BuildExe();
 				}
 				ImGui::Separator();
 				if (ImGui::MenuItem("新規", "Ctrl+N"))
@@ -278,27 +278,36 @@ namespace SeedCore
 			ImGui::EndPopup();
 		}
 
-		if (runtimeBuilder_.IsBuilding() && !ImGui::IsPopupOpen("Runtimeビルド中"))
+		exeBuilder_.Update(*context_.world_.resource_);
+
+		const ExeProgress& progress = exeBuilder_.Progress();
+		if (progress.Stage() != ExeStage::Idle && !ImGui::IsPopupOpen("exe出力中"))
 		{
-			ImGui::OpenPopup("Runtimeビルド中");
+			ImGui::OpenPopup("exe出力中");
 		}
 
-		if (ImGui::BeginPopupModal("Runtimeビルド中", nullptr, ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoMove))
+		if (ImGui::BeginPopupModal("exe出力中", nullptr, ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoMove))
 		{
-			if (runtimeBuilder_.GetStage() == RuntimeBuildStage::Build)
+			switch (progress.Stage())
 			{
-				ImGui::Text("ビルド中 (1/2)");
+			case ExeStage::Bake:
+				ImGui::Text("キャッシュ生成中 (1/3)");
+				break;
+			case ExeStage::Compile:
+				ImGui::Text("ビルド中 (2/3)");
+				break;
+			case ExeStage::Package:
+				ImGui::Text("パッケージ化中 (3/3)");
+				break;
+			default:
+				break;
 			}
-			else
-			{
-				ImGui::Text("パッケージ化中 (2/2)");
-			}
-			ImGui::ProgressBar(runtimeBuilder_.GetProgress(), ImVec2(300, 0));
+			ImGui::ProgressBar(progress.Progress(), ImVec2(300, 0));
 
-			std::string statusText = runtimeBuilder_.GetStatusText();
+			std::string statusText = progress.Status();
 			ImGui::TextUnformatted(statusText.c_str());
 
-			std::string detailText = runtimeBuilder_.GetDetailText();
+			std::string detailText = progress.Detail();
 			ImVec2 detailPosition = ImGui::GetCursorScreenPos();
 			Float detailHeight = ImGui::GetTextLineHeight();
 			ImGui::Dummy(ImVec2(300, detailHeight));
@@ -306,7 +315,7 @@ namespace SeedCore
 			ImGui::RenderTextEllipsis(ImGui::GetWindowDrawList(), detailPosition, ImVec2(detailPosition.x + 300, detailPosition.y + detailHeight), detailPosition.x + 300, detailText.c_str(), detailText.c_str() + detailText.size(), nullptr);
 			ImGui::PopStyleColor();
 
-			if (!runtimeBuilder_.IsBuilding())
+			if (progress.Stage() == ExeStage::Idle)
 			{
 				ImGui::CloseCurrentPopup();
 			}
@@ -314,69 +323,28 @@ namespace SeedCore
 			ImGui::EndPopup();
 		}
 
-		Bool buildSuccess = false;
-		std::string buildLog;
-		if (runtimeBuilder_.ConsumeResult(buildSuccess, buildLog))
+		ExeBuilder::Result result;
+		if (exeBuilder_.ConsumeResult(result))
 		{
-			if (buildSuccess)
+			if (result.success_)
 			{
-				std::string warning;
-				Size lineBegin = 0;
-				while (lineBegin <= buildLog.size())
-				{
-					Size lineEnd = buildLog.find('\n', lineBegin);
-					if (lineEnd == std::string::npos)
-					{
-						lineEnd = buildLog.size();
-					}
-					std::string_view line(buildLog.data() + lineBegin, lineEnd - lineBegin);
-					lineBegin = lineEnd + 1;
-					if (!line.empty() && line.back() == '\r')
-					{
-						line.remove_suffix(1);
-					}
-
-					if (!warning.empty() && line.starts_with("  "))
-					{
-						warning += "\n";
-						warning += line;
-						continue;
-					}
-
-					if (!warning.empty())
-					{
-						SC_LOG_WARNING("{}", warning);
-						warning.clear();
-					}
-
-					if (line.starts_with("警告:") || line.starts_with("[ERROR]"))
-					{
-						warning = line;
-					}
-				}
-				if (!warning.empty())
+				for (const std::string& warning : result.warnings_)
 				{
 					SC_LOG_WARNING("{}", warning);
 				}
-
-				SC_LOG_NOTICE("Runtimeビルドが完了しました");
+				SC_LOG_NOTICE("exeの出力が完了しました");
 			}
 			else
 			{
-				SC_LOG_WARNING("Runtimeビルドに失敗しました: {}", buildLog);
+				SC_LOG_WARNING("exeの出力に失敗しました: {}", result.log_);
 			}
 		}
 	}
 
-	void MenuBarPanel::BuildRuntime()
+	void MenuBarPanel::BuildExe()
 	{
-		if (runtimeBuilder_.IsBuilding())
-		{
-			return;
-		}
-
-		SC_LOG_NOTICE("Runtimeビルドを開始します");
-		runtimeBuilder_.BuildAsync(FileLocator::EngineRoot());
+		SC_LOG_NOTICE("exeの出力を開始します");
+		exeBuilder_.Build(*context_.world_.resource_);
 	}
 
 	void MenuBarPanel::RequestSceneSwitch(PendingSceneOp op, const std::filesystem::path& path, Uint32 assetID)
