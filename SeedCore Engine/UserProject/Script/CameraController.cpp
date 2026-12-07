@@ -1,6 +1,7 @@
 #include "UserProject/Script/CameraController.h"
 #include"UserProject/Script/PlayerController.h"
 #include <SeedCore/ScInput.h>    
+#include <FoundationEngine/Time/GameTimer.h>
 
 void CameraController::OnStart()
 {
@@ -64,8 +65,8 @@ void CameraController::LookPlayer()
 
 void CameraController::Rotate()
 {
-    //一人称カメラを使っているもしくはゴールしてたら回転処理しない
-    if (playerController->IsFirstPerson() || playerController->IsGoal())return;
+    //一人称カメラを使っているもしくはタイムスケールが0なら回転処理しない
+    if (playerController->IsFirstPerson() || GetWorld().GetService<SeedCore::GameTimer>()->TimeScale() <= 0.0f)return;
 
     //右クリックでカーソル固定、解除切り替え
     if ((SeedCore::Input::MouseState(SeedCore::Input::MouseButton::Right, SeedCore::Input::IsPressed) && !isCursorLock) ||

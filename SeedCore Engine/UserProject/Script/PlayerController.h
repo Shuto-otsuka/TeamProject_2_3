@@ -31,6 +31,7 @@ public:
 	bool IsGoal() const { return isGoal; }
 	bool IsGravityArea() const { return isGravityArea; }
 	bool IsNoScaffoldArea() const { return isNoScaffoldArea; }
+	bool IsCharge() const { return shotReady; }
 	const SeedCore::Vector3& GetBulletPosition() const { return bulletPosition; }
 	const SeedCore::Vector3& GetBulletTargetPosition() const { return bulletTargetPosition; }
 	void Reset();
@@ -103,6 +104,7 @@ private:
 	void UpdateLand();
 	void FinishGun(float gunFinishTime);
 	void UpdateClearTimer(float elapsedTime);
+	void UpdateInputPause();
 
 	bool OnGroundOrCoyote();
 
@@ -131,6 +133,7 @@ private:
 	bool isGunFinishWait = false;
 	bool isGoal = false;
 	bool isNoScaffoldArea = false;
+	bool isPause = false;
 
 	float defaultGravity = 0.0f;
 	float jumpInputBufferTimer = 0.0f;
@@ -144,6 +147,8 @@ private:
 	float gunFinishTime = 0.0f;
 	float gunFinishTimer = 0.0f;
 	float clearTimer = 0.0f;
+	float pauseSelectFadeRadian = 0.0f;
+	float pauseSelectFadeTime = 2.0f;
 
 	int costGauge = 0;
 	int costGaugeAdd = 0;
@@ -169,6 +174,16 @@ private:
 	SeedCore::Actor crossHair;
 	SeedCore::Actor chargeEffectActor;
 	SeedCore::Actor shotEffectActor;
+	SeedCore::Actor bgmActor;
+	SeedCore::Actor pauseUIActor;
+	SeedCore::Actor continueButtonActor;
+	SeedCore::Actor retryButtonActor;
+	SeedCore::Actor backTitleButtonActor;
+	SeedCore::Actor pauseSelectActor;
+	SeedCore::Actor clickAudioActor;
+	SeedCore::Actor openAudioActor;
+	SeedCore::Actor closeAudioActor;
+	SeedCore::Actor hoverAudioActor;
 	SeedCore::Position* position = nullptr;
 	SeedCore::Rotation* rotation = nullptr;
 	SeedCore::Rotation* firstPersonCameraBrainRotate;

@@ -43,6 +43,7 @@ void GoalSystem::OnStart()
 	toNextSceneActor_ = world.GetActor("NextButtonUI");
 	toTitleSceneActor_ = world.GetActor("TitleButtonUI");
 	toRetrySceneActor_ = world.GetActor("RetryButtonUI");
+	resultScrollActor_ = world.GetActor("ResultMainScrollUI");
 
 	SeedCore::Actor clearAudioActor = GetWorld().GetActor("AudioClear");
 	if (clearAudioActor)clearAudio = clearAudioActor.GetComponent<SeedCore::AudioSource>();
@@ -134,6 +135,10 @@ void GoalSystem::OnTick(float elapsedTime)
 				if (clickAudio)clickAudio->Play();
 			}
 		}
+
+		SeedCore::Image* resultScrollImage = resultScrollActor_.GetComponent<SeedCore::Image>();
+		resultScrollImage->texturePosition_.x -= world.GetService<GameTimer>()->Frame().unscaled_ * resultScrollSpeed;
+		if (resultScrollImage->texturePosition_.x <= -1200.0f)resultScrollImage->texturePosition_.x = 0.0f;
 
 		// リザルト時はゲームは止まってほしいのでタイムスケール0
 		// これより先はタイムスケールに関係ないタイマーを使う

@@ -14,6 +14,7 @@ void InfoController::OnStart()
     backActor = GetActor().Children().at(4);
     onCursorAudioActor = GetWorld().GetActor("AudioTitleHover");
     clickAudioActor = GetWorld().GetActor("AudioTitleButton");
+    bgmActor = GetWorld().GetActor("BGM");
 
     //一枚絵表示中はゲーム時間を止める
     GetWorld().GetService<SeedCore::GameTimer>()->TimeScale(0.0f);
@@ -30,6 +31,9 @@ void InfoController::OnStart()
 
     rightButtonTargetSize = rightLeftButtonDefaultSize;
     leftButtonTargetSize = rightLeftButtonHoverSize;
+
+    SeedCore::AudioSource* bgmAudio = bgmActor.GetComponent<SeedCore::AudioSource>();
+    bgmAudio->volume_ = 0.3f;
 }
 
 void InfoController::OnTick(float elapsedTime)
@@ -173,6 +177,8 @@ void InfoController::OnTick(float elapsedTime)
         SeedCore::Input::HideCursor();
         isGameStart = true;
         if (clickAudio)clickAudio->Play();
+        SeedCore::AudioSource* bgmAudio = bgmActor.GetComponent<SeedCore::AudioSource>();
+        bgmAudio->volume_ = 1.0f;
         GetWorld().GetService<SeedCore::GameTimer>()->TimeScale(1.0f);
     }
 }

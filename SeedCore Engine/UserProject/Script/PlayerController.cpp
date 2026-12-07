@@ -6,6 +6,7 @@
 #include "UserProject/Script/BulletNaviController.h"
 #include "UserProject/Script/CameraController.h"
 #include "UserProject/Script/AnnounceController.h"
+#include "Button.h"
 
 #include <SeedCore/ScInput.h>
 #include <SeedCore/ScPrefab.h>
@@ -13,7 +14,9 @@
 #include <SeedCore/ScPhysics.h>
 #include <SeedCore/ScLog.h>
 #include <SeedCore/ScScene.h>
+#include <SeedCore/ScMath.h>
 #include <PhysicsEngine/Physics/Physics.h>
+#include <FoundationEngine/Time/GameTimer.h>
 
 void PlayerController::OnStart()
 {
@@ -27,6 +30,16 @@ void PlayerController::OnStart()
     crossHair = world.GetActor("CrossHair");
     chargeEffectActor = world.GetActor("ChargeEffect");
     shotEffectActor = world.GetActor("ShotEffect");
+    bgmActor = world.GetActor("BGM");
+    pauseUIActor = world.GetActor("PauseUI");
+    continueButtonActor = world.GetActor("ContinueButton");
+    retryButtonActor = world.GetActor("RetryButton");
+    backTitleButtonActor = world.GetActor("BackTitleButton");
+    pauseSelectActor = world.GetActor("PauseSelect");
+    clickAudioActor = world.GetActor("AudioTitleButton");
+    openAudioActor = world.GetActor("AudioLoadOpen");
+    closeAudioActor = world.GetActor("AudioLoadClose");
+    hoverAudioActor = world.GetActor("AudioTitleHover");
 
     position = GetActor().GetComponent<SeedCore::Position>();
     rotation = GetActor().GetComponent<SeedCore::Rotation>();
@@ -256,15 +269,11 @@ void PlayerController::UpdateUsually(float elapsedTime)
     //落下判定処理
     UpdateFallJudge(elapsedTime);
     //やり直し処理
-    UpdateInputReset(elapsedTime);
+    //UpdateInputReset(elapsedTime);
     //クリアタイム更新
     UpdateClearTimer(elapsedTime);
 
-    //デバッグ用
-    if (SeedCore::Input::KeyState(SeedCore::Input::Key::Escape, SeedCore::Input::OnPressed))
-    {
-        SeedCore::Scene::Change("Title.scene");
-    }
+    UpdateInputPause();
 }
 
 void PlayerController::UpdateHorizontalAcceleration(float elapsedTime)
@@ -861,6 +870,101 @@ void PlayerController::FinishGun(float gunFinishTime)
 void PlayerController::UpdateClearTimer(float elapsedTime)
 {
     clearTimer += elapsedTime;
+}
+
+void PlayerController::UpdateInputPause()
+{
+    SeedCore::AudioSource* bgmAudio = bgmActor.GetComponent<SeedCore::AudioSource>();
+
+    if (isPause)
+    {
+        Button* continueButton = continueButtonActor.GetComponent<Button>();
+        Button* retryButton = retryButtonActor.GetComponent<Button>();
+        Button* backTitleButton = backTitleButtonActor.GetComponent<Button>();
+        SeedCore::Position* selectPosition = pauseSelectActor.GetComponent<SeedCore::Position>();
+        SeedCore::AudioSource* clickAudio = clickAudioActor.GetComponent<SeedCore::AudioSource>();
+        SeedCore::AudioSource* hoverAudio = hoverAudioActor.GetComponent<SeedCore::AudioSource>();
+        SeedCore::AudioSource* openAudio = openAudioActor.GetComponent<SeedCore::AudioSource>();
+        SeedCore::AudioSource* closeAudio = closeAudioActor.GetComponent<SeedCore::AudioSource>();
+        SeedCore::Image* selectImage = pauseSelectActor.GetComponent<SeedCore::Image>();
+
+        if (continueButton->IsBecomeOnCursor())
+        {
+            hoverAudio->Play();
+            SeedCore::Vector3 targetPosition = continueButtonActor.WorldMatrix().Translation();
+            targetPosition.x -= 960.0f;
+            targetPosition.y -= 540.0f;
+            SeedCore::Transform::Vector(*selectPosition, targetPosition);
+        }
+
+        if (retryButton->IsBecomeOnCursor())
+        {
+            hoverAudio->Play();
+            SeedCore::Vector3 targetPosition = retryButtonActor.WorldMatrix().Translation();
+            targetPosition.x -= 960.0f;
+            targetPosition.y -= 540.0f;
+            SeedCore::Transform::Vector(*selectPosition, targetPosition);
+        }
+
+        if (backTitleButton->IsBecomeOnCursor())
+        {
+            hoverAudio->Play();
+            SeedCore::Vector3 targetPosition = backTitleButtonActor.WorldMatrix().Translation();
+            targetPosition.x -= 960.0f;
+            targetPosition.y -= 540.0f;
+            SeedCore::Transform::Vector(*selectPosition,targetPosition);
+        }
+
+        if (continueButton->IsClick())
+        {
+            isPause = false;
+            GetWorld().GetService<SeedCore::GameTimer>()->TimeScale(1.0f);
+            bgmAudio->volume_ = 1.0f;
+            pauseUIActor.Active(false);
+            crossHair.Active(true);
+            SeedCore::Input::HideCursor();
+            if (isFirstPerson)SeedCore::Input::LockCursor();
+            clickAudio->Play();
+            return;
+        }
+
+        if (retryButton->IsClick())
+        {
+            isPause = false;
+            openAudio->Play();
+            std::string currentScene = std::string(SeedCore::Scene::CurrentName()) + ".scene";
+            SeedCore::Scene::Change(currentScene,"Loading.scene",0.6f,0.6f);
+            return;
+        }
+
+        if (backTitleButton->IsClick())
+        {
+            isPause = false;
+            closeAudio->Play();
+            SeedCore::Scene::Change("Title.scene", "Loading.scene", 0.6f, 0.6f);
+            return;
+        }
+
+        pauseSelectFadeRadian += SeedCore::Pi<SeedCore::Float>().Two * GetWorld().GetService<SeedCore::GameTimer>()->Frame().unscaled_ / pauseSelectFadeTime;
+        float rate = sinf(pauseSelectFadeRadian) * 0.5f + 0.5f;
+        selectImage->color_.a = SeedCore::Lerp(0.3f,1.0f,rate);
+    }
+    else
+    {
+        if (GetWorld().GetService<SeedCore::GameTimer>()->TimeScale() <= 0.0f)
+            return;
+
+        if (SeedCore::Input::KeyState(SeedCore::Input::Key::Escape, SeedCore::Input::OnPressed))
+        {
+            isPause = true;
+            GetWorld().GetService<SeedCore::GameTimer>()->TimeScale(0.0f);
+            bgmAudio->volume_ = 0.3f;
+            pauseUIActor.Active(true);
+            crossHair.Active(false);
+            SeedCore::Input::RevealCursor();
+            if (isFirstPerson)SeedCore::Input::UnlockCursor();
+        }
+    }
 }
 
 bool PlayerController::OnGroundOrCoyote()

@@ -7,19 +7,23 @@ void CostGaugeController::OnStart()
     costGaugeAdd = GetWorld().GetActor("CostGaugeAdd");
     costText = GetWorld().GetActor("CostText");
     costGaugeUsedScroll = GetWorld().GetActor("CostGaugeUsedScroll");
+    costGaugeAddScroll = GetWorld().GetActor("CostGaugeAddScroll");
 
     costGaugeUsedImage = costGaugeUsed.GetComponent<SeedCore::Image>();
     costGaugeAddImage = costGaugeAdd.GetComponent<SeedCore::Image>();
     costGaugeUsedScrollImage = costGaugeUsedScroll.GetComponent<SeedCore::Image>();
+    costGaugeAddScrollImage = costGaugeAddScroll.GetComponent<SeedCore::Image>();
     costGaugeAddPosition = costGaugeAdd.GetComponent<SeedCore::Position>();
+    costGaugeAddScrollPosition = costGaugeAddScroll.GetComponent<SeedCore::Position>();
     playerController = GetWorld().GetActor("Player").GetComponent<PlayerController>();
     costGaugeOverActive = GetWorld().GetActor("CostGaugeOverBase").GetComponent<SeedCore::Active>();
     costT = costText.GetComponent<SeedCore::Text>();
 
-    costGaugeUsedImage->textureSize_.x = sizeXMin;
-    costGaugeUsedScrollImage->textureSize_.x = sizeXMin;
     costGaugeAddPosition->x_ = posXMin;
     costGaugeAddImage->textureSize_.x = sizeXMin;
+    costGaugeAddScrollImage->textureSize_.x = sizeXMin;
+    costGaugeUsedImage->textureSize_.x = sizeXMin;
+    costGaugeUsedScrollImage->textureSize_.x = sizeXMin;
 
     usedSizeXTarget = costGaugeUsedImage->textureSize_.x;
     addPosXTarget = costGaugeAddPosition->x_;
@@ -34,23 +38,6 @@ void CostGaugeController::OnTick(float elapsedTime)
     float costGaugeUsedSize = GaugeToSizeX(used);
     //サイズをターゲットにセット
     usedSizeXTarget = costGaugeUsedSize;
-
-    //使った分のコストを○○/100みたいな感じでテキストで表示する
-    std::string usedStr = std::to_string(used);
-    //テキストを右揃えにしたいため、桁数が少ない場合左にスペースを空ける
-    int space = 2;
-    if (used > 0)
-    {
-        int digit = static_cast<int>(std::log10(used)) + 1;
-        space = 3 - digit;
-    }
-    for (int i = 0; i < space; i++)
-    {
-        usedStr = " " + usedStr;
-    }
-    //テキストセット
-    std::string resultStr = usedStr + " / 100";
-    costT->text_ = SeedCore::String(resultStr);
 
     //使った分のコストゲージから追加ゲージのX座標に変換
     float costGaugeAddPos = GaugeToPosX(used);
@@ -83,6 +70,28 @@ void CostGaugeController::OnTick(float elapsedTime)
         costGaugeOverActive->active_ = false;
         costGaugeAddImage->textureID_ = costGaugeAddSprite;
     }
+
+    //使った分のコストを○○/100みたいな感じでテキストで表示する
+    std::string usedStr = std::to_string(total);
+    //テキストを右揃えにしたいため、桁数が少ない場合左にスペースを空ける
+    int space = 2;
+    if (used > 0)
+    {
+        int digit = static_cast<int>(std::log10(used)) + 1;
+        space = 3 - digit;
+    }
+    for (int i = 0; i < space; i++)
+    {
+        usedStr = " " + usedStr;
+    }
+    //テキストセット
+    std::string resultStr = usedStr + " / 100";
+    costT->text_ = SeedCore::String(resultStr);
+
+    if (playerController->IsCharge())
+        costT->color_ = SeedCore::Color(1.0f, 1.0f, 0.0f, 1.0f);
+    else
+        costT->color_ = SeedCore::Color(1.0f, 1.0f, 1.0f, 1.0f);
 
     MoveGauge(elapsedTime);
 }
@@ -131,5 +140,12 @@ void CostGaugeController::MoveGauge(float elapsedTime)
         costGaugeUsedScrollImage->texturePosition_.x -= 550.0f;
     }
     costGaugeAddPosition->x_ = LerpConstantSpeed(costGaugeAddPosition->x_, addPosXTarget, gaugeMoveSpeed * elapsedTime);
+    costGaugeAddScrollPosition->x_ = LerpConstantSpeed(costGaugeAddScrollPosition->x_, addPosXTarget, gaugeMoveSpeed * elapsedTime);
     costGaugeAddImage->textureSize_.x = LerpConstantSpeed(costGaugeAddImage->textureSize_.x, addSizeXTarget, gaugeMoveSpeed * elapsedTime);
+    costGaugeAddScrollImage->textureSize_.x = LerpConstantSpeed(costGaugeAddScrollImage->textureSize_.x, addSizeXTarget, gaugeMoveSpeed * elapsedTime);
+    costGaugeAddScrollImage->texturePosition_.x += gaugeScrollSpeed * elapsedTime;
+    if (costGaugeAddScrollImage->texturePosition_.x >= 550.0f)
+    {
+        costGaugeAddScrollImage->texturePosition_.x -= 550.0f;
+    }
 }

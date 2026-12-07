@@ -12,6 +12,7 @@ public:
 	void OnTick(float elapsedTime);
 	void OnFixedTick(float elapsedTime);
 	void OnEditorTick(float elapsedTime);
+	void OnInspectorGUI();
 	void UpdateMoveTarget();
 
 	SC_REFLECTION_FIELD()
@@ -43,6 +44,8 @@ private:
 
 	bool isBlocked = false;
 	bool isBombCountAudioPlayed = false;
+
+	SeedCore::String blockActorName;
 
 	SeedCore::Actor bombTimer;
 	SeedCore::Actor thirdPersonCameraActor;
