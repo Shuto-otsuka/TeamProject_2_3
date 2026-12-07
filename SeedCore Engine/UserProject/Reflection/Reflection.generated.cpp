@@ -32,6 +32,7 @@
 #include <UserProject/Script/SynchroMarkerController.h>
 #include <UserProject/Script/TitleChapterChangeSystem.h>
 #include <UserProject/Script/TitleLogoController.h>
+#include <UserProject/Script/TitleStageController.h>
 
 extern "C" int _force_reflection_AnnounceController = 0;
 extern "C" int _force_reflection_BallController = 0;
@@ -65,6 +66,7 @@ extern "C" int _force_reflection_SwitchSystem = 0;
 extern "C" int _force_reflection_SynchroMarkerController = 0;
 extern "C" int _force_reflection_TitleChapterChangeSystem = 0;
 extern "C" int _force_reflection_TitleLogoController = 0;
+extern "C" int _force_reflection_TitleStageController = 0;
 
 namespace SeedCore
 {
@@ -768,6 +770,21 @@ namespace SeedCore
 			}
 		};
 		static Register_TitleLogoController global_TitleLogoController_register;
+
+		// ---- UserProject/Script/TitleStageController.h ----
+		struct Register_TitleStageController
+		{
+			Register_TitleStageController()
+			{
+				ReflectionRegistry::Register(String("TitleStageController"), [](void* ptr, DynamicArray<FieldInfo>& outInfo) {
+					TitleStageController& obj = *static_cast<TitleStageController*>(ptr);
+					outInfo.push_back({ String("表示チャプター"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.chapter) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Int });
+					outInfo.push_back({ String("スケール変更速度"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.scaleChangeSpeed) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+					outInfo.push_back({ String("回転速度"), static_cast<Size>(reinterpret_cast<const Byte*>(&obj.rotateSpeed) - reinterpret_cast<const Byte*>(&obj)), AttributeType::Float });
+				});
+			}
+		};
+		static Register_TitleStageController global_TitleStageController_register;
 
 		struct RegisterEnum_CircuitSystem_Logic
 		{

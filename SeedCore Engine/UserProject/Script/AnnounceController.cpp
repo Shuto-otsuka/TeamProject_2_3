@@ -21,6 +21,11 @@ void AnnounceController::OnTick(float elapsedTime)
 				isAnnounce = false;
 			}
 		}
+		else
+		{
+			image->color_.a += elapsedTime / fadeInTime;
+			if (image->color_.a > 1.0f)image->color_.a = 1.0f;
+		}
 	}
 }
 
@@ -30,8 +35,7 @@ void AnnounceController::StartAnnounce(Type type)
 	isAnnounce = true;
 	announceTimer = 0.0f;
 	SeedCore::Image* image = GetActor().GetComponent<SeedCore::Image>();
-	image->color_.a = 1.0f;
-
+	
 	//指定された画像をセット
 	switch (type)
 	{

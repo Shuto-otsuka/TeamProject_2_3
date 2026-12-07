@@ -60,6 +60,7 @@ public:
 	void StartAnnounce(Type type);
 
 private:
+	float fadeInTime = 0.1f;
 	float announceTimer = 0.0f;
 	bool isAnnounce = false;
 };

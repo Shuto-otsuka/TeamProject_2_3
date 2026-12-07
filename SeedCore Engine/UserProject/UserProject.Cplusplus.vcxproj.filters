@@ -169,6 +169,9 @@
     <ClCompile Include="Script\TitleControlSystem.cpp">
       <Filter>Script</Filter>
     </ClCompile>
+    <ClCompile Include="Script\TitleStageController.cpp">
+      <Filter>Script</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Tutorial\ScTutorial.h">
@@ -292,6 +295,9 @@
       <Filter>Script</Filter>
     </ClInclude>
     <ClInclude Include="Script\TitleControlSystem.h">
+      <Filter>Script</Filter>
+    </ClInclude>
+    <ClInclude Include="Script\TitleStageController.h">
       <Filter>Script</Filter>
     </ClInclude>
   </ItemGroup>

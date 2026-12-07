@@ -134,6 +134,7 @@ private:
 	bool isGoal = false;
 	bool isNoScaffoldArea = false;
 	bool isPause = false;
+	bool isPauseFadeIn = false;
 
 	float defaultGravity = 0.0f;
 	float jumpInputBufferTimer = 0.0f;
@@ -149,6 +150,7 @@ private:
 	float clearTimer = 0.0f;
 	float pauseSelectFadeRadian = 0.0f;
 	float pauseSelectFadeTime = 2.0f;
+	float pauseFadeInRate = 0.0f;
 
 	int costGauge = 0;
 	int costGaugeAdd = 0;
@@ -180,6 +182,7 @@ private:
 	SeedCore::Actor retryButtonActor;
 	SeedCore::Actor backTitleButtonActor;
 	SeedCore::Actor pauseSelectActor;
+	SeedCore::Actor pauseBackActor;
 	SeedCore::Actor clickAudioActor;
 	SeedCore::Actor openAudioActor;
 	SeedCore::Actor closeAudioActor;
