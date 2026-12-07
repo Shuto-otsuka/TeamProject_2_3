@@ -18,8 +18,8 @@ public:
 
 public:
 	void OnStart();
-
 	void OnTick(float elapsedTime);
+	void OnFixedTick(float elapsedTime);
 
 public:
 	SeedCore::Coroutine Advance();
@@ -36,6 +36,8 @@ private:
 
 	float phaseTimer_ = 0.0f;
 
+	float introTimer_ = 0.0f;
+
 	float logoY_ = 0.0f;
 
 	float startExitY_ = 0.0f;
@@ -48,5 +50,11 @@ private:
 	float fade_ = 0.0f;
 
 	float fadeTarget_ = 0.0f;
+
+	SeedCore::Actor titleStartAudioActor1_;
+
+	SeedCore::Actor titleStartAudioActor2_;
+
+	int titleStartAudioState_ = 0;
 };
 REGISTER_COMPONENT(TitleControlSystem);

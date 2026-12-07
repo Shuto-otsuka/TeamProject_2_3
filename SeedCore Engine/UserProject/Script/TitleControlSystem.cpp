@@ -12,6 +12,10 @@ void TitleControlSystem::OnStart()
 {
 	World& world = GetWorld();
 
+	titleStartAudioActor1_ = GetWorld().GetActor("AudioPeek");
+
+	titleStartAudioActor2_ = GetWorld().GetActor("AudioWaveHand");
+
 	// 降らせる用に元のYを覚えて、先に上へ逃がしておく
 	// 出した瞬間に1フレームだけ元の位置が見えるので、隠してる間に動かす
 	if (Actor logoActor = world.GetActor("Logo"))
@@ -230,6 +234,33 @@ void TitleControlSystem::OnTick(float elapsedTime)
 		{
 			playerPhase_ = PlayerPhase::Jump;
 		}
+
+		switch (titleStartAudioState_)
+		{
+		case 0:
+		{
+			if (frame >= 17.0f)
+			{
+				SeedCore::AudioSource* audio = titleStartAudioActor1_.GetComponent<SeedCore::AudioSource>();
+				audio->Play();
+				titleStartAudioState_++;
+			}
+			break;
+		}
+		case 1:
+		{
+			if (frame >= 27.0f)
+			{
+				SeedCore::AudioSource* audio = titleStartAudioActor2_.GetComponent<SeedCore::AudioSource>();
+				audio->Play();
+				titleStartAudioState_++;
+			}
+			break;
+		}
+		default:
+			break;
+		}
+
 		break;
 	}
 	case PlayerPhase::Jump:
@@ -403,12 +434,54 @@ void TitleControlSystem::OnTick(float elapsedTime)
 	}
 }
 
+void TitleControlSystem::OnFixedTick(float elapsedTime)
+{
+	if (playerPhase_ != PlayerPhase::Intro)
+	{
+		return;
+	}
+
+	World& world = GetWorld();
+	Actor player = world.GetActor("Player");
+	CharacterController* controller = player.GetComponent<CharacterController>();
+
+	if (!controller)
+	{
+		return;
+	}
+
+	introTimer_ += elapsedTime;
+	float frame = introTimer_ * 30.0f;
+
+	// ひょっこり(0~17)で横から滑り込んで、はける(67~102)でちょっと戻る
+	Vector3 front = -controller->ForwardDirection();
+	Vector3 right = Vector3(front.z, 0.0f, -front.x);
+	if (frame < 17.0f)
+	{
+		controller->MoveDirection(-right * 0.5f);
+	}
+	else if (frame >= 67.0f && frame < 102.0f)
+	{
+		controller->MoveDirection(right * 0.15f);
+	}
+	else
+	{
+		controller->MoveDirection(Vector3::Zero);
+	}
+
+	if (frame >= 102.0f)
+	{
+		playerPhase_ = PlayerPhase::Jump;
+	}
+}
+
 void TitleControlSystem::Fade(Actor actor, float alpha)
 {
 	if (Image* image = actor.GetComponent<Image>())
 	{
 		image->color_.a = alpha;
 	}
+
 	for (Actor child : actor.Children())
 	{
 		Fade(child, alpha);
